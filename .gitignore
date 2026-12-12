@@ -1,0 +1,21 @@
+# Imágenes de disco y artefactos del sistema analizado
+*.img
+*.squashfs
+*.cpio
+*.dtb
+*.dtbo
+*.bin
+*.elf
+
+# Carpetas de trabajo, extracciones, tarjetas y material personal
+/analisis-trabajo/
+/tema-jebes/
+/fotos/
+/backups/
+
+# Archivos temporales comunes
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
