@@ -68,6 +68,8 @@ Leídos en esa misma copia, sobre el mando `micro_gamepad`:
 
 El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa y que, al pulsarlo otra vez, la abre. Ese clic también tenía **Swap Orientation B**. Lo quitó con **Unmap** hasta dejarlo en «none» y guardó el cambio. Desde entonces el clic solo abre y cierra la tapa. El gatillo derecho sigue cambiando el acomodo de las pantallas. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
 
+Si ese mapeo queda inservible y el menú de DraStic ya no se puede recorrer, se apaga la consola con el botón de encendido. El archivo es `drastic.cfg`, en la partición Linux, no en la carpeta de juegos. Se restaura solo ese archivo desde una copia de la tarjeta hecha cuando el mapeo funcionaba. Los juegos no se tocan. **Restore default controls**, dentro de DraStic, vuelve al mapeo genérico y es lo que suele dejar el menú inutilizable. La rueda Options de esta consola no incluye la entrada «Restore Default Drastic Settings» que aparece en otros R36S.
+
 ## PlayStation
 
 Un `.cue` suelto arranca cuando nombra el `.bin` que está en la misma carpeta, con la misma pista. Un zip o 7z que meta los dos juntos suele aparecer en la lista y no arranca, porque el cue busca el bin a su lado. `.chd` y `.pbp` son los formatos que esta tarjeta ya reproduce. El usuario dejó así un par de juegos y confirmó que el conjunto de la consola iba bien.

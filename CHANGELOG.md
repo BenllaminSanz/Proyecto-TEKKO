@@ -5,6 +5,7 @@
 - Se documentó lo confirmado en la microSD de pruebas: menús para borrar un juego, atajos dentro del juego, PSP, GBA en gpSP, Super Nintendo y el arranque de Nintendo DS con DraStic.
 - Se dejó constancia de que el perfil de DraStic leído en la copia del 3 de diciembre ya es el ligero. El usuario confirmó la tapa en el clic del stick derecho y que, tras quitar Swap Orientation B, ese clic ya no cambia las pantallas.
 - Los iconos de batería siguen pendientes de verse en la consola. El tema que carga se conserva.
+- Si el mapeo de DraStic queda inservible, se documentó apagar y restaurar solo `drastic.cfg` desde una copia buena. La entrada de restaurar DraStic que muestran otros R36S no está en Options.
 - Se anotó el formato de PlayStation que arranca, la limpieza de carpetas duplicadas y que Dreamcast no inicia sin sus archivos de sistema, sin indicar dónde conseguirlos.
 - Se cerró la discrepancia de SoC del análisis de arranque: el userspace de esta unidad es Allwinner A33. Las cadenas RK3326 del arranque quedan como texto cosmético.
 
