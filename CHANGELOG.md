@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-12 — Uso de la consola y emuladores
+
+- Se documentó lo confirmado en la microSD de pruebas: menús para borrar un juego, atajos dentro del juego, PSP, GBA en gpSP, Super Nintendo y el arranque de Nintendo DS con DraStic.
+- Se dejó constancia de que el perfil de DraStic leído en la copia del 3 de diciembre ya es el ligero, y de que asignar la tapa al clic del stick derecho estaba en prueba, no confirmado.
+- Se anotó el formato de PlayStation que arranca, la limpieza de carpetas duplicadas y que Dreamcast no inicia sin sus archivos de sistema, sin indicar dónde conseguirlos.
+- Se cerró la discrepancia de SoC del análisis de arranque: el userspace de esta unidad es Allwinner A33. Las cadenas RK3326 del arranque quedan como texto cosmético.
+
 ## 2026-12-11 — Limpieza documental para GitHub
 
 - Se reorganizó el contenido como documentación del análisis de TEKKO ONE, con un README de entrada y documentos separados para análisis técnico y hallazgos de personalización.

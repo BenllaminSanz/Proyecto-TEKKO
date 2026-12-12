@@ -2,7 +2,7 @@
 
 ## Resumen
 
-Este informe documenta el análisis de solo lectura de una imagen de la microSD incluida con una consola TEKKO ONE y de las fotografías del equipo. La placa muestra la revisión `GA36-MB V1.2-20260416` y el SoC `Rockchip RK3326`. El usuario confirmó que una copia de la imagen, grabada en otra microSD y ampliada para usar su capacidad, inicia correctamente en la consola.
+Este informe documenta el análisis de solo lectura de una imagen de la microSD incluida con una consola TEKKO ONE y de las fotografías del equipo. La placa muestra la revisión `GA36-MB V1.2-20260416`. La fotografía permite leer Rockchip RK3326; una inspección posterior de los binarios identificó el userspace como Allwinner A33, según la actualización al final. El usuario confirmó que una copia de la imagen, grabada en otra microSD y ampliada para usar su capacidad, inicia correctamente en la consola.
 
 El firmware analizado contiene U-Boot 2017.09, un kernel Linux dentro de un contenedor Android `boot`, initramfs y un sistema raíz SquashFS. El userspace se identifica como **EmuELEC 4.7-Nexus de desarrollo**, personalizado por el proveedor. La palabra `ARKOS` aparece en etiquetas y en el identificador OEM, pero no identifica el userspace como una instalación estándar de ArkOS.
 
@@ -38,7 +38,7 @@ La cadena EBR enlaza p5–p8. No se encontró cabecera GPT. El sector 0 no termi
 2. **Entorno:** p5 contiene valores como `bootdelay=0`, `bootcmd=run setargs_mmc boot_normal`, `console=ttyS2,115200`, `mmc_root=/dev/mmcblk0p7` y `disk=/dev/mmcblk0p8`. En el binario de U-Boot aparecen valores por defecto distintos, entre ellos una ruta NAND y `console=ttyS0,115200`; el entorno persistente puede sustituir los valores compilados.
 3. **Kernel e initramfs:** p6 es un contenedor Android `boot`. Los argumentos hacen referencia a p7 (`root`) y p8 (`disk`). El initramfs inspeccionado monta p7 en `/flash`, monta `SYSTEM` como loop SquashFS de solo lectura en `/sysroot`, monta p8 en `/storage` y configura p1 para ROMs en `/storage/roms`, antes de ejecutar `switch_root`.
 4. **Identificación del userspace:** `/etc/os-release` y `/etc/issue` identifican `EmuELEC 4.7-Nexus_devel_20260811171003`. La configuración incluye `boardType=g80` y `system.version=GA36C-UDT-ARKOS-TF-R-20260811`. Estos son datos de la imagen personalizada; la etiqueta `ARKOS` no cambia la identificación explícita de EmuELEC en el sistema extraído.
-5. **SoC y discrepancia de nomenclatura:** la foto permite leer `Rockchip RK3326`. La imagen contiene U-Boot con nombres y comandos `sunxi_flash`. El nombre puede pertenecer a una adaptación del fabricante, pero el análisis no estableció su relación exacta con el RK3326. No se concluye incompatibilidad ni se recomienda sustituir U-Boot por el de otra placa.
+5. **SoC y discrepancia de nomenclatura:** la foto permite leer `Rockchip RK3326`. La imagen contiene U-Boot con nombres y comandos `sunxi_flash`. El nombre puede pertenecer a una adaptación del fabricante, pero el análisis no estableció su relación exacta con el RK3326. No se concluye incompatibilidad ni se recomienda sustituir U-Boot por el de otra placa. Una inspección posterior de los binarios resolvió el userspace a favor de Allwinner A33; véase la actualización al final de este documento.
 
 ## Hallazgos sobre FN y la ranura TF2
 
@@ -77,3 +77,9 @@ Son resultados comunicados por el usuario, no pruebas reproducibles ejecutadas d
 2. **TF2:** apagar el equipo, probar una tarjeta prescindible en TF2 y observar si aparece un segundo dispositivo de bloque (por ejemplo, `mmcblk1`) y si el sistema lo monta. No extraer tarjetas en caliente ni aceptar reparaciones/formateos automáticos.
 3. **Firmware:** para aclarar las referencias `sunxi_flash`, contrastar con documentación oficial de la revisión de placa o capturar información de arranque por UART con la tarjeta de trabajo. No flashear bootloaders de otros modelos.
 4. Mantener una copia íntegra verificable de la tarjeta original y separar cualquier experimento futuro en otra tarjeta.
+
+## Actualización del 2026-12-12
+
+Los binarios del userspace inspeccionados después de este informe son ARM de 32 bits con coma flotante hardware (`armhf`, `ld-linux-armhf.so.3`). El archivo de arquitectura del sistema indica `A33` y la GPU presente es Mali-400 MP2. EmulationStation se identifica como un fork de ArkOS/EmuELEC de 32 bits, no como un sistema RK3326 de 64 bits. Las cadenas RK3326 del arranque no describen el sistema que ejecuta los emuladores: una imagen hecha para RK3326 enciende y queda en negro en esta unidad.
+
+Esa conclusión no cambia el mapa de particiones de arriba ni autoriza a sustituir U-Boot. El uso de menús y emuladores sobre la tarjeta de pruebas está en [docs/USO-Y-EMULACION.md](docs/USO-Y-EMULACION.md).
