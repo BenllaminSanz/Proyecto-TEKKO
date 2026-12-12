@@ -3,7 +3,8 @@
 ## 2026-12-12 — Uso de la consola y emuladores
 
 - Se documentó lo confirmado en la microSD de pruebas: menús para borrar un juego, atajos dentro del juego, PSP, GBA en gpSP, Super Nintendo y el arranque de Nintendo DS con DraStic.
-- Se dejó constancia de que el perfil de DraStic leído en la copia del 3 de diciembre ya es el ligero. El usuario confirmó la tapa en el clic del stick derecho; ese clic también cambiaba las pantallas porque ya tenía Swap Orientation B, y queda indicado quitar solo esa segunda acción con Unmap.
+- Se dejó constancia de que el perfil de DraStic leído en la copia del 3 de diciembre ya es el ligero. El usuario confirmó la tapa en el clic del stick derecho y que, tras quitar Swap Orientation B, ese clic ya no cambia las pantallas.
+- Los iconos de batería siguen pendientes de verse en la consola. El tema que carga se conserva.
 - Se anotó el formato de PlayStation que arranca, la limpieza de carpetas duplicadas y que Dreamcast no inicia sin sus archivos de sistema, sin indicar dónde conseguirlos.
 - Se cerró la discrepancia de SoC del análisis de arranque: el userspace de esta unidad es Allwinner A33. Las cadenas RK3326 del arranque quedan como texto cosmético.
 

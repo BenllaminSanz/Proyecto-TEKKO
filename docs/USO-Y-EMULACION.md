@@ -60,15 +60,13 @@ Leídos en esa misma copia, sobre el mando `micro_gamepad`:
 | A, B, X, Y, L, R, Select, Start y la cruceta | Los mismos botones |
 | Toque del lápiz | Gatillo izquierdo (L2) |
 | Cambiar el acomodo de las dos pantallas | Gatillo derecho (R2) |
-| Otro acomodo de pantallas | Clic del stick derecho, hasta quitarlo |
+| Otro acomodo de pantallas | Gatillo derecho (R2). **Swap Orientation B** quedó en «none» |
 | Abrir el menú de DraStic | Clic del stick izquierdo |
 | Cerrar la tapa | Clic del stick derecho (`Hinge Shut`) |
 
 ### Tapa
 
-El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa, y que al pulsarlo otra vez se abre. Ese clic ya tenía **Swap Orientation B**, así que a la vez cambiaba el acomodo de las dos pantallas.
-
-Para dejar solo la tapa: en Configure Controls, bajar a **Swap Orientation B** y pulsar el botón que esa pantalla marca como **Unmap**, hasta que diga «none». **Hinge Shut** se queda en el clic del stick derecho. Al salir, elegir guardar para todos los juegos. El gatillo derecho sigue pudiendo cambiar el acomodo, porque eso es **Swap Orientation A**. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
+El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa y que, al pulsarlo otra vez, la abre. Ese clic también tenía **Swap Orientation B**. Lo quitó con **Unmap** hasta dejarlo en «none» y guardó el cambio. Desde entonces el clic solo abre y cierra la tapa. El gatillo derecho sigue cambiando el acomodo de las pantallas. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
 
 ## PlayStation
 
@@ -89,3 +87,9 @@ Hay tres juegos y Flycast ya está en 320x240, sin ampliar la imagen. En la carp
 - No flashear imágenes de otros modelos. En esta unidad el userspace es de 32 bits y se identifica como Allwinner A33, con GPU Mali-400. Las cadenas RK3326 del arranque son cosméticas: una imagen hecha para RK3326 enciende y queda en negro. El detalle está al final de [análisis de arranque](../analisis-arranque-tekko.md).
 - No hay Wi-Fi útil en esta placa. Sacar la microSD a mano.
 - Los resultados de juego de esta página los confirmó el usuario en la consola. Los valores de DraStic salen de la copia del 3 de diciembre, no de una lectura de la partición Linux en vivo.
+
+## Cierre de esta etapa
+
+Quedan en uso el tema que ya carga, los menús de la consola y los ajustes de PSP, GBA, Super Nintendo y Nintendo DS descritos arriba. La variante de tema que dejó la interfaz cargando sin parar no se vuelve a instalar.
+
+Los iconos de batería se sustituyeron en la tarjeta de prueba y todavía no se han mirado en la pantalla. Esa comprobación se hace con la microSD en la consola.
