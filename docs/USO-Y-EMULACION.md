@@ -60,13 +60,15 @@ Leídos en esa misma copia, sobre el mando `micro_gamepad`:
 | A, B, X, Y, L, R, Select, Start y la cruceta | Los mismos botones |
 | Toque del lápiz | Gatillo izquierdo (L2) |
 | Cambiar el acomodo de las dos pantallas | Gatillo derecho (R2) |
-| Otro acomodo de pantallas | Clic del stick derecho |
+| Otro acomodo de pantallas | Clic del stick derecho, hasta quitarlo |
 | Abrir el menú de DraStic | Clic del stick izquierdo |
-| Cerrar la tapa | Sin asignar (`Hinge Shut` en «none») |
+| Cerrar la tapa | Clic del stick derecho (`Hinge Shut`) |
 
-### Tapa, en prueba
+### Tapa
 
-Para asignarla: en Configure Controls, bajar a **Hinge Shut** y pulsar el clic del stick derecho. Ese clic cierra la tapa; pulsarlo otra vez la abre. El gatillo izquierdo sigue siendo el lápiz, el derecho sigue cambiando el acomodo y el clic del stick izquierdo sigue abriendo el menú. El usuario lo está probando. Hasta que lo confirme en la consola, esta asignación no cuenta como hecha.
+El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa, y que al pulsarlo otra vez se abre. Ese clic ya tenía **Swap Orientation B**, así que a la vez cambiaba el acomodo de las dos pantallas.
+
+Para dejar solo la tapa: en Configure Controls, bajar a **Swap Orientation B** y pulsar el botón que esa pantalla marca como **Unmap**, hasta que diga «none». **Hinge Shut** se queda en el clic del stick derecho. Al salir, elegir guardar para todos los juegos. El gatillo derecho sigue pudiendo cambiar el acomodo, porque eso es **Swap Orientation A**. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
 
 ## PlayStation
 
