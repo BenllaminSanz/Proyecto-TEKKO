@@ -127,3 +127,9 @@ docs/
 3. Separa “código versionado” de “lo que efectivamente está desplegado en la SD”. No dar por hecho que v2 ya está en hardware solo porque existe en Git.
 4. Para ALSA aplica snapshot → ajuste temporal verificado → restauración exacta, con `Master` inicial a 10%.
 5. Si hay escritura física, confirmar identidad y respaldo de la tarjeta antes de copiar; la advertencia de salud favorece clonar primero.
+
+## Validación física del botón FN (2026-12-16)
+- **Hardware probado:** Placa `GA36-MB V1.2-20260416`, panel `JC035-110B`, nodo de entrada `/dev/input/event1` (`micro_gamepad`).
+- **Método:** Ejecución directa en consola mediante `/storage/roms/ports_scripts/test-fn.sh` capturando eventos crudos con `evtest` bajo `fn_key=316` (`BTN_MODE`) y `fn_key=464` (`KEY_FN`).
+- **Resultado:** `/sys/devices/platform/micro_gamepad/fn_key` reporta valor sin inicializar (`-1089064752`). En ambos intervalos de 5 s, `evtest` registró eventos `EV_KEY` únicamente al pulsar **SELECT**, y cero actividad al pulsar **FN** (coincidiendo con el indicador visual de entrada de EmulationStation).
+- **Conclusión técnica:** El botón **FN** está desconectado o sin cableado funcional en el PCB de esta revisión de placa. Se descarta reasignar brillo sobre **SELECT**; el hotkey estándar de RetroArch permanece en **SELECT** (`8`).
