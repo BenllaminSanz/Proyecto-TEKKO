@@ -1,0 +1,17 @@
+Hola Mundo Tekko — verificación ELF
+Ejecutable: /home/jebes/tekko_hola_mundo/paquete-ROMS/options/hola_mundo_armhf
+Rootfs: /home/jebes/tekko_reversing/rootfs_extraido
+file: /home/jebes/tekko_hola_mundo/paquete-ROMS/options/hola_mundo_armhf: ELF 32-bit LSB pie executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /usr/lib/ld-linux-armhf.so.3, BuildID[sha1]=b7c07767c4ead2dc281423968b16644be19a23e9, for GNU/Linux 3.2.0, not stripped
+Interpreter: /usr/lib/ld-linux-armhf.so.3
+DT_NEEDED: libSDL2-2.0.so.0, libm.so.6, libc.so.6
+GLIBC requeridas: GLIBC_2.4, GLIBC_2.34
+GLIBC no disponibles: ninguna
+
+Pruebas:
+OK — ELF clase/máquina: ARM ELF32
+OK — ABI EABI hard-float VFP
+OK — CPU mínimo ARMv7-A/Cortex-A7
+OK — Cargador /usr/lib/ld-linux-armhf.so.3
+OK — Dependencias SDL2/libc presentes
+OK — Versiones GLIBC disponibles en libc del rootfs
+OK — El cargador del rootfs existe

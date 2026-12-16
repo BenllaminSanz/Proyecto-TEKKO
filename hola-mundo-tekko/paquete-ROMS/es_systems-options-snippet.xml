@@ -1,0 +1,10 @@
+<!-- Añadir este bloque dentro de <systemList> en el es_systems.cfg activo. -->
+<system>
+    <name>options</name>
+    <fullname>Opciones</fullname>
+    <manufacturer>Tekko</manufacturer>
+    <path>/storage/roms/options</path>
+    <extension>.sh .SH</extension>
+    <command>bash "%ROM%"</command>
+    <platform>ports</platform>
+</system>

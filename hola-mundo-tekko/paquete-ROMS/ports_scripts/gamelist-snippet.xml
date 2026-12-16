@@ -1,0 +1,5 @@
+<!-- Entrada sugerida para añadir a F:\ports_scripts\gamelist.xml. -->
+<game>
+    <path>./Hola_Mundo.sh</path>
+    <name>Hola Mundo</name>
+</game>
