@@ -86,7 +86,7 @@ Hay tres juegos y Flycast ya está en 320x240, sin ampliar la imagen. En la carp
 
 - Las pruebas van en la microSD de trabajo. Antes de escribir, comprobar que es la ampliada y que su partición de juegos contiene `psp`, `gba` y `psx`. La del tamaño de la imagen original se conectó por error el mismo día y no debe escribirse.
 - No modificar el cargador, el kernel ni el sistema de solo lectura para un ajuste de emulador o de menú.
-- No flashear imágenes de otros modelos. En esta unidad el userspace es de 32 bits y se identifica como Allwinner A33, con GPU Mali-400. Las cadenas RK3326 del arranque son cosméticas: una imagen hecha para RK3326 enciende y queda en negro. El detalle está al final de [análisis de arranque](../analisis-arranque-tekko.md).
+- No flashear imágenes de otros modelos. En esta unidad el userspace es de 32 bits y se identifica como Allwinner A33, con GPU Mali-400. Las cadenas RK3326 del arranque son cosméticas: una imagen hecha para RK3326 enciende y queda en negro. El detalle está al final de [análisis de arranque](analisis-arranque-tekko.md).
 - No hay Wi-Fi útil en esta placa. Sacar la microSD a mano.
 - Los resultados de juego de esta página los confirmó el usuario en la consola. Los valores de DraStic salen de la copia del 3 de diciembre, no de una lectura de la partición Linux en vivo.
 

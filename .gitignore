@@ -19,5 +19,8 @@ Thumbs.db
 desktop.ini
 *.tmp
 *.bak
+*.bak-*
+*.before-fix*
+*.log
 __pycache__/
 *.py[cod]
