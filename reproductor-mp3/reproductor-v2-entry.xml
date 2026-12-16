@@ -1,0 +1,5 @@
+<game>
+  <path>./reproductor-v2/reproductor-v2-launcher.sh</path>
+  <name>Reproductor MP3 v2</name>
+  <desc>Lista desplazable; cruceta navega y ajusta Master, A pausa, L/R cambia pista, X/Y alterna SEQ/Aleatorio, B regresa.</desc>
+</game>
