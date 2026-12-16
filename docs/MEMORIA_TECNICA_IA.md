@@ -63,6 +63,14 @@ La rutina está implementada en los launchers v1/v2; la receta de prueba aislada
 
 `axis 1` es respaldo probado para arriba/abajo. Los hats son cero. No reasignar botones por suposición; el log raw de v1 inicial no identificaba semánticamente las direcciones, pero el mapa se precisó después y se aporta aquí como resultado validado.
 
+### Estado del botón FN y parches externos en `/storage`
+
+- **Procedencia:** según el informe del usuario, en una sesión externa de Ubuntu WSL se trabajó fuera de este repositorio, desde `~/R36S-GA36-V1.2-MODS-FIX/features`, sobre las imágenes locales `~/tekko_limpia/Tekko_Base_Limpia.img` y `~/tekko_libre/Tekko_100_Libre.img`. Estos archivos e imágenes no están disponibles en este checkout para inspección independiente.
+- **Referencia de fábrica reportada:** en `/usr/bin/emuelecRunEmu.sh`, línea 628, el usuario observó comentada la instrucción `#echo "464" > /sys/devices/platform/micro_gamepad/fn_key`. Se registra como hallazgo comunicado de aquella sesión, no como lectura repetida aquí del firmware original.
+- **Inyección preparada reportada para p8 (`/storage`):** `/storage/.config/r36/fn-remapeia`, `brilho-aplica` y `brilho-leitor`; `/storage/joypads/micro_gamepad.cfg`; y `/storage/.config/custom_start.sh`, apuntando a `/sys/class/backlight/backlight/brightness`.
+- **Estado y límites:** esto documenta trabajo externo comunicado; no incorpora esos parches al repositorio ni certifica sus contenidos, que se aplicaran a una tarjeta física, que la microSD de pruebas actual conserve la p8 modificada, ni que FN haya emitido un evento o funcionado en hardware. La presencia y el comportamiento en la tarjeta actual siguen pendientes de confirmación. No clasificar FN como validado en hardware hasta comprobarlo en el dispositivo.
+- **Verificación pendiente:** identificar y montar de forma segura la tarjeta de pruebas correcta, inspeccionar en su p8 las rutas anteriores y leer los archivos de vuelta; después arrancar y observar con una herramienta de entrada como `evtest` los eventos al pulsar FN, comparándolos con SELECT. Un resultado sin eventos no distingue por sí solo entre cableado, kernel y controlador. No modificar la tarjeta original ni asumir que las imágenes citadas corresponden a la tarjeta actualmente conectada.
+
 ## 3. Código, estructura del repo y operación
 
 ### Rutas versionadas
