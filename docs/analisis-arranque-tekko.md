@@ -82,4 +82,4 @@ Son resultados comunicados por el usuario, no pruebas reproducibles ejecutadas d
 
 Los binarios del userspace inspeccionados después de este informe son ARM de 32 bits con coma flotante hardware (`armhf`, `ld-linux-armhf.so.3`). El archivo de arquitectura del sistema indica `A33` y la GPU presente es Mali-400 MP2. EmulationStation se identifica como un fork de ArkOS/EmuELEC de 32 bits, no como un sistema RK3326 de 64 bits. Las cadenas RK3326 del arranque no describen el sistema que ejecuta los emuladores: una imagen hecha para RK3326 enciende y queda en negro en esta unidad.
 
-Esa conclusión no cambia el mapa de particiones de arriba ni autoriza a sustituir U-Boot. El uso de menús y emuladores sobre la tarjeta de pruebas está en [docs/USO-Y-EMULACION.md](docs/USO-Y-EMULACION.md).
+Esa conclusión no cambia el mapa de particiones de arriba ni autoriza a sustituir U-Boot. El uso de menús y emuladores sobre la tarjeta de pruebas está en [Uso de la consola y emuladores](USO-Y-EMULACION.md).

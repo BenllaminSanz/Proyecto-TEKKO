@@ -7,7 +7,7 @@ Repositorio del proyecto TEKKO ONE. Documenta el análisis técnico, las pruebas
 - [Memoria técnica operativa para futuras sesiones de IA](docs/MEMORIA_TECNICA_IA.md): hardware de audio/video validado, controles físicos, flujo de despliegue, estructura/versiones y cautelas de Git.
 - [Guía de restauración y migración](docs/GUIA_RESTAURACION_Y_MIGRACION.md): rollback del reproductor, clonación preventiva de microSD y reconstrucción sobre firmware compatible.
 - [Arquitectura y acceso físico de la TEKKO ONE](docs/ARQUITECTURA_Y_ACCESO_TEKKO.md): auditoría de solo lectura de la tarjeta conectada, procedimiento Windows/WSL2, particiones, arranque, servicios y stack MP3. Es la referencia actualizada; el análisis histórico de abajo conserva contexto de las imágenes previas.
-- [Análisis técnico del arranque](analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2 y recomendaciones seguras.
+- [Análisis técnico del arranque](docs/analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2 y recomendaciones seguras.
 - [Hallazgos de personalización](docs/HALLAZGOS-PERSONALIZACION.md): pruebas de tema, bootlogo, iconos y pantallas de carga, con sus límites y resultados comunicados.
 - [Uso de la consola y emuladores](docs/USO-Y-EMULACION.md): menús confirmados, PSP, GBA, Super Nintendo, Nintendo DS con DraStic, formatos de PlayStation y límites de Dreamcast.
 - [Registro de cambios](CHANGELOG.md): historial de la organización documental.
