@@ -12,7 +12,7 @@ Repositorio del proyecto TEKKO ONE. Documenta el análisis técnico, las pruebas
 
 ## Prototipo MP3 — en pausa (IATUS)
 
-El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) queda aislado como línea experimental independiente. El prototipo SDL2_mixer no se ha compilado ni validado en la consola; la variante anterior basada en `mpg123` falló al escribir audio. No instalarlo ni tratarlo como solución funcional hasta que se reanuden y documenten las pruebas.
+El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) queda aislado como línea experimental independiente. Incluye ahora la PoC **Hola Audio** con SDL2_mixer, Python `ctypes`, estado en pantalla y controles mínimos. Aún no se ha probado en la consola: instalar únicamente en una microSD de pruebas y no tratar como reproductor validado hasta revisar su log. La variante anterior basada en `mpg123` falló al escribir audio.
 
 ## Alcance y seguridad
 

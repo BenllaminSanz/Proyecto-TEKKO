@@ -1,0 +1,6 @@
+<!-- Agregar al gameList existente, junto con las entradas de Hola Audio y Hola Mundo. -->
+<game>
+  <path>./reproductor-v1/reproductor-v1-launcher.sh</path>
+  <name>Reproductor MP3</name>
+  <desc>Lista de musica: cruceta navega y cambia volumen, A pausa, L/R cambia pista, X alterna shuffle, B regresa.</desc>
+</game>

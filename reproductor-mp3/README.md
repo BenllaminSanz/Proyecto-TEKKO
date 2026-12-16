@@ -1,57 +1,54 @@
-# Prototipo propio de reproductor MP3 TEKKO ONE
+# Prototipo mínimo «Hola Audio» — TEKKO ONE
 
-> **Estado: en pausa (IATUS).** Este directorio es una línea experimental separada del proyecto general. No es un reproductor funcional listo para instalar: la ruta SDL2_mixer no se ha compilado ni probado en la consola, y el reproductor anterior con `mpg123` falló al escribir audio. No se recomienda ejecutar pruebas de reproducción hasta retomar el diagnóstico.
+**Estado: PoC actualizada tras la primera ejecución física; salida de audio y controles aún no validados.** El primer log detectó que SDL2 runtime del firmware no exporta `SDL_GameControllerAddMappingsFromFile`; la PoC ahora maneja ese símbolo opcional sin abortar en la carga. Esta iteración aísla SDL2_mixer en el userspace armhf confirmado y todavía no es el reproductor completo.
 
-## Diagnóstico del fallo
+## Qué hace
 
-El `play.sh` y `play.log` adjuntos muestran que `mpg123` sí abre la canción y reconoce sus metadatos y formato, pero falla al escribir el audio:
+- Busca primero `/storage/roms/music/test.mp3`. Si no existe, escoge el primer MP3 de la carpeta de Música en orden alfabético y anota la alternativa en el log.
+- Abre SDL2/SDL2_mixer desde las bibliotecas ya instaladas. No necesita cabeceras, compilador ni módulos Python adicionales: `hola-audio.py` llama las bibliotecas runtime con `ctypes` del Python 3.11 incluido. Tolera que builds antiguos del firmware no exporten `SDL_GameControllerAddMappingsFromFile`; en ese caso anota el aviso y continúa con el mapeo integrado de SDL.
+- Registra en `hola-audio.log` las rutas de las bibliotecas cargadas, versión runtime, presencia del decodificador MP3, resultado de `Mix_OpenAudio`, frecuencia/formato/canales, `SDL_AUDIODRIVER`, dispositivo ALSA anunciado, entorno PulseAudio, joystick/controladores detectados y eventos recibidos. No fija el driver en la primera ejecución, para observar la elección real de SDL.
+- Abre ventana fullscreen sencilla con texto bitmap: «REPRODUCIENDO», «PAUSADO» o «FIN DE PISTA», más el nombre del archivo.
+- Botón **A** pausa/reanuda. **B** o **Start** paran la pista, cierran SDL_mixer y salen al frontend. Al finalizar la canción permanece en la pantalla de estado hasta B/Start.
+- Conserva `stdout` y `stderr` juntos en `/storage/roms/ports_scripts/hola-audio/hola-audio.log`. No cambia controles ALSA ni fuerza PulseAudio/ALSA. Si SDL no abre audio, registra el error y vuelve al frontend sin intentar otras salidas automáticamente.
 
-```text
-Error in writing audio ... (Success?)!
-Deep trouble! Cannot flush to my output anymore!
-mpg123_rc=133
-```
+## Archivos del prototipo
 
-También aparece `aplay: ... write error: Input/output error`. El problema observado es la **salida ALSA/dispositivo de audio**, no una canción mal seleccionada ni prueba de MP3 corrupto. El script antiguo cambia `Speaker Function` y activa/silencia controles según `h2w`; el registro muestra esa ruta ambigua y luego el error persiste. No se debe seguir probando ese script: la estática y el bloqueo de imagen coinciden con el fallo del proceso de audio.
+- `hola-audio.py`: programa SDL2/SDL2_mixer y UI mínima.
+- `hola-audio-launcher.sh`: lanzador de Ports que selecciona `test.mp3` o, como alternativa, el primer MP3 de Música, captura diagnóstico y ejecuta Python.
+- `hola-audio-entry.xml`: fragmento para anexar como `<game>` al `gamelist.xml` ya existente.
+- `test-mp3-README.txt`: indica el nombre que debe tener la pista de prueba; aporta el propio MP3 desde tu colección.
 
-### Diagnóstico actualizado
+## Preparación segura en microSD de pruebas
 
-El informe nuevo confirma que el MP3 decodifica sin errores (`decode_test_rc=0`), hay una sola tarjeta ALSA (`audiocodec`) y un solo PCM de reproducción (`SUNXI-CODEC`, tarjeta 0/dispositivo 0). `aplay -L` anuncia `sysdefault:CARD=audiocodec`; no lista un PCM genérico `default`. El mezclador leído durante el diagnóstico muestra `Master` en 0 %, `Speaker Function` en `spk`, `Audio speaker out` apagado y `Audio speaker out left` apagado. No hay un estado PCM ocupado en esa instantánea.
+1. Hazlo **solo con una microSD duplicada/de pruebas**, nunca con la original. Apaga EmulationStation y expulsa la tarjeta limpiamente.
+2. En la partición FAT32 visible desde Windows, crea `F:\ports_scripts\hola-audio` y copia allí `hola-audio.py` y `hola-audio-launcher.sh`.
+3. El launcher crea `F:\ports_scripts\hola-audio\hola-audio.log` al iniciar; no hace falta crear un archivo extra.
+4. Copia un MP3 corto tuyo a `F:\music\test.mp3`. El contenido puede llamarse de otra forma; para la selección automática inicial debe llamarse exactamente `test.mp3`. Si no lo copias, el launcher escogerá el primer MP3 que encuentre en `F:\music`.
+5. Añade una entrada de juego al `gamelist.xml` ya existente del sistema Ports, usando como ruta `./hola-audio/hola-audio-launcher.sh` y el fragmento de `hola-audio-entry.xml`. **No reemplaces** el `gamelist.xml` ni quites las entradas Stardew/Hola Mundo.
+6. La configuración conocida del sistema `tekko_ports` invoca las rutas `.sh` mediante `/bin/bash`. El fragmento es solo una entrada `<game>` para el `gamelist.xml` de Ports: no incluye un `<command>` (la invocación la hace la configuración existente). No edites `es_systems.cfg` para esta PoC.
+7. Expulsa la tarjeta, vuelve a arrancar EmulationStation, entra en **Ports** y lanza **Hola Audio** una sola vez.
 
-La ejecución más reciente confirma que `amixer sset` en la tarjeta 0 sí funcionó: `Master` llegó a 10 % y ambas salidas de altavoz quedaron encendidas durante el intento. Aun así, `mpg123` volvió a fallar al escribir en ALSA (`wrote only 3584 of 4608`, código 133). Al salir, el script restauró `Master` a 0 % y apagó las salidas. Por tanto, el cambio de mezclador no soluciona el error de salida, incluso con el PCM directo `hw:0,0`. **Esta variante no es una solución funcional y no se deben hacer más pruebas de reproducción con ella.**
+No hace falta sustituir el actual `play.sh` de Música ni copiar `SDL-audio-probe`, `probar-audio-sdl.sh`, un binario compilado, cabeceras o librerías nuevas. La prueba queda separada en su propio subdirectorio. El log crece con cada sesión: conserva el resultado, o trúncalo solo después de guardarlo.
 
-## Resultado de `mpg123`
+## Cómo observar los backends
 
-- Última prueba: mixer verificado a 10 % y salidas encendidas; el PCM `hw:0,0` siguió fallando con código 133.
-- El script restaura los controles, pero se conserva solo como artefacto de diagnóstico/referencia; no instalar ni volver a probar hasta cambiar de enfoque.
-- Si se selecciona el marcador `00_DIAGNOSTICO_AUDIO.mp3`, sale sin reproducirlo; tampoco lo incluye en la lista de canciones.
-- Conserva la lista de canciones, teclas de mpg123/gptokeyb y un log con el código de salida.
-- Si la salida vuelve a fallar, muestra el código y termina en vez de aparentar que reproduce.
+La primera ejecución deja `SDL_AUDIODRIVER` sin alterar. En `F:\ports_scripts\hola-audio\hola-audio.log`, revisa:
 
-Archivo listo para probar: [`play.sh`](play.sh).
+- `SDL_GetCurrentAudioDriver=...`: backend efectivamente abierto por SDL (por ejemplo `alsa` o `pulseaudio`).
+- `aplay -L`: nombres PCM que anuncia el sistema; sirve para documentar ALSA, no para atribuirlo a SDL si el backend abierto es PulseAudio.
+- `PULSE_SERVER`, proceso `pulseaudio` y `LD_LIBRARY_PATH`: entorno presente al lanzar desde EmulationStation. El script conserva nombres de pista y rutas del usuario tal cual en el log.
+- `Mix_Init ... MP3`, `Mix_OpenAudio`, `Mix_QuerySpec`, `Mix_LoadMUS`: etapas de decodificación y salida, separadas en el registro.
 
-## Nueva vía: SDL2_mixer
+El campo `SDL_AUDIODRIVER` dice si había override solicitado; solo `SDL_GetCurrentAudioDriver` dice cuál quedó abierto. El log captura el entorno y enumera procesos, pero no observa un dispositivo ALSA abierto por otro proceso durante toda la reproducción.
 
-La imagen examinada contiene `libSDL2`, `libSDL2_mixer` y `libmpg123`. Para dejar de depender del ejecutable `mpg123`, este repositorio incorpora un prototipo en C que usa SDL2_mixer para abrir el dispositivo y decodificar/reproducir una sola pista durante un máximo de cinco segundos. Incluye el lanzador `play.sh` y el controlador de prueba `probar-audio-sdl.sh`; no constituyen todavía el reproductor completo.
+La ruta principal de botones es SDL GameController con la base de mapeos de EmuELEC. Si el mando no tiene un mapeo SDL reconocido, el fallback de joystick registra los índices físicos; en ese camino se supone A=0, B=1, Start=6. Ese mapeo raw **no está confirmado en hardware**: si los botones no responden, comparte el log antes de editar los índices.
 
-### Compilación
+Si hay un error o estática, B/Start debe cerrar el test si la UI sigue respondiendo. Si la pantalla se congela, aparece ruido fuerte o no vuelve el menú, no insistas: apaga la consola si es posible y no repitas. El prototipo **no** toca mixer ni cambia el nivel; comprueba/baja previamente el volumen físico.
 
-El host de esta sesión no tiene un compilador cruzado ARM ni un sysroot de desarrollo, y el listado de la imagen muestra bibliotecas compartidas, no cabeceras. `probe_sdl_mixer.py` compila el prototipo cuando se le proporciona un sysroot y un compilador ARM compatibles:
+## Reversión y diagnóstico a compartir
 
-```sh
-python3 probe_sdl_mixer.py --sysroot /ruta/al/sysroot --cc arm-linux-gnueabihf-gcc --output sdl-audio-probe
-```
+Para revertir, apaga la consola y elimina del `gamelist.xml` solo la entrada Hola Audio y la carpeta `F:\ports_scripts\hola-audio`; no cambies la configuración global de Ports. Comparte el tramo completo `===== Hola Audio start =====` / `===== Hola Audio end =====` de `F:\ports_scripts\hola-audio\hola-audio.log`, incluso si termina con código distinto de cero. El registro incluye el nombre y ruta de la pista seleccionada; revisa el archivo antes de compartirlo si quieres ocultar información personal. Si el problema fue una salida de audio anormal, descríbela aparte; conserva el último log antes de repetir.
 
-La arquitectura/ABI del ejecutable debe coincidir con la imagen. La función del script es construir un binario de prueba; **aún no se ha podido compilar aquí ni ejecutar en la consola**.
+## Límite técnico
 
-### Prueba cuando haya binario compatible
-
-1. Usa solo la microSD de pruebas y conserva `play.sh.antes-de-corregir`.
-2. Copia `play.sh`, `probar-audio-sdl.sh` y el ejecutable `sdl-audio-probe` a `F:\music`, conservando los MP3 y `mpg123.gptk`.
-3. El lanzador que ya ejecuta **Música** debe apuntar a `/storage/roms/music/play.sh`. No se reemplaza `mpg123` ni se modifican particiones de arranque.
-4. Antes de la prueba, baja el volumen físico al mínimo si existe. Selecciona una canción una sola vez. El prototipo verifica `Master` a 10 %, enciende temporalmente los altavoces y restaura los valores tras el test, que dura como máximo cinco segundos.
-5. Si hay estática, congelamiento, pantalla negra o silencio, apaga y no repitas. Comparte `F:\music\sdl-audio-probe.log`; para volver atrás restaura el script guardado. **No pruebes con el binario de esta arquitectura sin verificar que es compatible.**
-
-## Límite de la corrección
-
-La interfaz completa con lista navegable, pausa, anterior/siguiente y volumen queda pendiente. Primero necesitamos que el prototipo SDL2_mixer abra el dispositivo y entregue sonido en esta consola. No se atribuye que usar SDL por sí solo arregle el driver: es una hipótesis distinta que hay que validar con la prueba mínima antes de construir la aplicación.
+El firmware contiene las bibliotecas SDL runtime, Python 3.11 y `evdev`, pero no se hallaron SDL headers, pygame ni compilador. Esta PoC hace un enlace dinámico mediante `ctypes`; no demuestra que el símbolo/ABI de SDL2_mixer, la biblioteca MP3 decodificadora, el driver de sonido o el mapeo de botones sean funcionales hasta ejecutarla en la consola. Si A/B/Start no generan los botones SDL esperados, el log mostrará `joystick_count`, nombres e índices de botones recibidos; habrá que ajustar mapeo con evidencia, no adivinar.

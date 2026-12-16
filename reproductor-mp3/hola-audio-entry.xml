@@ -1,0 +1,6 @@
+<!-- Fragmento para anexar al gameList.xml EXISTENTE de ports_scripts. -->
+<game>
+  <path>./hola-audio/hola-audio-launcher.sh</path>
+  <name>Hola Audio</name>
+  <desc>Prueba de audio SDL2_mixer: A pausa/reanuda, B o Start regresa al menú. Log en hola-audio/hola-audio.log.</desc>
+</game>
