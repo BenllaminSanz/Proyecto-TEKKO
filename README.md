@@ -1,19 +1,17 @@
 # Proyecto TEKKO ONE
 
-Documentación técnica del análisis de una TEKKO ONE con placa `GA36-MB V1.2-20260416` y SoC Rockchip RK3326, y registro de las pruebas de personalización realizadas por el usuario.
+Repositorio del proyecto TEKKO ONE. La documentación general sobre el dispositivo y sus personalizaciones se mantiene separada del prototipo de reproductor MP3, que está **en pausa (IATUS)** y no se considera funcional ni listo para instalar.
 
-## Documentos
+## Proyecto general
 
-- [Análisis técnico de la imagen de arranque](analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2, límites y comprobaciones seguras.
-- [Hallazgos de personalización](docs/HALLAZGOS-PERSONALIZACION.md): resultado del tema JEBES, incidencia de la primera variante y estado de las pruebas posteriores.
-- [Cambios de esta limpieza](CHANGELOG.md): alcance de la depuración para publicar una versión documental.
+- [Análisis técnico del arranque](analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2 y recomendaciones seguras.
+- [Hallazgos de personalización](docs/HALLAZGOS-PERSONALIZACION.md): pruebas de tema, bootlogo, iconos y pantallas de carga, con sus límites y resultados comunicados.
+- [Registro de cambios](CHANGELOG.md): historial de la organización documental.
+
+## Prototipo MP3 — en pausa (IATUS)
+
+El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) queda aislado como línea experimental independiente. El prototipo SDL2_mixer no se ha compilado ni validado en la consola; la variante anterior basada en `mpg123` falló al escribir audio. No instalarlo ni tratarlo como solución funcional hasta que se reanuden y documenten las pruebas.
 
 ## Alcance y seguridad
 
-Este repositorio contiene informes, no un firmware instalable ni una imagen de tarjeta. Se retiraron imágenes de disco, extracción del sistema operativo, recursos de tema, respaldos y archivos personales. No contiene ROMs, BIOS, música ni binarios para flashear.
-
-Las conclusiones distinguen entre observaciones de archivos, pruebas comunicadas por el usuario e hipótesis aún no confirmadas. Cualquier prueba en el dispositivo debe hacerse sobre una tarjeta de trabajo; conservar intactas la tarjeta original y su copia de respaldo. No flashear cargadores de otros modelos.
-
-## Publicación
-
-Revisar el contenido y el estado de Git antes de publicar. Los cambios locales quedan preparados en la rama actual; no se han subido a GitHub.
+Este repositorio contiene documentación y código fuente de prototipos, no un firmware instalable ni una imagen de tarjeta. No contiene ROMs, BIOS, música personal, imágenes de disco ni binarios para flashear. Las pruebas en el dispositivo deben hacerse en una tarjeta de trabajo, manteniendo intacta la tarjeta original y sus respaldos. No flashear cargadores de otros modelos.

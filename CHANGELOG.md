@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-15 — Separación del prototipo MP3
+
+- Se mantiene la documentación de análisis del arranque y personalización como parte general del proyecto.
+- Se documenta `reproductor-mp3/` como línea experimental separada y en pausa (IATUS); no se presenta como reproductor funcional.
+- Se resguardaron los prototipos y pruebas locales anteriores en la rama `backup-pruebas`.
+
 ## 2026-12-11 — Limpieza documental para GitHub
 
 - Se reorganizó el contenido como documentación del análisis de TEKKO ONE, con un README de entrada y documentos separados para análisis técnico y hallazgos de personalización.
