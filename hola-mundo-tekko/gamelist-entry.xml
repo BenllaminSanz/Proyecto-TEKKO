@@ -1,0 +1,5 @@
+<!-- Añadir dentro de <gameList> de /storage/roms/ports_scripts/gamelist.xml -->
+<game>
+  <path>./hola-mundo.sh</path>
+  <name>Hola Mundo</name>
+</game>

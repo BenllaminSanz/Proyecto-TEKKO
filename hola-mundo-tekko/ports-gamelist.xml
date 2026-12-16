@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<gameList>
+  <game>
+    <path>./Stardew Valley.sh</path>
+    <name>星露谷物语</name>
+  </game>
+  <game>
+    <path>./hola-mundo.sh</path>
+    <name>Hola Mundo</name>
+  </game>
+</gameList>

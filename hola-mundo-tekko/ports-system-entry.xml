@@ -1,0 +1,10 @@
+<!-- Fragmento: añadir dentro de <systemList> en es_systems.cfg. -->
+<system>
+  <name>tekko_ports</name>
+  <fullname>Ports</fullname>
+  <path>/storage/roms/ports_scripts</path>
+  <extension>.sh .SH</extension>
+  <command>bash &quot;%ROM%&quot;</command>
+  <platform>ports</platform>
+  <theme>ports</theme>
+</system>
