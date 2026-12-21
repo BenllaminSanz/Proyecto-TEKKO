@@ -94,4 +94,4 @@ Hay tres juegos y Flycast ya está en 320x240, sin ampliar la imagen. En la carp
 
 Quedan en uso el tema que ya carga, los menús de la consola y los ajustes de PSP, GBA, Super Nintendo y Nintendo DS descritos arriba. La variante de tema que dejó la interfaz cargando sin parar no se vuelve a instalar.
 
-Los iconos de batería se sustituyeron en la tarjeta de prueba y todavía no se han mirado en la pantalla. Esa comprobación se hace con la microSD en la consola.
+El usuario confirmó que los iconos de batería ya se ven en la pantalla. Después se homologaron al tema oscuro: fondo `rgb(18, 28, 26)` y trazo `rgb(125, 194, 147)`. Esa homologación quedó escrita en `E:\bat` y en el aviso `/flash/low_pwr.bmp`. Al abrir un juego, la carga usa ahora la pantalla TEKKO `Cargando`. El usuario confirmó que la homologación se ve bien. Esa pantalla es una imagen fija.

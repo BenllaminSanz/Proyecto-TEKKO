@@ -1,0 +1,5 @@
+<game>
+  <path>./reproductor-v3/reproductor-v3-launcher.sh</path>
+  <name>Reproductor MP3</name>
+  <desc>Biblioteca por carpetas, ahora suena, progreso, busqueda, shuffle, repeticion, reinicio y temporizador.</desc>
+</game>

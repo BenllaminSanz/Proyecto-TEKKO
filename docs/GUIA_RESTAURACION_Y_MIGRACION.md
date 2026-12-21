@@ -19,14 +19,14 @@ Este escenario corrige solo la aplicación Ports; no reinstala ni modifica el si
 2. Comprueba si la etiqueta existe: `git tag --list v1.0-audio-ok`. En el checkout inspeccionado la lista de tags estaba vacía; si no aparece, **no** ejecutes checkout suponiendo que el nombre existe.
 3. Si la etiqueta existe y estás dispuesto a entrar en detached HEAD, `git checkout v1.0-audio-ok` permite examinar/extraer esa versión. Para volver a la rama de trabajo: `git switch feat/mp3-v2-ui`.
 4. Si la etiqueta no existe, localiza el commit base en `git log --oneline --decorate --all` y compara con `git show <commit>:reproductor-mp3/reproductor-v1.py`. También puedes copiar de nuevo los archivos v1 versionados desde la carpeta `reproductor-mp3/`; no uses comandos destructivos como `reset --hard` para una recuperación selectiva.
-5. No borres `hola-audio`, `reproductor-v1` ni `gamelist.xml` como conjunto. El fragmento v1 permanece en `reproductor-mp3/reproductor-v1-entry.xml`.
+5. No borres `hola-audio`, `reproductor-v1` ni `gamelist.xml` como conjunto. El fragmento v1 permanece en `reproductor-mp3/reproductor-v1-entry.xml`. El fragmento actual de v3 está en `reproductor-mp3/reproductor-v3-entry.xml`.
 
 ### A2. Restaurar la instalación de la microSD (`F:`)
 
 1. Apaga consola y conecta únicamente la tarjeta de trabajo. Verifica identidad y volumen FAT32 `F:` antes de escribir.
 2. En `F:\ports_scripts\reproductor-v1\`, renombra los archivos actuales con sufijo de fecha o restaura los `.bak` más recientes de `reproductor-v1.py` y `reproductor-v1-launcher.sh`. Copia luego la versión v1 validada desde el repo/local de confianza. Si la v2 estaba instalada como aplicación separada, no necesitas tocar v1.
 3. Si falla solo el catálogo, abre `F:\ports_scripts\gamelist.xml`, restaura `gamelist.xml.bak` fechado y conserva todas las demás entradas. Valida el XML completo; no reemplaces el archivo por el fragmento `.xml` de una app.
-4. Alternativamente, para diagnóstico/reproducción mínima, vuelve a la entrada y carpeta `hola-audio` (archivos en `reproductor-mp3/`) sin cambiar `es_systems.cfg`, el sistema operativo ni el `play.sh` de Música. `Hola Audio` es una app de Ports aparte.
+4. Alternativamente, para diagnóstico/reproducción mínima, vuelve a la entrada y carpeta `hola-audio`. En el repositorio esos archivos de prueba están en `reproductor-mp3/archivo/`. En la tarjeta, la carpeta instalada sigue siendo `F:\ports_scripts\hola-audio`. No cambies `es_systems.cfg`, el sistema operativo ni el `play.sh` de Música.
 5. Expulsa limpiamente la tarjeta. Arranca una vez y verifica pantalla/sonido. Si el audio falla de nuevo, conserva el log completo y no repitas tras estática, pantalla negra o bloqueo.
 
 **Control de audio al salir:** un cierre normal debe terminar con `app_exit_code=0` y el launcher debe registrar la lectura de vuelta de los controles ALSA restaurados. Si el cierre fue por pérdida de energía, el firmware puede haber quedado con mixer distinto; comprueba EmulationStation antes de asumir que el código de rollback es defectuoso.
@@ -77,7 +77,7 @@ Este escenario es el último recurso. **No flashear firmware genérico de R36S/R
 2. No copies comandos antiguos suponiendo `/dev/sde8`: el mismo lector se enumeró también como `/dev/sdf`. La p8 ext4 de `/storage` es la partición que contiene la configuración persistente; los mountpoints `/mnt/teko_*` dependen de la sesión.
 3. Monta la ext4 en `/mnt/teko_sys` (o mountpoint elegido) solo después de confirmar origen/dispositivo y contar con imagen de respaldo. El primer examen se hace read-only; solo remonta en escritura con autorización para restaurar.
 4. Si existe una copia compatible de `es_systems.cfg`, consérvala como `es_systems.cfg.bak` antes de editar y combina/restaura solo la definición Ports. Mantén `/storage/roms/ports_scripts` y `/bin/bash "%ROM_RAW%"` si son los valores de esa imagen. Si no hay copia compatible, conserva la configuración limpia: el repositorio no incluye un `es_systems.cfg` completo para reemplazarla.
-5. Restaura el boot logo de **640×480 BMP** solo desde un respaldo del usuario o una fuente confirmada para esa placa; no está versionado en Git. Identifica qué fichero y partición consume el firmware: la auditoría encontró `BOOTLOGO.BMP` en p2 FAT16 y `/flash/low_pwr.bmp` en p7 y no demuestra que sean el mismo splash. Haz respaldo fechado antes de sustituirlo; no conviertas ni cambies dimensiones a ciegas.
+5. Restaura las imágenes de arranque solo desde un respaldo del usuario o una fuente confirmada para esa placa; no están versionadas en Git. La primera imagen es `bootlogo.bmp` de p2, 640×480. La segunda es `splash-1080.raw` dentro de `SYSTEM`, en p7. `low_pwr.bmp` es el aviso de batería. El mecanismo y el procedimiento de respaldo están en [Imágenes de arranque](IMAGENES_DE_ARRANQUE.md). Antes de sustituir cualquiera de esos archivos, guarda y verifica los primeros `1732268032` bytes de la tarjeta de trabajo. Si el arranque falla, restaura esa región en lugar de reescribir la partición de ROMs.
 6. Después de cambios: `sync`, `umount` del filesystem, verifica que no quede montado con `findmnt` y ejecuta `usbipd detach --busid 2-2`. No retires la tarjeta antes del desmontaje.
 
 ### C3. Restaurar scripts, catálogo y música por FAT32 (`F:`)
@@ -101,5 +101,7 @@ Este escenario es el último recurso. **No flashear firmware genérico de R36S/R
 - [Memoria técnica operativa](MEMORIA_TECNICA_IA.md)
 - [README de reproductores](../reproductor-mp3/README.md)
 - [Reproductor v1](../reproductor-mp3/reproductor-v1-README.md)
-- [Reproductor v2](../reproductor-mp3/reproductor-v2-README.md)
+- [Reproductor v3](../reproductor-mp3/reproductor-v3-README.md)
+- [Archivo de pruebas](../reproductor-mp3/archivo/README.md)
+- [Reproductor v2 archivado](../reproductor-mp3/archivo/reproductor-v2-README.md)
 - [Arquitectura y acceso físico](ARQUITECTURA_Y_ACCESO_TEKKO.md)

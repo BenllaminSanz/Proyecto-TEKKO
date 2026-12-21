@@ -1,5 +1,7 @@
 # Prototipo mínimo «Hola Audio» — TEKKO ONE
 
+**Archivo de prueba.** Los archivos de esta PoC quedaron en `reproductor-mp3/archivo/`.
+
 **Estado: PoC actualizada tras la primera ejecución física; salida de audio y controles aún no validados.** El primer log detectó que SDL2 runtime del firmware no exporta `SDL_GameControllerAddMappingsFromFile`; la PoC ahora maneja ese símbolo opcional sin abortar en la carga. Esta iteración aísla SDL2_mixer en el userspace armhf confirmado y todavía no es el reproductor completo.
 
 ## Qué hace

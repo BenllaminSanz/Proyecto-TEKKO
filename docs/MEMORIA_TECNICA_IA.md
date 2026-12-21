@@ -1,6 +1,6 @@
 # Memoria técnica operativa para futuras sesiones de IA
 
-**Proyecto:** TEKKO ONE / consola R36S · **Revisión de placa referida:** `GA36-MB V1.2-20260416` · **Actualizada:** 2026-12-16.
+**Proyecto:** TEKKO ONE / consola R36S · **Revisión de placa referida:** `GA36-MB V1.2-20260416` · **Actualizada:** 2026-12-19.
 
 Esta memoria resume hechos del repositorio, logs de hardware aportados y estado Git inspeccionado. Antes de modificar hardware, volver a comprobar la identidad y el estado de la tarjeta: no asumir que las letras de unidad o `/dev/sdX` persisten entre sesiones.
 
@@ -12,7 +12,7 @@ Esta memoria resume hechos del repositorio, logs de hardware aportados y estado 
 - El driver de audio SDL abierto fue `alsa`; la tarjeta/PCM se identifica como `audiocodec` / `SUNXI-CODEC sndcodec-0`. La receta probada dirigió el audio a altavoces y restauró los controles al salir.
 - El registro de la tarjeta de trabajo contiene `HealthStatus: Warning` para `F:` (volumen FAT32, tarjeta física USB serie `121220160204`, 64 GB nominales). Tratarlo como señal para clonar pronto, no como prueba de causa concreta ni como diagnóstico de celdas; evitar escrituras innecesarias hasta crear y verificar imagen completa.
 - **Estado de Git observado en este checkout:** rama actual `feat/mp3-v2-ui`, commit `e585286` (“añade una v2 aislada…”), con `main` en `baff261` y `backup-pruebas` disponible. El comando local `git tag --list` no mostró etiquetas; por tanto `v1.0-audio-ok` está solicitada/referida como punto de rollback, pero **no está presente en el conjunto de tags observado**. Verificar de nuevo en cualquier sesión antes de hacer checkout.
-- El repo tiene fuentes y fragmentos para `hola-audio`, `reproductor-v1` y `reproductor-v2`; los registros físicos entregados se localizaron en la carpeta privada `/local/Proyecto-Tekko/`, no como logs versionados en el repo. No copiar canciones ni logs con rutas/nombres privados al repositorio.
+- El repo tiene la versión actual `reproductor-v3`, el rollback `reproductor-v1` y el archivo de pruebas en `reproductor-mp3/archivo/` (`hola-audio`, v2, sondas y `play.sh`). Los registros físicos entregados se localizaron en la carpeta privada `/local/Proyecto-Tekko/`, no como logs versionados en el repo. No copiar canciones ni logs con rutas/nombres privados al repositorio.
 
 ## 2. Hardware, SDL y audio validados
 
@@ -72,8 +72,8 @@ La rutina está implementada en los launchers v1/v2; la receta de prueba aislada
 - **Archivos instalados en p8 desde los módulos locales:** `.config/r36/fn-remapeia` (feature `20-controle-posicional`) y `.config/r36/brilho-aplica`, `brilho-leitor`, `brilho-es-sync` (feature `62-brilho-fn`), más `joypads/micro_gamepad.cfg` de la feature 20. Los cuatro scripts tienen modo 755. Se reescribieron rutas `/usr/lib/r36` a `/storage/.config/r36` donde aparecían, y en `brilho-aplica` se cambió el destino de brillo a `/sys/class/backlight/backlight/brightness`. No se instalaron módulos opcionales de zram ni batería.
 - **Configuración preservada y validaciones de archivos:** `es_systems.cfg` y `emuelec.conf` no se editaron; `es_systems.cfg` conserva la ruta `<path>/storage/roms/ports_scripts</path>`. Pasaron `bash -n` para los tres scripts shell y `custom_start.sh`, análisis AST para `brilho-es-sync`, comprobación de rutas de brillo y ausencia de las rutas antiguas en los scripts instalados. El `micro_gamepad.cfg` de la feature conserva `input_select_btn = "8"`; `fn-remapeia` cambia `input_enable_hotkey_btn` a `"10"` solo si logra escribir 316 en `fn_key`, y lo deja en `"8"` si falla.
 - **Prueba posterior en consola (reportada por el usuario):** la tarjeta arrancó normalmente al menú, pero FN + D-pad arriba/abajo no ajustó el brillo y FN + X no abrió RetroArch; Select + X sí abrió RetroArch. Esto confirma que la inyección anterior no restituyó FN en esta tarjeta. El resultado concuerda con que `fn-remapeia` no haya aplicado `316` ni dejado `input_enable_hotkey_btn = "10"`; esos valores deben comprobarse directamente en la siguiente sesión mediante diagnóstico, no inferirse solo por el síntoma.
-- **Corrección preparada para la próxima conexión, aún no aplicada:** antes de invocar `fn-remapeia`, esperar hasta 15 s al nodo `/sys/devices/platform/micro_gamepad/fn_key` con el bucle solicitado (`for i in $(seq 1 30); do [ -e /sys/devices/platform/micro_gamepad/fn_key ] && break; sleep 0.5; done`). Invocar esta secuencia desde `custom_start.sh` y también desde `autostart.sh` según pide el usuario; sin embargo, la cabecera actualmente leída de `autostart.sh` advierte que ese archivo no tiene efecto y remite a `custom_start.sh`, por lo que no asumir que ambas vías se ejecutan. Crear el marcador vacío `/storage/roms/r36-diagnostico` para que los scripts registren eventos en `/storage/roms/r36-brilho.log`. Antes de editar, releer los archivos actuales de p8, volver a respaldar cualquier configuración existente y preservar `ports_scripts`, `es_systems.cfg` y el resto de `custom_start.sh`. No tocar p7. Tras el montaje, verificar de nuevo los registros de FN, retorno de `fn_key` y `input_enable_hotkey_btn`.
-- **Estado actual:** modificación en archivos de p8 aplicada, pero funcionalidad de FN **no confirmada y fallida en la prueba reportada**. La corrección descrita arriba queda pendiente de que el usuario vuelva a adjuntar el lector USB para aplicarla y, después, repetir la prueba en consola.
+- **Lectura posterior de `custom_start.sh`:** el archivo en p8 ya espera el nodo `fn_key`, hasta 40 intentos de 0,5 s, y después llama a `fn-remapeia`, `brilho-aplica` y `brilho-leitor`. `autostart.sh` sigue diciendo que no tiene efecto. `micro_gamepad.cfg` conserva `input_enable_hotkey_btn = "8"`. Esa espera no demuestra que FN funcione. La prueba física anterior siguió sin eventos de FN.
+- **Estado actual:** los archivos de p8 están instalados y `custom_start.sh` ya incluye la espera. FN sigue sin validarse en hardware.
 
 ## 3. Código, estructura del repo y operación
 
@@ -81,10 +81,10 @@ La rutina está implementada en los launchers v1/v2; la receta de prueba aislada
 
 ```text
 reproductor-mp3/
-  hola-audio.py, hola-audio-launcher.sh, hola-audio-entry.xml
   reproductor-v1.py, reproductor-v1-launcher.sh, reproductor-v1-entry.xml
-  reproductor-v2.py, reproductor-v2-launcher.sh, reproductor-v2-entry.xml
-  probar-audio-sdl.sh, probe_sdl_mixer.py, README y notas de cada versión
+  reproductor-v3.py, reproductor-v3-launcher.sh, reproductor-v3-entry.xml
+  README.md, reproductor-v1-README.md, reproductor-v3-README.md
+  archivo/   # Hola Audio, v2, sondas, play.sh y sus notas
 docs/
   ARQUITECTURA_Y_ACCESO_TEKKO.md
   HALLAZGOS-PERSONALIZACION.md
@@ -104,13 +104,13 @@ docs/
 
 **Ruta rápida — Windows/FAT32:** usarla para Python, `.sh`, entradas XML (`gamelist.xml`) y música. Apagar consola, confirmar que `F:` corresponde a la tarjeta de trabajo por modelo/serie/capacidad y comprobar estado de salud. Antes de reemplazar, crear `.bak` fechado (por ejemplo `reproductor-v1.py.bak-YYYYMMDD-HHMMSS`) en la misma carpeta y preservar el gamelist completo. Validar `python -m py_compile` cuando se use Python local, `bash -n` para los launchers y XML parseado; copiar solo archivos necesarios; leerlos de vuelta/hash si la plataforma lo permite. Al terminar, vaciar caché con mecanismo Windows de flush/eject seguro y expulsar la unidad antes de retirar. Nunca editar mientras EmulationStation está en ejecución.
 
-**Ruta de sistema — WSL2 Ubuntu + `usbipd`:** solo para archivos de partición Linux `ext4`, como `es_systems.cfg` o boot splash/logo que realmente estén ahí. La auditoría encontró p8 como ext4 `/storage`, y p2 FAT16 auxiliar con recursos; confirmar ubicación del fichero antes de elegir método. Conectar con `usbipd attach --wsl --busid 2-2` si corresponde al lector conectado, confirmar disco por serial/capacidad y dispositivo/particiones con `lsblk`, sin confiar en `/dev/sde` (en otra sesión fue `/dev/sdf`). Montar en `/mnt/teko_*`, usar `sync`, desmontar con `umount`, comprobar `findmnt` y luego `usbipd detach`. No usar WSL para editar scripts/FAT accesibles por `F:`; no ejecutar `fsck`, no reparar automáticamente, y no montar ext4 en escritura sin autorización y respaldo.
+**Ruta de sistema — WSL2 Ubuntu + `usbipd`:** solo para archivos de partición Linux `ext4`, como `es_systems.cfg`. La auditoría encontró p8 como ext4 `/storage`, y p2 FAT16 auxiliar con recursos. La segunda imagen de encendido no está en p8: está en `SYSTEM`, dentro de p7. Confirmar ubicación del fichero antes de elegir método. Ver `docs/IMAGENES_DE_ARRANQUE.md`. Conectar con `usbipd attach --wsl --busid 2-2` si corresponde al lector conectado, confirmar disco por serial/capacidad y dispositivo/particiones con `lsblk`, sin confiar en `/dev/sde` (en otra sesión fue `/dev/sdf`). Montar en `/mnt/teko_*`, usar `sync`, desmontar con `umount`, comprobar `findmnt` y luego `usbipd detach`. No usar WSL para editar scripts/FAT accesibles por `F:`; no ejecutar `fsck`, no reparar automáticamente, y no montar ext4 en escritura sin autorización y respaldo.
 
 ## 4. Git: convenciones y cautelas
 
 - Checkout verificado: `feat/mp3-v2-ui`; el repo además tenía `main`, `backup-pruebas` y refs remotas. La documentación solicitada debe vivir en esta rama del repositorio.
 - El tag de rollback `v1.0-audio-ok` no apareció al ejecutar `git tag --list` en este checkout. **No afirmar que existe ni usar `git checkout v1.0-audio-ok` sin comprobarlo**; si no está local/remoto, restaurar archivos desde `reproductor-mp3/` del commit de base apropiado o seleccionar el commit con evidencia. No crear tags sin petición explícita.
-- `reproductor-v1` corresponde al reproductor funcional y punto de reversión técnico; la rama `feat/mp3-v2-ui` añade v2 aislada. Las carpetas/entradas de las tres apps deben permanecer independientes.
+- `reproductor-v1` corresponde al punto de reversión técnico y sigue versionado. `reproductor-v3` es la versión actual y el usuario la aprobó en consola. En la tarjeta de trabajo, Ports muestra solo esa versión de MP3; las anteriores y Hola Mundo se apartaron de `ports_scripts`. Hola Mundo está en `archivo/hola-mundo-tekko/`. Stardew Valley se listaba como `星露谷物语`. Su último log fue `Exec format error` al ejecutar Mono aarch64; este userspace es ARM de 32 bits.
 - Repo limpio antes de esta tarea (en status de inicio no había modificaciones); no hacer pull automático. Un intento previo de fast-forward se abortó porque cambios locales en `README.md` y `CHANGELOG.md` iban a ser sobrescritos.
 
 ## 5. Referencias de respaldo y límites conocidos
@@ -118,11 +118,14 @@ docs/
 - No hay logs de hardware en el tree versionado que permitan revalidar hoy su contenido línea por línea; se usaron las referencias de conversaciones y la documentación disponible. No presentar como observado lo que solo está en un archivo de la carpeta personal sin indicar procedencia.
 - `HealthStatus: Warning` está observado en una lectura de Windows del volumen FAT32. Las lecturas posteriores citadas para otras sesiones dieron `Healthy`; el estado puede depender de sesión, lector, montaje o herramientas. Mientras la advertencia exista, la decisión prudente es imagen sector-a-sector y verificación, no operar muchas horas sobre la tarjeta.
 - Auditoría de sistema previa: MBR y particiones p1 FAT32 (datos), p2 FAT16 auxiliar, p3 extendida, p5 entorno, p6 Android boot/kernel/initramfs, p7 FAT16 `ARKOS` con `SYSTEM` SquashFS, p8 ext4 `/storage`. Los nombres físicos de dispositivo varían por sesión.
+- Imágenes de encendido, 2026-12-19: la primera es `bootlogo.bmp` en p2; la segunda es `/usr/config/splash/splash-1080.raw` dentro de `SYSTEM`. El usuario confirmó en consola la pantalla verde de prueba y la segunda imagen TEKKO con el subtítulo `Modificada`. En esa última prueba el sistema arrancó. El detalle y el respaldo de la región de arranque están en `docs/IMAGENES_DE_ARRANQUE.md`. Si el arranque falla, restaurar solo los primeros `1732268032` bytes desde el respaldo externo.
+- Carga de juego: `emuelecRunEmu.sh` muestra `/storage/.config/splash/loading-game.png` con `mpv`. Ese PNG era la pantalla R36S “Please Wait” y se sustituyó en storage por la pantalla TEKKO `Cargando`. El usuario confirmó que la homologación se ve bien. La pantalla de carga es una imagen fija. Los iconos de batería visibles están en la partición `Volumn`, carpeta `bat`. El aviso de batería baja usa `/flash/low_pwr.bmp` en p7. Ambos se homologaron al tema oscuro. `SYSTEM` conservó el hash de la segunda imagen `Modificada`.
+- Partición Linux: p8 es el ext4 montado como `/storage`. El inventario del 2026-12-19 está en `docs/PARTICION_LINUX.md`. `roms` dentro de p8 está vacío porque p1 se monta encima. No copiar de ahí logs, BIOS ni archivos de identidad.
 - No copiar ROMs, BIOS, MP3, imágenes completas, logs con información privada o recursos personales a Git.
 
 ## 6. Lista de inicio para una IA nueva
 
-1. Lee esta memoria, el README de raíz y el README de la app que vayas a tocar; para cambios de audio consulta además `docs/ARQUITECTURA_Y_ACCESO_TEKKO.md`.
+1. Lee esta memoria, el README de raíz y el README de la app que vayas a tocar; para cambios de audio consulta además `docs/ARQUITECTURA_Y_ACCESO_TEKKO.md`. Para el contenido de `/storage`, lee `docs/PARTICION_LINUX.md`.
 2. Ejecuta `git status --short --branch`, `git branch --list`, `git tag --list` y confirma qué commit contiene el último comportamiento conocido.
 3. Separa “código versionado” de “lo que efectivamente está desplegado en la SD”. No dar por hecho que v2 ya está en hardware solo porque existe en Git.
 4. Para ALSA aplica snapshot → ajuste temporal verificado → restauración exacta, con `Master` inicial a 10%.

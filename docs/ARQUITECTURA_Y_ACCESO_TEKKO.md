@@ -11,7 +11,7 @@
 - El firmware es una imagen personalizada de **EmuELEC 4.7-Nexus devel**, userspace ARMv7 hard-float 32 bits (`armhf`) para Allwinner `A33`, con GPU Mali-400. El `LIBREELEC_ARCH` dice `OdroidGoAdvance.aarch64`, pero los ejecutables reales observados son ELF ARM EABI5 32-bit hard-float y `/ee_arch` dice `A33`. No usar imágenes 64-bit/RK3326 por ese nombre de arquitectura discrepante.
 - Arranque: U-Boot con entorno persistente -> kernel + initramfs en partición 6 -> initramfs monta p7 como `/flash`, `SYSTEM` como `/sysroot`, p8 como `/storage`, p1 como `/storage/roms`; `switch_root` a systemd. El target de systemd es `emuelec.target`; el servicio `emustation.service` arranca EmulationStation y reinicia si termina.
 - `EmulationStation` y el reproductor MP3 usan el userspace del firmware, no la distro Ubuntu del PC. No están definidos globalmente `SDL_VIDEODRIVER` ni `SDL_AUDIODRIVER` en el environment del frontend; varios launchers de emuladores exportan explícitamente `SDL_AUDIODRIVER=alsa`.
-- MP3: están incluidos `mpg123 1.28.2`, FFmpeg/libav, ALSA (`aplay`, `amixer`, `libasound`) y las runtime SDL2/SDL2_mixer/SDL2_ttf. **No** se encontraron compilador, `sdl2-config`, pkg-config ni cabeceras SDL; Python 3.11 y el paquete `evdev` sí están, `pygame` no. La presencia de libs no demuestra que SDL2_mixer funcione con el códec de esta placa.
+- MP3: están incluidos `mpg123 1.28.2`, FFmpeg/libav, ALSA (`aplay`, `amixer`, `libasound`) y las runtime SDL2/SDL2_mixer/SDL2_ttf. **No** se encontraron compilador, `sdl2-config`, pkg-config ni cabeceras SDL; Python 3.11 y el paquete `evdev` sí están, `pygame` no. La auditoría de 2026-12-15 solo comprobó que las bibliotecas estaban presentes. Después, el reproductor SDL2_mixer sí produjo audio en hardware.
 - No existen nodos de audio PCM ni `/dev/input` en el árbol SquashFS offline; la estructura `SYSTEM/dev` está vacía/ mínima. La inspección offline no permite afirmar qué nodos se crean al arrancar el kernel en hardware.
 
 ## 1. Acceso físico: Windows + WSL2 Ubuntu
@@ -70,7 +70,7 @@ Sectores de 512 bytes. Nombres/UUID de la salida en esta sesión:
 | `/dev/sdf5` (p5) | 139,264 | 172,031 | 32,768 | 16 MiB | `0x83` Linux | datos/entorno U-Boot | — | Entorno persistente de U-Boot; strings leídos incluyen bootcmd/args (ver abajo). |
 | `/dev/sdf6` (p6) | 172,032 | 237,567 | 65,536 | 32 MiB | `0x83` Linux | contenedor Android `boot` | — | Encabezado `ANDROID!`, kernel 10,729,636 bytes y ramdisk gzip 3,104,502 bytes, página 2048. La cabecera contiene cmdline para root p7 y disk p8. |
 | `/dev/sdf7` (p7) | 237,568 | 1,286,143 | 1,048,576 | 512 MiB | `0x83` Linux | FAT16 `ARKOS`, UUID `1108-1713` | `1108-1713` | Volumen boot/flash del initramfs; incluye `/SYSTEM` (421,666,816 bytes) y `low_pwr.bmp`. Montado en `/flash`; `/flash/SYSTEM` es root SquashFS. |
-| `/dev/sdf8` (p8) | 1,286,144 | 3,383,335 | 2,097,192 | 1 GiB | `0x83` Linux | ext4 | `a83fb961-c639-4521-9722-37c79eccb2c9` | Almacenamiento persistente, montado `/storage`; configura y guarda user data, etc. |
+| `/dev/sdf8` (p8) | 1,286,144 | 3,383,335 | 2,097,192 | 1 GiB | `0x83` Linux | ext4 | `a83fb961-c639-4521-9722-37c79eccb2c9` | Almacenamiento persistente, montado `/storage`. El inventario está en [Partición Linux](PARTICION_LINUX.md). |
 
 MBR disk ID `0x2e7a4787`, `lsblk` informa PARTUUIDs `2e7a4787-01` … `-08`. La tabla se declara con p1 solapando el último sector del contenedor extendido (p1 comienza en 3,383,336 y p3 termina en 3,383,336 inclusive); el layout es atípico pero la tarjeta arranca según pruebas previas del usuario. No reparar/reparticionar por esta observación.
 
@@ -123,6 +123,10 @@ El `ISSUE` genérico describe EmuELEC como basado en CoreELEC para dispositivos 
 
 5. **EmulationStation:** `emustation.service` requiere `/var/lock/start.games`; fija `HOME=/storage`, carga `/storage/.config/emulationstation/scripts/es_env.sh`, corre `emustation-config` y `/usr/bin/killes.sh` como pre-start, luego `emulationstation`; `Restart=always`, `RestartSec=2`. Así queda como frontend de control/pantalla al que vuelve un juego cuando sale. No se deduce de estos archivos el reparto de eventos físicos en ejecución: depende de input SDL/eventlircd y del propio frontend.
 
+### Imágenes de encendido
+
+La inspección posterior del 2026-12-19 separa dos pantallas. `bootlogo.bmp` de p2 es la primera imagen. La segunda es `/usr/config/splash/splash-1080.raw` dentro de `SYSTEM`: `show-version.service`, pedido por `basic.target`, ejecuta el guion `/usr/bin/lsb_release`, que reproduce ese RAW con `ffplay`. El usuario confirmó en consola esa segunda ruta con una imagen de prueba y, después, con la versión TEKKO `Modificada`. En esa última prueba el sistema arrancó. La copia de `/storage/.config/splash` no es la ruta que abre ese guion. El detalle y el respaldo están en [Imágenes de arranque](IMAGENES_DE_ARRANQUE.md).
+
 ### Autostart personalizado y unidades activas
 
 - `/etc/rc.local`: **no existe** en el root SquashFS.
@@ -174,7 +178,7 @@ La tarjeta contiene `/storage/roms/music` y el sistema ES ya tiene ese menú con
 <command>/bin/bash /storage/roms/music/play.sh "%ROM_RAW%"</command>
 ```
 
-`/storage/.config/asound.conf` hace `default` un alias ALSA con salida directa `hw:0,0` y además define `softvol`/`dmix`. Los historiales del reproductor registran que `mpg123` decodifica el MP3 (`decode_test_rc=0`) pero falla al escribir audio por ALSA, aun probando `hw:0,0` y activando mixer, con código 133. La estrategia SDL2_mixer es todavía una hipótesis/prototipo no compilado ni probado en la consola. La próxima prueba debe aislar apertura del dispositivo y salida corta, preservar y restaurar los controles reales, bajar hardware volume si existe, y capturar log; no hacer un bucle de pruebas tras estática, congelamiento o pantalla negra.
+`/storage/.config/asound.conf` hace `default` un alias ALSA con salida directa `hw:0,0` y además define `softvol`/`dmix`. Los historiales del reproductor registran que `mpg123` decodifica el MP3 (`decode_test_rc=0`) pero falla al escribir audio por ALSA, aun probando `hw:0,0` y activando mixer, con código 133. Esa ruta `mpg123` falló. La ruta que sí funcionó en consola es SDL2_mixer, usada por el reproductor v1 y por la v3 actual. El detalle de audio validado está en `docs/MEMORIA_TECNICA_IA.md`.
 
 Antes de reproducir, en una sesión física de consola (no por la microSD montada offline), capturar evidencia de solo lectura: `cat /proc/asound/cards`, `aplay -l`, `aplay -L`, `amixer -c 0 contents`, `/proc/asound/pcm`, `ls -l /dev/snd`, `/proc/bus/input/devices`, `ls -l /dev/input`; revisar salida efectiva de `env` desde un launcher y cargar `ldd`/dependencias del binario armhf. No usar la `alsa-utils` de Ubuntu para inferir rutas de dispositivo de la consola.
 
@@ -186,7 +190,7 @@ Antes de reproducir, en una sesión física de consola (no por la microSD montad
 4. **Corregir la afirmación previa de “RK3326 / A33”**: no es una plataforma userspace RK3326 aarch64. Strings/campos `OdroidGoAdvance.aarch64` son metadatos de build contradictorios; el ELF runtime y `A33` establecen la ABI y target declarado con mayor fuerza.
 5. **Boot chain** ya no se documenta como pura inferencia de una imagen: los offsets/UUIDs y contenidos se han leído de la microSD activa en modo read-only; además se extrajo el initramfs de p6 y se verificó su montaje/switch_root. No se inspeccionó hardware encendido en vivo.
 6. **Variables SDL**: que una aplicación de juego haya recibido `SDL_AUDIODRIVER=alsa` no implica que EmulationStation lo exporte globalmente. La ES `EnvironmentFile` lo deja comentado; los scripts individuales son los que lo establecen.
-7. **Inventario MP3 previo era incompleto**: Python 3.11 y `evdev` existen; ffmpeg/ffprobe y la pila ALSA runtime están presentes, junto con SDL2_mixer y SDL2_ttf. No están Pygame, cabeceras SDL ni compilador host-target. El prototipo SDL2_mixer no está validado por esta auditoría.
+7. **Inventario MP3 previo era incompleto**: Python 3.11 y `evdev` existen; ffmpeg/ffprobe y la pila ALSA runtime están presentes, junto con SDL2_mixer y SDL2_ttf. No están Pygame, cabeceras SDL ni compilador host-target. Esta auditoría no validó SDL2_mixer. Las pruebas posteriores de v1 y v3 sí lo validaron en hardware.
 8. **No se puede documentar un “listado de servicios activos” como observado físicamente**: se comprobaron los symlinks `.wants` de la imagen y sus definiciones, no el estado `systemctl` en una consola encendida.
 9. **Las rutas de sesión `/mnt/teko_sys`, etc. son temporales del PC/WSL.** No deben confundirse con `/storage`, `/flash` y `/storage/roms` de la consola.
 

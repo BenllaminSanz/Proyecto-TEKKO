@@ -1,5 +1,7 @@
 # Reproductor MP3 v2 para TEKKO ONE
 
+**Archivo de prueba.** Esta versión quedó en `reproductor-mp3/archivo/`. La versión actual es v3 y el rollback validado es v1.
+
 Esta versión se instala junto a `reproductor-v1`: no reemplaza el punto de control v1. Utiliza la reproducción SDL2/SDL2_mixer probada en hardware.
 
 ## Controles

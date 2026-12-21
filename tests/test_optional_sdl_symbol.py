@@ -3,7 +3,7 @@ import ctypes
 from pathlib import Path
 
 repo_root = Path(__file__).resolve().parents[1]
-source = (repo_root / "reproductor-mp3" / "hola-audio.py").read_text(encoding="utf-8")
+source = (repo_root / "reproductor-mp3" / "archivo" / "hola-audio.py").read_text(encoding="utf-8")
 tree = ast.parse(source)
 functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {"bind_sdl", "error_text", "log"}]
 namespace = {

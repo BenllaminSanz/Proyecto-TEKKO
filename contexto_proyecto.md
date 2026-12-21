@@ -1,4 +1,6 @@
 ﻿# Estructura del Proyecto
+
+Nota de 2026-12-19: este volcado conserva rutas históricas. La versión actual del reproductor es `reproductor-mp3/reproductor-v3`. Hola Audio, v2 y las sondas de prueba están en `reproductor-mp3/archivo/`. Hola Mundo está en `archivo/hola-mundo-tekko/`. Las imágenes de encendido están documentadas en `docs/IMAGENES_DE_ARRANQUE.md`.
 ```
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\docs
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\hola-mundo-tekko

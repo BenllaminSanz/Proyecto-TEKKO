@@ -1,5 +1,7 @@
 # PoC gráfica «Hola Mundo» — TEKKO ONE
 
+**Archivo de prueba.** Esta PoC quedó en `archivo/hola-mundo-tekko/`. Ya no forma parte del listado visible de Ports.
+
 Prueba mínima del ciclo EmulationStation → script de `ports_scripts` → SDL2 → botón físico → retorno al menú. **No se entrega un binario**: el entorno de trabajo no tiene compilador cruzado ARM ni cabeceras SDL2 del sistema de destino. No intentes ejecutar el fuente como si fuera binario.
 
 Para añadir el carrusel **Ports** con las entradas Stardew Valley y Hola Mundo, sigue [`GUIA-PORTS.md`](GUIA-PORTS.md). Incluye los fragmentos de `es_systems.cfg` y `gamelist.xml`.

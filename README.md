@@ -9,12 +9,14 @@ Repositorio del proyecto TEKKO ONE. Documenta el análisis técnico, las pruebas
 - [Arquitectura y acceso físico de la TEKKO ONE](docs/ARQUITECTURA_Y_ACCESO_TEKKO.md): auditoría de solo lectura de la tarjeta conectada, procedimiento Windows/WSL2, particiones, arranque, servicios y stack MP3. Es la referencia actualizada; el análisis histórico de abajo conserva contexto de las imágenes previas.
 - [Análisis técnico del arranque](docs/analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2 y recomendaciones seguras.
 - [Hallazgos de personalización](docs/HALLAZGOS-PERSONALIZACION.md): pruebas de tema, bootlogo, iconos y pantallas de carga, con sus límites y resultados comunicados.
+- [Imágenes de arranque](docs/IMAGENES_DE_ARRANQUE.md): primera imagen en `bootlogo.bmp`, segunda imagen en `SYSTEM`, prueba confirmada en consola y respaldo de la región de arranque.
+- [Partición Linux](docs/PARTICION_LINUX.md): contenido de p8, montada como `/storage`, leído en la tarjeta de trabajo. No es el sistema raíz.
 - [Uso de la consola y emuladores](docs/USO-Y-EMULACION.md): menús confirmados, PSP, GBA, Super Nintendo, Nintendo DS con DraStic, formatos de PlayStation y límites de Dreamcast.
 - [Registro de cambios](CHANGELOG.md): historial de la organización documental.
 
 ## Reproductores MP3 — línea aislada
 
-El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) conserva tres aplicaciones Ports independientes: **Hola Audio** para diagnóstico, **Reproductor v1** validado en hardware (audio SDL_mixer, controles y restauración ALSA) y **Reproductor v2** en la rama `feat/mp3-v2-ui`, con UI/funciones ampliadas. La v2 no debe considerarse validada físicamente solo por existir en Git. La estrategia anterior basada en `mpg123` falló al escribir audio; no es la ruta funcional. Consulta la [memoria operativa](docs/MEMORIA_TECNICA_IA.md) y el [playbook de recuperación](docs/GUIA_RESTAURACION_Y_MIGRACION.md) antes de desplegar o restaurar.
+El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) documenta la línea Ports del reproductor. La versión actual es **Reproductor v3** ([notas](reproductor-mp3/reproductor-v3-README.md)): biblioteca, Ahora suena, progreso, reinicio de pista y temporizador. **Reproductor v1** sigue siendo el punto de reversión validado en hardware. Hola Audio, v2, las sondas de audio y la ruta `mpg123` quedaron en [`reproductor-mp3/archivo/`](reproductor-mp3/archivo/README.md). El usuario probó y aprobó la v3 en consola. Hola Mundo quedó en [`archivo/hola-mundo-tekko/`](archivo/hola-mundo-tekko/README.md). Consulta la [memoria operativa](docs/MEMORIA_TECNICA_IA.md) y el [playbook de recuperación](docs/GUIA_RESTAURACION_Y_MIGRACION.md) antes de desplegar o restaurar.
 
 ## Alcance y seguridad
 
