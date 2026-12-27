@@ -1,9 +1,77 @@
 # Registro de cambios
 
+## 2026-12-27 — Reproductor MP3 v4: audio v3.1, volumen unificado, ahorro de pantalla y diagnóstico SD
+
+- **Confirmado en consola física TEKKO ONE (`reproductor-v4`):**
+  - **Parche Audio v3.1 y transición de altavoz:** sin transición real en `Speaker Function` (`headset -> spk`), el códec Allwinner A33 mantenía la bocina muda al abrir v4 y al volver a EmulationStation. Se resolvió con `prime_audio_route()` en `reproductor-v4.py` (tras `Mix_OpenAudio()`) y `prime_route_from_h2w` + re-disparo desacoplado (`sleep 0.8`) en `reproductor-v4-launcher.sh`, alineando `headset -> spk` para `h2w` `1|2` y `headset` para `0` sin tocar los 4 switches ALSA.
+  - **Volumen unificado (`0–100%` -> `raw 0..48`):** escala alineada con `/storage/.config/tekko-audio-vol.sh` y `/run/tekko-audio.target`, lectura/escritura directa en `raw`, sincronización cada `0.5 s` con botones físicos `Vol+/Vol-`, etiqueta `VOL 0% MUTE` en `0%` y conservación del ajuste por cruceta.
+  - **Modo ahorro de pantalla:** mantener `X` (`>= 0.7 s`) apaga `/sys/devices/virtual/disp/disp/attr/lcd_bl` (`0`), pausa el renderizado SDL y espacia el bucle a `60 ms` manteniendo la música activa; toque corto `X` mantiene Shuffle. Cualquier botón despierta restaurando el brillo previo (absorbiendo ese primer toque), con doble red de seguridad al salir en `finally:` y en `restore_mixer()`.
+- **Verificado en host y tarjeta de trabajo:**
+  - `fsutil dirty query F:` reportó bit sucio activo bajo `HealthStatus: Warning`, pero `chkdsk F:` en solo lectura (46,193 archivos y 1,477 carpetas) finalizó 100% limpio sin errores.
+  - Suite completa `42/42` OK (`py_compile`, `bash -n` en WSL y `unittest`, incluidos `test_reproductor_v4.py` y `test_consola_tekko.py`).
+- **Pendiente en consola física:** confirmar carátula decodificada con `libturbojpeg`/`libpng16`, mapeo de DraStic (`L2` Swap Screens y vista solo pantalla inferior), Stardew Valley (armhf) y Dreamcast (sin BIOS).
+
+## 2026-12-26 — Reproductor MP3 v4 de prueba
+
+- Se añade `reproductor-v4` sin sustituir v3: guarda el volumen, muestra carátula ID3 o de carpeta y usa los colores de la consola.
+- L2/R2 siguen sin asignar.
+- El usuario probó v4 en consola y la dio por buena. No vio carátula: `SDL2_image` no cargó porque faltaba `SDL_RWseek`. Se cargan las bibliotecas SDL con símbolos globales. Falta confirmar la carátula en consola.
+- La biblioteca de `F:\music` se ordenó por artista y álbum, con respaldo del listado fuera del repositorio.
+- Se añadieron pruebas unitarias y de optimización del reproductor y de la consola. v4 lee solo la cabecera ID3 al sacar título, artista y álbum.
+- En el userspace de la consola, `SDL2_image` no carga porque `libSDL2` no exporta `SDL_RWseek`. v4 decodifica la carátula con `libjpeg` y `libpng`, y al abrir escribe logs de contexto en su carpeta.
+
+## 2026-12-26 — DraStic, Swap Screens en L2
+
+- Se escribió el mapeo comentado: menú en el clic del stick izquierdo, tapa en el clic del stick derecho, R2 para ver las dos pantallas o una sola, L2 para Swap Screens.
+- El toque del lápiz quedó sin botón de mando. Los sticks siguen moviendo el cursor.
+- Se escribió solo el bloque de `drastic.cfg` y el tamaño del inodo. La relectura coincidió. SHA-256 `b2fcd77abb8d031fe26bf92a1682ecd804458daf318e8a13511c3537667ea07f`.
+- Falta probarlo en la consola.
+- El detalle está en `docs/USO-Y-EMULACION.md`.
+
+## 2026-12-26 — Documentación al día
+
+- Se releyó p8 después de la prueba de R2. El SHA-256 vigente es `51dcf6a274dc13f4c20a03970a6430cfd28e5afafc6be4ab9cb4604867c8bacd`. `drastic.cfg` no cambió. `SYSTEM` no cambió.
+- `docs/USO-Y-EMULACION.md`, `docs/PARTICION_LINUX.md`, `docs/SYSTEM.md`, `docs/MEMORIA_TECNICA_IA.md` y `README.md` quedan alineados con ese estado.
+- Siguen pendientes R2 y la pantalla de abajo, FN, Stardew Valley y Dreamcast.
+
+## 2026-12-26 — DraStic, R2
+
+- El usuario probó los controles y los dio por buenos, salvo R2: ese botón cambiaba las dos pantallas de vertical a horizontal.
+- En `drastic.cfg`, R2 pasó de Swap Orientation A a Swap Orientation B. Swap Orientation A y Swap Screens quedaron sin asignar. La tapa, el menú y el lápiz no se cambiaron.
+- La relectura de p8 coincidió con la imagen preparada. `SYSTEM` no cambió.
+- El usuario probó R2: alterna entre las dos pantallas y solo la de arriba, y vuelve a las dos. No muestra la pantalla de abajo. Ese ajuste queda pendiente.
+
+## 2026-12-26 — DraStic
+
+- En `drastic.cfg`, Swap Orientation B del mando estaba en el clic del stick derecho, el mismo botón de la tapa.
+- Se dejó esa acción sin asignar. La relectura de p8 coincidió con la imagen preparada. `SYSTEM` no cambió.
+- El usuario confirmó después que los controles iban bien, salvo el comportamiento de R2.
+
+## 2026-12-26 — Secretos en SYSTEM
+
+- Se revisó `SYSTEM` en solo lectura, con el mismo hash `11b2a7baa04761ab40418463ef6f7cadf9dfa8f1257fde36f7d8ad85db885e2a`.
+- Los servicios `udt` no traen contraseñas. No hay claves SSH ni claves VPN de esta consola.
+- La identidad y la contraseña de `root` siguen en p8. No se publican.
+- El detalle está en `docs/SYSTEM.md`.
+
+## 2026-12-26 — SYSTEM
+
+- Se leyó `SYSTEM` en la tarjeta de trabajo. El hash en vivo sigue siendo `11b2a7baa04761ab40418463ef6f7cadf9dfa8f1257fde36f7d8ad85db885e2a`.
+- La raíz no trae servidor SSH. `root` tiene contraseña en `/storage/.cache/shadow`. El hash no se publica.
+- Los servicios `udt` cubren batería, encendido, volumen y auriculares.
+- El detalle está en `docs/SYSTEM.md`.
+
+## 2026-12-26 — Partición Linux en vivo
+
+- Se releyó p8 en la tarjeta de trabajo, en solo lectura. El SHA-256 actual es `f3f025af6d5ea18f12d3a8c615320f49b32da895bbf43bf52d3fb6c7b055babe`.
+- La estructura, el tema `theme-JEBES-safe`, la pantalla TEKKO `Cargando`, `custom_start.sh`, DraStic y el mapa de mandos siguen iguales.
+- El uso posterior cambió volumen, último sistema y algunos ajustes de RetroArch. Las tres líneas finales de `emuelec.conf` ahora empiezan por `^#`.
+- `docs/PARTICION_LINUX.md` queda actualizado con esa lectura. `SYSTEM` no se exploró.
+
 ## 2026-12-19 — Partición Linux
 
 - El usuario confirmó en consola que la homologación visual se ve bien. La pantalla de carga al abrir un juego es una imagen fija.
-- Se documentó p8, la partición ext4 montada como `/storage`, en `docs/PARTICION_LINUX.md`. La lectura corresponde al volcado del 2026-12-19 a las 11:53. La tarjeta no estaba conectada al redactar la nota.
+- Se documentó p8, la partición ext4 montada como `/storage`, en `docs/PARTICION_LINUX.md`. Esa primera nota usó el volcado del 2026-12-19 a las 11:53. La lectura vigente es la del 2026-12-26.
 - `SYSTEM` no se exploró en esta pasada.
 
 ## 2026-12-19 — Homologación visual

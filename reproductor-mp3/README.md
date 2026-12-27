@@ -1,13 +1,19 @@
 # Reproductores MP3 — TEKKO ONE
 
-Línea aislada de aplicaciones Ports. La versión actual de trabajo es **Reproductor MP3 v3**. El punto de reversión validado en hardware sigue siendo **Reproductor MP3 v1**.
+Línea aislada de aplicaciones Ports. La versión aprobada en consola es **Reproductor MP3 v3**. **Reproductor MP3 v4** es una versión de prueba con volumen guardado, carátula e interfaz homologada. El punto de reversión validado en hardware sigue siendo **Reproductor MP3 v1**.
 
-## Versión actual
+## Versión aprobada
 
 - [Reproductor MP3 v3](reproductor-v3-README.md): biblioteca por carpetas, Ahora suena, progreso, búsqueda, shuffle/repetición, reinicio de pista y temporizador.
 - Archivos: `reproductor-v3.py`, `reproductor-v3-launcher.sh`, `reproductor-v3-entry.xml`.
 - En la microSD de trabajo: `ports_scripts/reproductor-v3/`.
-- El usuario confirmó en consola que v3 funciona, incluidos el reinicio, el temporizador y el volumen. En la tarjeta de trabajo, Ports muestra solo esta versión de MP3.
+- El usuario confirmó en consola que v3 funciona, incluidos el reinicio, el temporizador y el volumen.
+
+## Versión de prueba
+
+- [Reproductor MP3 v4](reproductor-v4-README.md): guarda el volumen, muestra carátula y usa los colores de la consola. L2/R2 siguen sin asignar.
+- Archivos: `reproductor-v4.py`, `reproductor-v4-launcher.sh`, `reproductor-v4-entry.xml`.
+- No sustituye a v3. El usuario la probó en consola y funciona. La carátula se decodifica con `libjpeg` y `libpng` porque `SDL2_image` no carga. Falta confirmarla en la consola encendida. Al abrir, v4 escribe `contexto-consola.log` y `reproductor-v4-contexto.log`.
 
 ## Punto de reversión
 

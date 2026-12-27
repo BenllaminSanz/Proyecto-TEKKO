@@ -1,6 +1,6 @@
 # Uso de la consola y emuladores
 
-Registro del 12 de diciembre de 2026 sobre la microSD de pruebas de la TEKKO ONE. La tarjeta original y las imágenes de respaldo no se modificaron. Lo que el usuario confirmó en el aparato se distingue de lo leído en una copia del almacenamiento Linux del 3 de diciembre de 2026. Esa copia puede no coincidir con la tarjeta si después se cambió algo desde un menú.
+Registro de uso de la microSD de pruebas de la TEKKO ONE. La tarjeta original y las imágenes de respaldo no se modificaron. Lo que el usuario confirmó en el aparato se distingue de lo leído en la partición Linux. El mapeo vigente de DraStic sale de la relectura del 2026-12-26, después de escribir Swap Screens en L2.
 
 Este documento no incluye ROMs, BIOS, configuraciones completas ni archivos del sistema.
 
@@ -53,20 +53,31 @@ Ese perfil es más ligero que el preparado para otras consolas portátiles, que 
 
 ### Controles de DraStic
 
-Leídos en esa misma copia, sobre el mando `micro_gamepad`:
+Mapeo vigente del mando `micro_gamepad`, escrito en `drastic.cfg` el 2026-12-26 y releído en la tarjeta. Falta probarlo en la consola.
 
 | Acción en la DS | Botón de la TEKKO |
 |---|---|
 | A, B, X, Y, L, R, Select, Start y la cruceta | Los mismos botones |
-| Toque del lápiz | Gatillo izquierdo (L2) |
-| Cambiar el acomodo de las dos pantallas | Gatillo derecho (R2) |
-| Otro acomodo de pantallas | Gatillo derecho (R2). **Swap Orientation B** quedó en «none» |
+| Toque del lápiz | Sin botón de mando. Los sticks siguen moviendo el cursor |
+| Ver las dos pantallas o una sola | Gatillo derecho (R2) |
+| Cambiar de vertical a horizontal | Sin asignar en el mando |
+| Pasar de una pantalla a la otra | Gatillo izquierdo (L2) |
 | Abrir el menú de DraStic | Clic del stick izquierdo |
 | Cerrar la tapa | Clic del stick derecho (`Hinge Shut`) |
 
 ### Tapa
 
-El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa y que, al pulsarlo otra vez, la abre. Ese clic también tenía **Swap Orientation B**. Lo quitó con **Unmap** hasta dejarlo en «none» y guardó el cambio. Desde entonces el clic solo abre y cierra la tapa. El gatillo derecho sigue cambiando el acomodo de las pantallas. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
+El usuario confirmó el 12 de diciembre de 2026 que **Hinge Shut** en el clic del stick derecho cierra la tapa y que, al pulsarlo otra vez, la abre. Ese clic también tenía **Swap Orientation B**. Lo quitó con **Unmap** hasta dejarlo en «none» y guardó el cambio. Desde entonces el clic solo abre y cierra la tapa. El gatillo izquierdo sigue siendo el lápiz y el clic del stick izquierdo sigue abriendo el menú.
+
+La lectura posterior de `drastic.cfg` mostró que Swap Orientation B del mando había vuelto a quedar en el mismo clic de la tapa. El 2026-12-26 se dejó otra vez sin asignar, con valor `65535`. El usuario probó después los controles y los dio por buenos, salvo el gatillo derecho: ese botón seguía cambiando las dos pantallas de vertical a horizontal.
+
+Ese mismo día se reasignó el gatillo derecho. En el mando, Swap Orientation A quedó en `65535` y Swap Orientation B quedó en `1031`, el código de R2. La tapa sigue en el clic del stick derecho, el menú en el clic del stick izquierdo y el lápiz en L2. El usuario probó R2: el botón responde y pasa de las dos pantallas a solo la de arriba, y luego vuelve a las dos. No pasa a la pantalla de abajo. Después se asignó Swap Screens a L2. Falta probar ese cambio en la consola.
+
+### Cambio de pantallas
+
+El 2026-12-26 se revisaron los botones confirmados. No queda un botón libre. El menú de DraStic tiene que seguir en un botón del mando: Select + Start vuelve al menú de la consola y no abre el menú de DraStic. El botón de encendido suspende o reanuda la consola; DraStic no lo lee como botón del mando.
+
+Ese mismo día se escribió el mapeo de la tabla de arriba. En el mando, Swap Screens quedó en `1030`, el código de L2. El toque del lápiz quedó en `65535`. El menú sigue en `1035`, la tapa en `1036` y R2 en Swap Orientation B (`1031`). La relectura coincidió. Falta probar en la consola que R2 deja una sola pantalla y que L2 cambia entre la de arriba y la de abajo. En esta consola no está confirmado que la pantalla responda al dedo.
 
 Si ese mapeo queda inservible y el menú de DraStic ya no se puede recorrer, se apaga la consola con el botón de encendido. El archivo es `drastic.cfg`, en la partición Linux, no en la carpeta de juegos. Se restaura solo ese archivo desde una copia de la tarjeta hecha cuando el mapeo funcionaba. Los juegos no se tocan. **Restore default controls**, dentro de DraStic, vuelve al mapeo genérico y es lo que suele dejar el menú inutilizable. La rueda Options de esta consola no incluye la entrada «Restore Default Drastic Settings» que aparece en otros R36S.
 
@@ -88,7 +99,7 @@ Hay tres juegos y Flycast ya está en 320x240, sin ampliar la imagen. En la carp
 - No modificar el cargador, el kernel ni el sistema de solo lectura para un ajuste de emulador o de menú.
 - No flashear imágenes de otros modelos. En esta unidad el userspace es de 32 bits y se identifica como Allwinner A33, con GPU Mali-400. Las cadenas RK3326 del arranque son cosméticas: una imagen hecha para RK3326 enciende y queda en negro. El detalle está al final de [análisis de arranque](analisis-arranque-tekko.md).
 - No hay Wi-Fi útil en esta placa. Sacar la microSD a mano.
-- Los resultados de juego de esta página los confirmó el usuario en la consola. Los valores de DraStic salen de la copia del 3 de diciembre, no de una lectura de la partición Linux en vivo.
+- Los resultados de juego de esta página los confirmó el usuario en la consola. El mapeo de DraStic se contrastó con `drastic.cfg` de la partición Linux. El usuario ya probó el ajuste de la tapa y la reasignación de R2. El mapeo que pone Swap Screens en L2 ya está escrito y releído. Falta probarlo en la consola.
 
 ## Cierre de esta etapa
 

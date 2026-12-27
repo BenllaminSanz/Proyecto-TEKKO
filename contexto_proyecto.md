@@ -1,6 +1,6 @@
 ﻿# Estructura del Proyecto
 
-Nota de 2026-12-19: este volcado conserva rutas históricas. La versión actual del reproductor es `reproductor-mp3/reproductor-v3`. Hola Audio, v2 y las sondas de prueba están en `reproductor-mp3/archivo/`. Hola Mundo está en `archivo/hola-mundo-tekko/`. Las imágenes de encendido están documentadas en `docs/IMAGENES_DE_ARRANQUE.md`.
+Nota de 2026-12-27: este volcado conserva rutas históricas y no es la referencia vigente. Usar `README.md`, `docs/MEMORIA_TECNICA_IA.md`, `docs/PARTICION_LINUX.md`, `docs/SYSTEM.md` y `docs/USO-Y-EMULACION.md`. En reproductores, `reproductor-mp3/reproductor-v4` está validado en consola en audio (Parche Audio v3.1), volumen unificado y ahorro de pantalla (pendiente confirmar carátula en consola), `reproductor-v3` queda como estable anterior y `reproductor-v1` como rollback; la suite vigente vive en `tests/test_reproductor_v4.py`, `tests/test_optimizacion_reproductor.py` y `tests/test_consola_tekko.py`.
 ```
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\docs
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\hola-mundo-tekko

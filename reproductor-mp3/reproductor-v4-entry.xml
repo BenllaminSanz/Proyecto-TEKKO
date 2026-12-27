@@ -1,0 +1,5 @@
+<game>
+  <path>./reproductor-v4/reproductor-v4-launcher.sh</path>
+  <name>Reproductor MP3 v4</name>
+  <desc>Version de prueba: volumen guardado, caratula y interfaz con los colores de la consola.</desc>
+</game>

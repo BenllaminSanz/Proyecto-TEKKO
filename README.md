@@ -10,13 +10,14 @@ Repositorio del proyecto TEKKO ONE. Documenta el análisis técnico, las pruebas
 - [Análisis técnico del arranque](docs/analisis-arranque-tekko.md): identificación del sistema, mapa de particiones, cadena de inicio, hallazgos sobre FN/TF2 y recomendaciones seguras.
 - [Hallazgos de personalización](docs/HALLAZGOS-PERSONALIZACION.md): pruebas de tema, bootlogo, iconos y pantallas de carga, con sus límites y resultados comunicados.
 - [Imágenes de arranque](docs/IMAGENES_DE_ARRANQUE.md): primera imagen en `bootlogo.bmp`, segunda imagen en `SYSTEM`, prueba confirmada en consola y respaldo de la región de arranque.
-- [Partición Linux](docs/PARTICION_LINUX.md): contenido de p8, montada como `/storage`, leído en la tarjeta de trabajo. No es el sistema raíz.
-- [Uso de la consola y emuladores](docs/USO-Y-EMULACION.md): menús confirmados, PSP, GBA, Super Nintendo, Nintendo DS con DraStic, formatos de PlayStation y límites de Dreamcast.
+- [Partición Linux](docs/PARTICION_LINUX.md): contenido de p8, montada como `/storage`, releído el 2026-12-26 después de probar R2 en la consola. No es el sistema raíz.
+- [SYSTEM](docs/SYSTEM.md): raíz SquashFS de solo lectura, cuentas, servicios `udt`, revisión de secretos del fabricante y lo que esta imagen guarda fuera de `/storage`.
+- [Uso de la consola y emuladores](docs/USO-Y-EMULACION.md): menús confirmados, PSP, GBA, Super Nintendo, Nintendo DS con DraStic, formatos de PlayStation y límites de Dreamcast. El mapeo vigente de DraStic está ahí. Falta probar en consola el cambio de pantalla con L2.
 - [Registro de cambios](CHANGELOG.md): historial de la organización documental.
 
 ## Reproductores MP3 — línea aislada
 
-El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) documenta la línea Ports del reproductor. La versión actual es **Reproductor v3** ([notas](reproductor-mp3/reproductor-v3-README.md)): biblioteca, Ahora suena, progreso, reinicio de pista y temporizador. **Reproductor v1** sigue siendo el punto de reversión validado en hardware. Hola Audio, v2, las sondas de audio y la ruta `mpg123` quedaron en [`reproductor-mp3/archivo/`](reproductor-mp3/archivo/README.md). El usuario probó y aprobó la v3 en consola. Hola Mundo quedó en [`archivo/hola-mundo-tekko/`](archivo/hola-mundo-tekko/README.md). Consulta la [memoria operativa](docs/MEMORIA_TECNICA_IA.md) y el [playbook de recuperación](docs/GUIA_RESTAURACION_Y_MIGRACION.md) antes de desplegar o restaurar.
+El directorio [`reproductor-mp3/`](reproductor-mp3/README.md) documenta la línea Ports del reproductor. La versión aprobada es **Reproductor v3** ([notas](reproductor-mp3/reproductor-v3-README.md)): biblioteca, Ahora suena, progreso, reinicio de pista y temporizador. **Reproductor v4** ([notas](reproductor-mp3/reproductor-v4-README.md)) es una prueba con volumen guardado, carátula e interfaz homologada; no sustituye a v3 y falta probarla en consola. **Reproductor v1** sigue siendo el punto de reversión validado en hardware. Hola Audio, v2, las sondas de audio y la ruta `mpg123` quedaron en [`reproductor-mp3/archivo/`](reproductor-mp3/archivo/README.md). El usuario probó y aprobó la v3 en consola. Hola Mundo quedó en [`archivo/hola-mundo-tekko/`](archivo/hola-mundo-tekko/README.md). Consulta la [memoria operativa](docs/MEMORIA_TECNICA_IA.md) y el [playbook de recuperación](docs/GUIA_RESTAURACION_Y_MIGRACION.md) antes de desplegar o restaurar.
 
 ## Alcance y seguridad
 
