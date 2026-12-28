@@ -1,5 +1,20 @@
 # Registro de cambios
 
+## 2026-12-28 — Reproductor MP3 v4 confirmado con carátulas, guía DraStic y estado de hardware
+
+- **Reproductor MP3 v4 confirmado al completo en consola física TEKKO ONE:**
+  - Confirmadas visualmente las **carátulas** decodificadas con `libturbojpeg`/`libpng16`, el **modo ahorro de pantalla** manteniendo `X >= 0.7 s`, el audio con Parche Audio v3.1 y el volumen unificado `0–100%` (`raw 0..48`).
+  - Corregido `BTN_START = 9` en `reproductor-v4.py` (`L2=6` y `R2=7` sin asignar) y alineadas las pruebas en `tests/test_reproductor_v4.py` y `tests/test_consola_tekko.py` (sin tocar `reproductor-v3` ni `reproductor-v1`).
+  - Actualizados `reproductor-mp3/reproductor-v4-README.md`, `reproductor-mp3/README.md`, `README.md`, `contexto_proyecto.md` y `docs/MEMORIA_TECNICA_IA.md`.
+- **DraStic (Nintendo DS):**
+  - Probada la variante con `Swap Screens` en `L2`: los botones responden bien, pero deja sin mapear el clic del lápiz táctil.
+  - Decisión vigente: conservar/volver al **mapeo base original** (con clic táctil en `L2`) y documentada en `docs/USO-Y-EMULACION.md` la guía paso a paso (`Configure Controls -> Extra Controls`, `Save for current game`) para reasignar el cambio de pantalla por juego sin romper el mapeo.
+- **Estado de hardware y pendientes:**
+  - La microSD `F:` ya no reporta `HealthStatus: Warning` en Windows (`chkdsk` limpio); el respaldo completo queda diferido como tarea preventiva.
+  - Botón **FN** descartado definitivamente por ausencia de señal eléctrica en PCB `GA36-MB V1.2`.
+  - Stardew Valley (requiere Mono `armhf` 32-bit) y Dreamcast (faltan `dc_boot.bin` y `dc_flash.bin`) se mantienen como pendientes de baja prioridad.
+  - `slacker-u` (Cap. 1) sigue en pruebas locales en Windows fuera de este commit.
+
 ## 2026-12-27 — Reproductor MP3 v4: audio v3.1, volumen unificado, ahorro de pantalla y diagnóstico SD
 
 - **Confirmado en consola física TEKKO ONE (`reproductor-v4`):**

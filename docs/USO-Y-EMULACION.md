@@ -1,6 +1,6 @@
 # Uso de la consola y emuladores
 
-Registro de uso de la microSD de pruebas de la TEKKO ONE. La tarjeta original y las imágenes de respaldo no se modificaron. Lo que el usuario confirmó en el aparato se distingue de lo leído en la partición Linux. El mapeo vigente de DraStic sale de la relectura del 2026-12-26, después de escribir Swap Screens en L2.
+Registro de uso de la microSD de pruebas de la TEKKO ONE. La tarjeta original y las imágenes de respaldo no se modificaron. Lo que el usuario confirmó en el aparato se distingue de lo leído en la partición Linux. El 2026-12-28 se cerró la prueba del mapeo de DraStic con la decisión de conservar el mapeo base original y ajustar el cambio de pantalla por juego directamente desde el menú de DraStic.
 
 Este documento no incluye ROMs, BIOS, configuraciones completas ni archivos del sistema.
 
@@ -53,17 +53,20 @@ Ese perfil es más ligero que el preparado para otras consolas portátiles, que 
 
 ### Controles de DraStic
 
-Mapeo vigente del mando `micro_gamepad`, escrito en `drastic.cfg` el 2026-12-26 y releído en la tarjeta. Falta probarlo en la consola.
+Prueba del 2026-12-26 y decisión vigente del 2026-12-28: al probar el mapeo con `Swap Screens` en `L2` y `Touch Cursor Press` sin asignar, el usuario confirmó que los botones responden bien, pero **queda sin mapear el clic del lápiz táctil**. Dado que no quedan botones libres y la necesidad cambia según cada juego de DS, la decisión vigente es **conservar/volver al mapeo base original** (manteniendo el clic del lápiz en `L2`) y que el usuario reasigne el cambio de pantalla por juego cuando lo necesite.
+
+Mapeo base recomendado (mando `micro_gamepad`):
 
 | Acción en la DS | Botón de la TEKKO |
 |---|---|
 | A, B, X, Y, L, R, Select, Start y la cruceta | Los mismos botones |
-| Toque del lápiz | Sin botón de mando. Los sticks siguen moviendo el cursor |
-| Ver las dos pantallas o una sola | Gatillo derecho (R2) |
-| Cambiar de vertical a horizontal | Sin asignar en el mando |
-| Pasar de una pantalla a la otra | Gatillo izquierdo (L2) |
-| Abrir el menú de DraStic | Clic del stick izquierdo |
-| Cerrar la tapa | Clic del stick derecho (`Hinge Shut`) |
+| Toque del lápiz (`Touch Cursor Press`) | Gatillo izquierdo (`L2`, código `1030`). Los sticks siguen moviendo el cursor |
+| Ver las dos pantallas o una sola (`Swap Orientation A`/`B`) | Gatillo derecho (`R2`, código `1031`) |
+| Pasar de una pantalla a la otra (`Swap Screens`) | Sin asignar por defecto (se asigna por juego si se requiere) |
+| Abrir el menú de DraStic (`Menu`) | Clic del stick izquierdo (`L3`, código `1035`) |
+| Cerrar la tapa (`Hinge Shut`) | Clic del stick derecho (`R3`, código `1036`, sin duplicar `Swap Orientation B`) |
+
+La variante probada el 2026-12-26 (que deja `Swap Screens` en `L2` y `Touch Cursor Press` en `65535`) queda documentada en el respaldo externo `20261226-drastic-swap` por si se desea usar en juegos sin pantalla táctil.
 
 ### Tapa
 
@@ -77,9 +80,18 @@ Ese mismo día se reasignó el gatillo derecho. En el mando, Swap Orientation A 
 
 El 2026-12-26 se revisaron los botones confirmados. No queda un botón libre. El menú de DraStic tiene que seguir en un botón del mando: Select + Start vuelve al menú de la consola y no abre el menú de DraStic. El botón de encendido suspende o reanuda la consola; DraStic no lo lee como botón del mando.
 
-Ese mismo día se escribió el mapeo de la tabla de arriba. En el mando, Swap Screens quedó en `1030`, el código de L2. El toque del lápiz quedó en `65535`. El menú sigue en `1035`, la tapa en `1036` y R2 en Swap Orientation B (`1031`). La relectura coincidió. Falta probar en la consola que R2 deja una sola pantalla y que L2 cambia entre la de arriba y la de abajo. En esta consola no está confirmado que la pantalla responda al dedo.
+Ese mismo día se escribió y probó la variante con `Swap Screens` en `1030` (`L2`) y `Touch Cursor Press` en `65535` (dejando el menú en `1035`, la tapa en `1036` y `R2` en `1031`). El usuario confirmó el 2026-12-28 que los botones responden bien, pero **sin clic táctil**, por lo que se opta por mantener el mapeo base original y reasignar el cambio de pantalla por juego directamente desde DraStic. En esta consola no está confirmado que la pantalla responda al dedo.
 
-Si ese mapeo queda inservible y el menú de DraStic ya no se puede recorrer, se apaga la consola con el botón de encendido. El archivo es `drastic.cfg`, en la partición Linux, no en la carpeta de juegos. Se restaura solo ese archivo desde una copia de la tarjeta hecha cuando el mapeo funcionaba. Los juegos no se tocan. **Restore default controls**, dentro de DraStic, vuelve al mapeo genérico y es lo que suele dejar el menú inutilizable. La rueda Options de esta consola no incluye la entrada «Restore Default Drastic Settings» que aparece en otros R36S.
+### Cómo asignar el cambio de pantalla por juego sin romper el mapeo
+
+1. Dentro del juego de DS, abre el menú de DraStic con **clic del stick izquierdo (`L3`)**.
+2. Ve a **`Configure Controls`** → **`Extra Controls`**.
+3. Modifica únicamente la acción necesaria según el juego (`Swap Screens` para alternar entre pantalla superior/inferior en vista de una sola pantalla, `Swap Orientation A`/`B` para cambiar la disposición, o `Touch Cursor Press` si el juego no requiere lápiz y quieres ceder `L2`/`R2`). **No toques `Menu` (`L3`).**
+4. Si necesitas limpiar una acción para evitar conflictos, usa **`Unmap`** solo sobre esa acción.
+5. Guarda con **`Save for current game`** (recomendado para no alterar otros juegos) o **`Save for all games`** si lo quieres aplicar de forma global.
+6. **No pulses `Restore default controls`**: vuelve al mapeo genérico y suele dejar el menú de DraStic inaccesible.
+
+Si ese mapeo queda inservible y el menú de DraStic ya no se puede recorrer, se apaga la consola con el botón de encendido. El archivo es `drastic.cfg`, en la partición Linux, no en la carpeta de juegos. Se restaura solo ese archivo desde una copia de la tarjeta hecha cuando el mapeo funcionaba. Los juegos no se tocan. La rueda Options de esta consola no incluye la entrada «Restore Default Drastic Settings» que aparece en otros R36S.
 
 ## PlayStation
 
@@ -99,7 +111,7 @@ Hay tres juegos y Flycast ya está en 320x240, sin ampliar la imagen. En la carp
 - No modificar el cargador, el kernel ni el sistema de solo lectura para un ajuste de emulador o de menú.
 - No flashear imágenes de otros modelos. En esta unidad el userspace es de 32 bits y se identifica como Allwinner A33, con GPU Mali-400. Las cadenas RK3326 del arranque son cosméticas: una imagen hecha para RK3326 enciende y queda en negro. El detalle está al final de [análisis de arranque](analisis-arranque-tekko.md).
 - No hay Wi-Fi útil en esta placa. Sacar la microSD a mano.
-- Los resultados de juego de esta página los confirmó el usuario en la consola. El mapeo de DraStic se contrastó con `drastic.cfg` de la partición Linux. El usuario ya probó el ajuste de la tapa y la reasignación de R2. El mapeo que pone Swap Screens en L2 ya está escrito y releído. Falta probarlo en la consola.
+- Los resultados de juego de esta página los confirmó el usuario en la consola. El mapeo de DraStic se contrastó con `drastic.cfg` de la partición Linux. Tras probar `L2` como `Swap Screens` y `R2` en orientación/una pantalla (2026-12-28), la recomendación vigente es conservar el mapeo base (con clic táctil en `L2`) y ajustar el cambio de pantalla por juego desde `Configure Controls -> Extra Controls`.
 
 ## Cierre de esta etapa
 

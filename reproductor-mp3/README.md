@@ -1,19 +1,19 @@
 # Reproductores MP3 — TEKKO ONE
 
-Línea aislada de aplicaciones Ports. La versión aprobada en consola es **Reproductor MP3 v3**. **Reproductor MP3 v4** es una versión de prueba con volumen guardado, carátula e interfaz homologada. El punto de reversión validado en hardware sigue siendo **Reproductor MP3 v1**.
+Línea aislada de aplicaciones Ports. **Reproductor MP3 v4** está completamente confirmado en consola física (audio Parche v3.1, volumen unificado `0–100%`, ahorro de pantalla con `X >= 0.7 s`, carátulas `libturbojpeg`/`libpng16` y `Start=9`). **Reproductor MP3 v3** se conserva intacta como versión estable anterior y el punto de reversión validado en hardware sigue siendo **Reproductor MP3 v1**.
 
-## Versión aprobada
+## Versión actual confirmada
+
+- [Reproductor MP3 v4](reproductor-v4-README.md): volumen unificado `0–100%` (`raw 0..48`), integración con Parche Audio v3.1, ahorro de pantalla manteniendo `X >= 0.7 s`, carátulas decodificadas con `libturbojpeg`/`libpng16`, interfaz homologada y `Start=9`. L2=6 y R2=7 siguen sin asignar.
+- Archivos: `reproductor-v4.py`, `reproductor-v4-launcher.sh`, `reproductor-v4-entry.xml`.
+- Confirmada en consola física TEKKO ONE (incluyendo carátulas y ahorro de pantalla). No sustituye a v3. Al abrir, v4 escribe `contexto-consola.log` y `reproductor-v4-contexto.log`.
+
+## Versión estable anterior
 
 - [Reproductor MP3 v3](reproductor-v3-README.md): biblioteca por carpetas, Ahora suena, progreso, búsqueda, shuffle/repetición, reinicio de pista y temporizador.
 - Archivos: `reproductor-v3.py`, `reproductor-v3-launcher.sh`, `reproductor-v3-entry.xml`.
 - En la microSD de trabajo: `ports_scripts/reproductor-v3/`.
-- El usuario confirmó en consola que v3 funciona, incluidos el reinicio, el temporizador y el volumen.
-
-## Versión de prueba
-
-- [Reproductor MP3 v4](reproductor-v4-README.md): guarda el volumen, muestra carátula y usa los colores de la consola. L2/R2 siguen sin asignar.
-- Archivos: `reproductor-v4.py`, `reproductor-v4-launcher.sh`, `reproductor-v4-entry.xml`.
-- No sustituye a v3. El usuario la probó en consola y funciona. La carátula se decodifica con `libjpeg` y `libpng` porque `SDL2_image` no carga. Falta confirmarla en la consola encendida. Al abrir, v4 escribe `contexto-consola.log` y `reproductor-v4-contexto.log`.
+- Se conserva intacta como respaldo funcional anterior (sin modificar).
 
 ## Punto de reversión
 

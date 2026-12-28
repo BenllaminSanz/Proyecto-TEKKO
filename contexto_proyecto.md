@@ -1,6 +1,6 @@
 ﻿# Estructura del Proyecto
 
-Nota de 2026-12-27: este volcado conserva rutas históricas y no es la referencia vigente. Usar `README.md`, `docs/MEMORIA_TECNICA_IA.md`, `docs/PARTICION_LINUX.md`, `docs/SYSTEM.md` y `docs/USO-Y-EMULACION.md`. En reproductores, `reproductor-mp3/reproductor-v4` está validado en consola en audio (Parche Audio v3.1), volumen unificado y ahorro de pantalla (pendiente confirmar carátula en consola), `reproductor-v3` queda como estable anterior y `reproductor-v1` como rollback; la suite vigente vive en `tests/test_reproductor_v4.py`, `tests/test_optimizacion_reproductor.py` y `tests/test_consola_tekko.py`.
+Nota de 2026-12-28: este volcado conserva rutas históricas y no es la referencia vigente. Usar `README.md`, `docs/MEMORIA_TECNICA_IA.md`, `docs/PARTICION_LINUX.md`, `docs/SYSTEM.md` y `docs/USO-Y-EMULACION.md`. En reproductores, `reproductor-mp3/reproductor-v4` está completamente confirmado en consola física (Parche Audio v3.1, volumen unificado `0–100%`, ahorro de pantalla con `X >= 0.7 s`, carátulas con `libturbojpeg`/`libpng16` y `BTN_START=9`), `reproductor-v3` se conserva intacta como estable anterior y `reproductor-v1` como rollback; la suite vigente vive en `tests/test_reproductor_v4.py`, `tests/test_optimizacion_reproductor.py` y `tests/test_consola_tekko.py`.
 ```
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\docs
 C:\Users\jebes\AppData\Local\AMS\u\fd2eadd3\s\ws_d272bd6b4b81\r\Proyecto-TEKKO\hola-mundo-tekko

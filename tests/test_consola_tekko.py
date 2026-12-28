@@ -46,14 +46,19 @@ class ConsolaTekkoTests(unittest.TestCase):
             self.assertEqual(module.BTN_Y, 3)
             self.assertEqual(module.BTN_L1, 4)
             self.assertEqual(module.BTN_R1, 5)
-            self.assertEqual(module.BTN_START, 6)
             self.assertEqual(module.BTN_SELECT, 8)
             self.assertEqual(
                 [module.BTN_UP, module.BTN_DOWN, module.BTN_LEFT, module.BTN_RIGHT],
                 [13, 14, 15, 16],
             )
-            self.assertNotIn(7, module.RAW_ACTIONS)
-            self.assertNotIn(9, module.RAW_ACTIONS)
+            if filename == "reproductor-v3.py":
+                self.assertEqual(module.BTN_START, 6)
+                self.assertNotIn(7, module.RAW_ACTIONS)
+                self.assertNotIn(9, module.RAW_ACTIONS)
+            else:
+                self.assertEqual(module.BTN_START, 9)
+                self.assertNotIn(6, module.RAW_ACTIONS)
+                self.assertNotIn(7, module.RAW_ACTIONS)
             self.assertNotIn("L2", module.RAW_ACTIONS.values())
             self.assertNotIn("R2", module.RAW_ACTIONS.values())
 

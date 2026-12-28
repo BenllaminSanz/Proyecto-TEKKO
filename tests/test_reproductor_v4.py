@@ -68,6 +68,10 @@ class ReproductorV4Tests(unittest.TestCase):
     def test_l2_r2_stay_unmapped(self):
         self.assertNotIn("L2", v4.RAW_ACTIONS.values())
         self.assertNotIn("R2", v4.RAW_ACTIONS.values())
+        self.assertNotIn(6, v4.RAW_ACTIONS)
+        self.assertNotIn(7, v4.RAW_ACTIONS)
+        self.assertEqual(v4.BTN_SELECT, 8)
+        self.assertEqual(v4.BTN_START, 9)
         self.assertEqual(v4.RAW_ACTIONS[v4.BTN_START], "START")
         self.assertEqual(v4.STATE_NAME, "reproductor-v4.state.json")
 

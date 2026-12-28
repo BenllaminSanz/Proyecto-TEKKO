@@ -2,7 +2,7 @@
 
 Evolución sobre la v3 aprobada. Conserva SDL2 + SDL2_mixer por `ctypes`, joystick raw `micro_gamepad` e integra el Parche Audio v3.1 sin tocar los 4 switches ALSA. **v3 no se sustituye** (queda como versión estable anterior) y el punto de reversión sigue siendo v1.
 
-**Estado:** confirmado en consola física TEKKO ONE en audio (Parche Audio v3.1 con salida por bocina y retorno limpio a EmulationStation), volumen unificado `0–100%` con botones físicos y modo ahorro de pantalla manteniendo `X`. La carátula se decodifica con `libturbojpeg` y `libpng16` (porque `libSDL2` no exporta `SDL_RWseek` para `SDL2_image`); falta confirmar la carátula en pantalla.
+**Estado:** completamente confirmado en consola física TEKKO ONE: audio con Parche Audio v3.1 (salida por bocina y retorno limpio a EmulationStation), volumen unificado `0–100%` con botones físicos, modo ahorro de pantalla manteniendo `X >= 0.7 s`, **carátulas visibles** decodificadas con `libturbojpeg` y `libpng16` (porque `libSDL2` no exporta `SDL_RWseek` para `SDL2_image`) y corrección de `Start=9` (`L2=6` y `R2=7` sin asignar).
 
 ## Qué añade
 
@@ -31,7 +31,7 @@ El resto de controles y funciones es el de v3: biblioteca por carpetas, Ahora su
 | L1 / R1 | Pista anterior / siguiente | Pista anterior / siguiente |
 | Vol+ / Vol- físicos | Sincronizados con la app (`0–100%`) | Sincronizados con la app (`0–100%`) |
 
-Los índices raw siguen el mapa observado: A=0, B=1, X=2, Y=3, L1=4, R1=5, Start=6, Select=8, cruceta 13–16. Cualquier otro botón se registra como `UNMAPPED`.
+Los índices raw siguen el mapa confirmado en `/storage/joypads/micro_gamepad.cfg`: A=0, B=1, X=2, Y=3, L1=4, R1=5, Select=8, Start=9, cruceta 13–16. L2=6 y R2=7 quedan sin asignar; cualquier otro botón se registra como `UNMAPPED`.
 
 ## Audio y restauración
 
@@ -46,6 +46,6 @@ Logs en la tarjeta, para recuperar contexto al reconectar:
 - `F:\ports_scripts\reproductor-v4\contexto-consola.log`
 - `F:\ports_scripts\reproductor-v4\reproductor-v4-contexto.log`
 
-## Pendiente en consola
+## Estado de cierre y versiones
 
-Confirmar visualmente la carátula en Ahora suena sobre una pista con imagen ID3 o de carpeta. v3 sigue disponible como **Reproductor MP3**.
+La carátula (ID3 y archivo de carpeta), el modo ahorro de pantalla, el volumen unificado y el audio con Parche Audio v3.1 quedaron confirmados en consola física. **v3** se conserva intacta como versión estable anterior (**Reproductor MP3**) y **v1** permanece como punto de reversión validado en hardware.

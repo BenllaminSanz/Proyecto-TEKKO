@@ -38,16 +38,16 @@ SDL_CONTROLLERBUTTONDOWN = 0x00000651
 MIX_INIT_MP3 = 0x00000008
 AUDIO_S16SYS = 0x8010
 
-# Mapa raw confirmado en hardware. SELECT=8 está observado en evtest/RetroArch.
-# No se asignan L2/R2 ni otros índices no confirmados: se registran como UNMAPPED.
+# Mapa raw confirmado en hardware (/storage/joypads/micro_gamepad.cfg):
+# L2=6, R2=7 (sin asignar accion en el reproductor), SELECT=8, START=9.
 BTN_A = 0
 BTN_B = 1
 BTN_X = 2
 BTN_Y = 3
 BTN_L1 = 4
 BTN_R1 = 5
-BTN_START = 6
 BTN_SELECT = 8
+BTN_START = 9
 BTN_UP = 13
 BTN_DOWN = 14
 BTN_LEFT = 15
