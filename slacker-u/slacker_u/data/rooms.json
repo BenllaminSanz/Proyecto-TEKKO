@@ -1,0 +1,319 @@
+{
+  "start_room": "dorm",
+  "start_pos": [3.0, 3.0],
+  "rooms": {
+    "dorm": {
+      "id": "dorm",
+      "name": "CUARTO 204 - TU DORMITORIO",
+      "short_name": "Cuarto 204",
+      "width": 6,
+      "height": 6,
+      "has_walls": true,
+      "bg_color": [22, 28, 42],
+      "wall_color": [224, 212, 188],
+      "trim_color": [128, 86, 54],
+      "floor_style": "wood",
+      "floor_color_a": [196, 158, 110],
+      "floor_color_b": [182, 144, 98],
+      "wall_decos": [
+        {"side": "north", "pos": 2.2, "kind": "window"},
+        {"side": "north", "pos": 4.5, "kind": "poster", "color": [216, 76, 74]},
+        {"side": "west", "pos": 1.6, "kind": "poster", "color": [74, 146, 218]}
+      ],
+      "furniture": [
+        {
+          "id": "my_bed",
+          "kind": "bed",
+          "label": "Cama sin tender",
+          "x": 1.0,
+          "y": 0.5,
+          "blocks": [[0, 0], [1, 0]],
+          "action": "Siesta / Dormir",
+          "sleep_mode": true,
+          "effects": {"energy": 42, "hunger": -10, "mood": 10, "time": 120},
+          "message": "Te echas 2 horas de 'siesta de 10 minutos'. Te despiertas con hambre pero como nuevo!"
+        },
+        {
+          "id": "my_desk",
+          "kind": "desk",
+          "label": "Escritorio y laptop",
+          "x": 4.0,
+          "y": 0.5,
+          "blocks": [[3, 0], [4, 0]],
+          "action": "Avanzar tarea",
+          "is_study": true,
+          "effects": {"homework": 9, "energy": -22, "hunger": -14, "mood": -14, "time": 105},
+          "submit_action": "Entregar tarea (100%)",
+          "submit_message": "Subes el PDF final al portal del Profesor justo antes de que se trabe el Wi-Fi del campus!",
+          "message": "Abres el documento en blanco... y 14 pestanas de memes. Sufres, pero avanzas la tarea!"
+        },
+        {
+          "id": "my_fridge",
+          "kind": "fridge",
+          "label": "Mini-refri",
+          "x": 0.2,
+          "y": 3.0,
+          "blocks": [[0, 3]],
+          "action": "Abrir refri",
+          "open_fridge": true,
+          "limit_message": "Solo queda un bote de mostaza de 2019 y luz fria. Toca comprar comida en la cafeteria.",
+          "message": "Abres tu mini-refri universitario."
+        },
+        {
+          "id": "dorm_plant",
+          "kind": "plant",
+          "label": "Planta sobreviviente",
+          "x": 5.0,
+          "y": 3.5,
+          "blocks": [[5, 3]],
+          "action": "Cuidar planta",
+          "daily_limit": 1,
+          "limit_message": "Ya la regaste hoy! Si le echas mas agua la vas a ahogar igual que a tu promedio.",
+          "effects": {"mood": 7, "time": 10},
+          "message": "Le hablas bonito y limpias sus hojas. Mas resistente que tu promedio."
+        }
+      ],
+      "doors": [
+        {
+          "x": 3,
+          "y": 5,
+          "label": "Salir al Patio Central",
+          "target_room": "quad",
+          "target_x": 1.0,
+          "target_y": 4.0
+        }
+      ]
+    },
+    "quad": {
+      "id": "quad",
+      "name": "PATIO CENTRAL - SLACKER U",
+      "short_name": "Patio Central",
+      "width": 10,
+      "height": 10,
+      "has_walls": false,
+      "bg_color": [28, 46, 54],
+      "floor_style": "grass",
+      "floor_color_a": [104, 174, 88],
+      "floor_color_b": [92, 160, 78],
+      "path_tiles": [
+        [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4],
+        [4, 0], [4, 1], [4, 2], [4, 3], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9],
+        [5, 0], [5, 1], [5, 2], [5, 3], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9]
+      ],
+      "furniture": [
+        {
+          "id": "quad_tree_1",
+          "kind": "tree",
+          "label": "Arbol del patio",
+          "x": 1.2,
+          "y": 1.0,
+          "blocks": [[1, 1]],
+          "action": "Sombra del arbol",
+          "daily_limit": 1,
+          "limit_message": "Ya tomaste tu siesta zen bajo este arbol hoy. A estudiar, campeon!",
+          "effects": {"energy": 12, "mood": 10, "hunger": -4, "time": 30},
+          "message": "Brisa fresca bajo el arbol. Casi olvidas que la tarea vence el miercoles a las 18:00."
+        },
+        {
+          "id": "quad_tree_2",
+          "kind": "tree",
+          "label": "Arbol viejo",
+          "x": 8.2,
+          "y": 1.2,
+          "blocks": [[8, 1]],
+          "action": "Mirar ardillas",
+          "daily_limit": 1,
+          "limit_message": "Las ardillas ya se escondieron de tanto que las miras. Vuelve manana!",
+          "effects": {"mood": 10, "time": 15},
+          "message": "Una ardilla te roba una migaja de galleta y te juzga en silencio."
+        },
+        {
+          "id": "quad_tree_3",
+          "kind": "tree",
+          "label": "Arbol del sur",
+          "x": 0.5,
+          "y": 8.8,
+          "blocks": [[0, 9]],
+          "action": "Respirar aire",
+          "daily_limit": 1,
+          "limit_message": "Ya respiraste suficiente oxigeno gratis por hoy. Toca aire de cafeteria!",
+          "effects": {"energy": 8, "mood": 8, "time": 20},
+          "message": "Un momento de paz lejos de las notificaciones y de tu documento en blanco."
+        },
+        {
+          "id": "quad_tree_4",
+          "kind": "tree",
+          "label": "Pino de la esquina",
+          "x": 9.0,
+          "y": 8.8,
+          "blocks": [[9, 9]],
+          "action": "Buscar wifi",
+          "effects": {"mood": -2, "time": 10},
+          "message": "Una rayita de senal y cero inspiracion. Mejor vuelve a las mesas."
+        },
+        {
+          "id": "quad_bench",
+          "kind": "bench",
+          "label": "Banca del campus",
+          "x": 1.8,
+          "y": 6.5,
+          "blocks": [[1, 6], [2, 6]],
+          "action": "Despejarse",
+          "daily_limit": 2,
+          "limit_message": "Ya calentaste esa banca dos veces hoy. Vas a echar raices ahi!",
+          "effects": {"energy": 8, "mood": 14, "hunger": -4, "time": 25},
+          "message": "Saludas a dos desconocidos fingiendo recordar sus nombres. Te despejas un poco."
+        },
+        {
+          "id": "quad_bench_2",
+          "kind": "bench",
+          "label": "Banca soleada",
+          "x": 7.2,
+          "y": 2.0,
+          "blocks": [[7, 2], [8, 2]],
+          "action": "Descansar al sol",
+          "daily_limit": 2,
+          "limit_message": "Demasiado sol por hoy! Te vas a broncear en lugar de entregar la tarea.",
+          "effects": {"energy": 10, "mood": 10, "hunger": -3, "time": 25},
+          "message": "El sol pega perfecto. Te dan ganas de adoptar un gato y dejar la carrera."
+        },
+        {
+          "id": "quad_board",
+          "kind": "board",
+          "label": "Tablon de anuncios",
+          "x": 6.8,
+          "y": 0.7,
+          "blocks": [[6, 0], [7, 0]],
+          "action": "Leer rubrica",
+          "once_flag": "board_read",
+          "effects": {"homework": 6, "time": 15},
+          "message": "AVISO DEL PROFE: Tarea obligatoria antes del MIE 18:00! Lees la rubrica y ya tienes el indice listo (+6% tarea).",
+          "repeat_message": "Mismo aviso subrayado en rojo: entrega limite MIE 18:00. Mejor ponte las pilas."
+        }
+      ],
+      "doors": [
+        {
+          "x": 0,
+          "y": 4,
+          "label": "Volver a Cuarto 204",
+          "target_room": "dorm",
+          "target_x": 3.0,
+          "target_y": 4.0
+        },
+        {
+          "x": 9,
+          "y": 4,
+          "label": "Entrar a la Cafeteria",
+          "target_room": "cafe",
+          "target_x": 1.0,
+          "target_y": 4.0
+        }
+      ]
+    },
+    "cafe": {
+      "id": "cafe",
+      "name": "CAFETERIA - EL GRANO TOSTADO",
+      "short_name": "Cafeteria",
+      "width": 9,
+      "height": 8,
+      "has_walls": true,
+      "bg_color": [36, 26, 30],
+      "wall_color": [232, 206, 174],
+      "trim_color": [112, 66, 44],
+      "floor_style": "checker",
+      "floor_color_a": [224, 214, 194],
+      "floor_color_b": [172, 146, 122],
+      "wall_decos": [
+        {"side": "north", "pos": 2.4, "kind": "menu_board"},
+        {"side": "north", "pos": 5.6, "kind": "window"},
+        {"side": "west", "pos": 2.0, "kind": "poster", "color": [88, 172, 124]}
+      ],
+      "furniture": [
+        {
+          "id": "cafe_counter",
+          "kind": "coffee_counter",
+          "label": "Barra de espresso",
+          "x": 2.4,
+          "y": 0.4,
+          "blocks": [[1, 0], [2, 0], [3, 0]],
+          "action": "Tienda y Barista",
+          "open_shop": "cafe",
+          "effects": {"energy": 30, "hunger": 28, "mood": 10, "time": 20},
+          "message": "Cafe cargado con bagel tibio. La combinacion perfecta para sobrevivir al campus!"
+        },
+        {
+          "id": "cafe_vending",
+          "kind": "vending",
+          "label": "Maquina Fizz-O-Matic",
+          "x": 7.2,
+          "y": 0.4,
+          "blocks": [[7, 0]],
+          "action": "Snack+Refresco ($3)",
+          "cost": 3,
+          "effects": {"energy": 12, "hunger": 22, "mood": 8, "time": 10},
+          "message": "Golpeas la maquina con carino y caen un refresco y unas papitas. Hoy es tu dia."
+        },
+        {
+          "id": "cafe_table_1",
+          "kind": "cafe_table",
+          "label": "Mesa de estudio",
+          "x": 2.2,
+          "y": 4.8,
+          "blocks": [[2, 5]],
+          "action": "Estudiar tarea",
+          "is_study": true,
+          "effects": {"homework": 11, "energy": -18, "hunger": -12, "mood": -10, "time": 90},
+          "message": "Tecleas furiosamente entre tazas ajenas. Cada parrafo cuesta vida, pero la tarea avanza!"
+        },
+        {
+          "id": "cafe_table_2",
+          "kind": "cafe_table",
+          "label": "Mesa junto al centro",
+          "x": 5.2,
+          "y": 3.6,
+          "blocks": [[5, 3]],
+          "action": "Estudiar tarea",
+          "is_study": true,
+          "effects": {"homework": 11, "energy": -18, "hunger": -12, "mood": -10, "time": 90},
+          "message": "Escribes medio capitulo con musica lofi de fondo y olor a espresso quemado!"
+        },
+        {
+          "id": "cafe_couch",
+          "kind": "couch",
+          "label": "Sofa de la esquina",
+          "x": 6.6,
+          "y": 6.4,
+          "blocks": [[6, 6], [7, 6]],
+          "action": "Sofa de esquina",
+          "daily_limit": 2,
+          "limit_message": "Bruno te mira feo porque acaparas el sofa todo el dia. Deja que otros sufran!",
+          "effects": {"energy": 20, "mood": 16, "hunger": -5, "time": 35},
+          "message": "El sofa te abraza suavemente. Casi olvidas que existe el reloj del campus."
+        },
+        {
+          "id": "cafe_plant",
+          "kind": "plant",
+          "label": "Ficus de la barra",
+          "x": 8.2,
+          "y": 2.2,
+          "blocks": [[8, 2]],
+          "action": "Oler el cafe",
+          "daily_limit": 1,
+          "limit_message": "Ya inhalaste suficiente aroma por hoy. Si quieres energia, compra un cafe!",
+          "effects": {"mood": 6, "time": 10},
+          "message": "El aroma a grano tostado te levanta el espiritu por un rato."
+        }
+      ],
+      "doors": [
+        {
+          "x": 0,
+          "y": 4,
+          "label": "Salir al Patio Central",
+          "target_room": "quad",
+          "target_x": 8.0,
+          "target_y": 4.0
+        }
+      ]
+    }
+  }
+}

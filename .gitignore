@@ -13,6 +13,9 @@
 /fotos/
 /backups/
 
+# Partidas locales de Slacker U
+/slacker-u/saves/
+
 # Archivos temporales comunes
 .DS_Store
 Thumbs.db

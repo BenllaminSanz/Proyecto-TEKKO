@@ -1,0 +1,8 @@
+<!-- Fragmento para anexar dentro de <gameList> en F:\ports_scripts\gamelist.xml (NO reemplazar el archivo completo) -->
+	<game>
+		<path>./slacker-u/slacker-u-launcher.sh</path>
+		<name>Slacker U (Prototipo)</name>
+		<desc>Comedia universitaria isometrica estilo Habbo para TEKKO ONE.</desc>
+		<developer>Proyecto TEKKO</developer>
+		<genre>Simulador social / Comedia</genre>
+	</game>
