@@ -1,21 +1,73 @@
 {
   "player_appearance": {
     "name": "Tu (Novato)",
-    "skin": [244, 200, 162],
+    "skin": [
+      244,
+      200,
+      162
+    ],
     "hair_style": "messy",
-    "hair_color": [58, 40, 28],
+    "hair_color": [
+      58,
+      40,
+      28
+    ],
     "outfit": "hoodie",
-    "shirt_color": [64, 142, 214],
-    "accent_color": [248, 224, 92],
-    "pants_color": [52, 66, 98],
-    "shoe_color": [238, 240, 246],
+    "shirt_color": [
+      64,
+      142,
+      214
+    ],
+    "accent_color": [
+      248,
+      224,
+      92
+    ],
+    "pants_color": [
+      52,
+      66,
+      98
+    ],
+    "shoe_color": [
+      238,
+      240,
+      246
+    ],
     "glasses": false
   },
   "tribes": {
-    "Slackers": {"color": [86, 178, 232], "label": "Slackers"},
-    "Nerds": {"color": [120, 206, 132], "label": "Nerds"},
-    "Hippies": {"color": [236, 176, 84], "label": "Hippies"},
-    "Populars": {"color": [232, 108, 152], "label": "Populars"}
+    "Slackers": {
+      "color": [
+        86,
+        178,
+        232
+      ],
+      "label": "Slackers"
+    },
+    "Nerds": {
+      "color": [
+        120,
+        206,
+        132
+      ],
+      "label": "Nerds"
+    },
+    "Hippies": {
+      "color": [
+        236,
+        176,
+        84
+      ],
+      "label": "Hippies"
+    },
+    "Populars": {
+      "color": [
+        232,
+        108,
+        152
+      ],
+      "label": "Populars"
+    }
   },
   "npcs": [
     {
@@ -24,65 +76,170 @@
       "role": "Rey de la Siesta",
       "tribe": "Slackers",
       "room": "quad",
-      "x": 2.5,
-      "y": 2.2,
+      "x": 2.9,
+      "y": 5.5,
       "facing": "SE",
-      "cooldown_reply": "Ya agotaste mi bateria social de hoy, crack. Ve a salvar tu tarea y manana seguimos!",
+      "cooldown_reply": "Ya se me acabó la batería social por hoy, crack. ¡Ve a salvar ese ensayo de Salgado y mañana seguimos conspirando!",
       "barks": [
-        "Alguien ya empezo la tarea?",
-        "Miercoles 18:00 es eternidad.",
-        "5 min mas de siesta..."
+        "¿30 págs.? Con letra 14 igual...",
+        "Miércoles 18:00 es eternidad.",
+        "5 min más de siesta...",
+        "Salgado no perdona ni la coma.",
+        "¿Y si entregamos un meme?"
       ],
       "appearance": {
-        "skin": [236, 188, 148],
+        "modular_base": "hombre_base",
+        "bust_id": "leo",
+        "skin_idx": 0,
         "hair_style": "beanie",
-        "hair_color": [68, 46, 32],
-        "hat_color": [216, 72, 66],
-        "outfit": "varsity",
-        "shirt_color": [62, 74, 98],
-        "accent_color": [242, 198, 64],
-        "pants_color": [64, 72, 86],
-        "shoe_color": [236, 236, 240],
+        "hair_color_idx": 0,
+        "torso_style": "hoodie",
+        "arm_style": "hoodie",
+        "bottom_style": "baggy",
+        "shoe_style": "default",
+        "top_color_idx": 3,
+        "bottom_color_idx": 3,
+        "accessory_idx": 0,
+        "skin": [
+          232,
+          210,
+          130
+        ],
+        "hair_color": [
+          110,
+          76,
+          48
+        ],
+        "hat_color": [
+          236,
+          39,
+          63
+        ],
+        "outfit": "hoodie",
+        "shirt_color": [
+          51,
+          136,
+          222
+        ],
+        "accent_color": [
+          246,
+          232,
+          224
+        ],
+        "pants_color": [
+          44,
+          30,
+          49
+        ],
+        "shoe_color": [
+          246,
+          232,
+          224
+        ],
         "glasses": false
       },
       "dialogues": [
         {
-          "greeting": "Ey! Ya viste la tarea del miercoles? Yo abri el archivo y puse mi nombre... agotador. Como vas tu?",
+          "greeting": "¡Ey! ¿Ya viste el correo del Prof. Salgado? 30 páginas en APA 9.ª edición… yo abrí 'Ensayo_FINAL_v1.docx', puse mi nombre y me agoté. ¿Cómo vas tú?",
           "choices": [
             {
-              "text": "Empezar el martes a las 3 AM es tradicion.",
-              "reply": "JAJA! Ese es el espiritu de Slacker U! Si se pone feo, seguro inventamos una excusa epica.",
-              "effects": {"affinity": 15, "tribe_rep": 12, "mood": 10, "time": 15}
+              "text": "Empezar el martes a las 3 AM es tradición.",
+              "reply": "¡JAJA! Ese es el espíritu de Slacker U. Si 'El Filtro' se pone pesado, seguro inventamos una excusa épica.",
+              "effects": {
+                "affinity": 15,
+                "tribe_rep": 12,
+                "mood": 10,
+                "time": 15
+              }
             },
             {
-              "text": "Prestame apuntes, te invito un refresco.",
-              "reply": "Mis apuntes son garabatos y una receta de nachos, pero algo de la intro te sirve, socio!",
-              "effects": {"affinity": 10, "tribe_rep": 6, "homework": 5, "money": -3, "mood": 4, "time": 15}
+              "text": "Préstame apuntes, te invito un refresco.",
+              "reply": "Mis apuntes son garabatos y una receta de nachos, pero el primer párrafo sí te sirve, ¡socio!",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 6,
+                "homework": 5,
+                "money": -3,
+                "mood": 4,
+                "time": 15
+              }
             },
             {
               "text": "Voy a hacerla por la buena desde hoy.",
-              "reply": "Uff, cuidado con la alergia al esfuerzo! Suerte sobreviviendo sin dormir de aqui al miercoles.",
-              "effects": {"affinity": -2, "mood": -2, "time": 10}
+              "reply": "Uff, cuidado con la alergia al esfuerzo. Suerte sobreviviendo sin dormir de aquí al miércoles.",
+              "effects": {
+                "affinity": -2,
+                "mood": -2,
+                "time": 10
+              }
             }
           ]
         },
         {
-          "greeting": "Segundo dia y sigo en el indice. Mi plan de siesta estrategica esta funcionando... creo.",
+          "greeting": "Segundo día y sigo peleando con el índice. Mi plan de siesta estratégica bajo el árbol está funcionando… creo. Dicen que con el Pase VIP de la cafetería armamos algo grande.",
           "choices": [
             {
-              "text": "Hagamos pacto de no entrar en panico.",
-              "reply": "Firmado! Si el profe pregunta, estabamos 'iterando la idea' bajo el arbol.",
-              "effects": {"affinity": 12, "tribe_rep": 10, "mood": 12, "time": 15}
+              "text": "Hagamos pacto de no entrar en pánico.",
+              "reply": "¡Firmado! Si el Prof. Salgado pregunta, estábamos 'iterando la tesis' con fotosíntesis incluida.",
+              "effects": {
+                "affinity": 12,
+                "tribe_rep": 10,
+                "mood": 12,
+                "time": 15
+              }
             },
             {
-              "text": "Comparte una idea para la conclusion.",
-              "reply": "Pon 'en resumen, es complejo y falta investigacion'. Nunca falla, compa!",
-              "effects": {"affinity": 8, "tribe_rep": 6, "homework": 5, "time": 20}
+              "text": "Comparte una idea para la conclusión.",
+              "reply": "Pon 'en resumen, el tema es complejo y requiere futuras investigaciones'. ¡Jamás falla, compa!",
+              "effects": {
+                "affinity": 8,
+                "tribe_rep": 6,
+                "homework": 5,
+                "time": 20
+              }
             },
             {
-              "text": "Deberias despertarte antes de reprobar.",
-              "reply": "Uy, ya sonaste igual que Maya! Respira tantito, socio.",
-              "effects": {"affinity": -4, "mood": -2, "time": 10}
+              "text": "Deberías despertarte antes de reprobar.",
+              "reply": "Uy, ya sonaste igual que Maya con sus gráficas. Respira tantito, socio.",
+              "effects": {
+                "affinity": -4,
+                "mood": -2,
+                "time": 10
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "¡Alerta roja, hoy es MIÉRCOLES! 'El Filtro' cierra entregas a las 18:00 y ya vi a tres alumnos llorando frente a la Fizz-O-Matic. Dime que tienes plan.",
+          "choices": [
+            {
+              "text": "Improvisación máxima: nadie entra en pánico.",
+              "reply": "¡Así se habla! Si te consigues un Pase VIP y me tienes a Valeria y a mí de tu lado, hasta sin estudiar la libramos.",
+              "effects": {
+                "affinity": 12,
+                "tribe_rep": 10,
+                "mood": 12,
+                "time": 15
+              }
+            },
+            {
+              "text": "Ayúdame a rellenar dos párrafos rápido.",
+              "reply": "Métele palabras elegantes como 'no obstante' y 'paradigma'. Te sumé algo decente al borrador.",
+              "effects": {
+                "affinity": 8,
+                "tribe_rep": 6,
+                "homework": 5,
+                "time": 20
+              }
+            },
+            {
+              "text": "Me largo a encerrarme con mi laptop.",
+              "reply": "Ánimo, héroe. Si sobrevives sin desmayarte te invito los nachos imaginarios.",
+              "effects": {
+                "affinity": -2,
+                "mood": -2,
+                "time": 10
+              }
             }
           ]
         }
@@ -94,64 +251,174 @@
       "role": "Presidenta del Club",
       "tribe": "Nerds",
       "room": "quad",
-      "x": 6.5,
-      "y": 6.2,
+      "x": 7.6,
+      "y": 6.5,
       "facing": "SW",
-      "cooldown_reply": "Ya te di mi asesoria de hoy! Aplica lo que vimos y manana revisamos tu grafica.",
+      "cooldown_reply": "¡Ya te di mi asesoría de hoy! Aplica el formato APA y mañana revisamos tu progreso contra mi rúbrica.",
       "barks": [
-        "Entrega: MIE 18:00 en punto!",
-        "Necesito mas cafeina...",
-        "Quien toco mi rubrica?"
+        "¡Entrega: MIE 18:00 en punto!",
+        "Necesito más cafeína...",
+        "¿Quién tocó mi rúbrica?",
+        "Prohibido citar Wikipedia.",
+        "APA 9.ª edición o muerte."
       ],
       "appearance": {
-        "skin": [248, 212, 178],
-        "hair_style": "bob",
-        "hair_color": [46, 36, 56],
-        "outfit": "sweater",
-        "shirt_color": [74, 152, 118],
-        "accent_color": [232, 186, 74],
-        "pants_color": [46, 52, 74],
-        "shoe_color": [92, 62, 48],
+        "modular_base": "mujer_base",
+        "bust_id": "maya",
+        "skin_idx": 1,
+        "hair_style": "bun",
+        "hair_color_idx": 1,
+        "torso_style": "cardigan",
+        "arm_style": "cardigan",
+        "bottom_style": "slacks",
+        "shoe_style": "loafers",
+        "top_color_idx": 1,
+        "bottom_color_idx": 3,
+        "accessory_idx": 1,
+        "skin": [
+          232,
+          210,
+          130
+        ],
+        "hair_color": [
+          44,
+          30,
+          49
+        ],
+        "outfit": "cardigan",
+        "shirt_color": [
+          38,
+          133,
+          76
+        ],
+        "accent_color": [
+          243,
+          168,
+          51
+        ],
+        "pants_color": [
+          44,
+          46,
+          62
+        ],
+        "shoe_color": [
+          110,
+          76,
+          48
+        ],
         "glasses": true
       },
       "dialogues": [
         {
-          "greeting": "Hola! Faltan menos de 3 dias para entregar la tarea al Profe. Segun mis graficas, ya deberias llevar el 30%.",
+          "greeting": "¡Hola! Faltan menos de 3 días para el ensayo del Prof. Salgado. Según mis gráficas, ya deberías llevar el 30%… y dudo que hayas leído la rúbrica del tablón.",
           "choices": [
             {
-              "text": "Explicame la parte dificil, porfa!",
-              "reply": "Me gusta esa iniciativa! Repasamos el esquema rapido: pierdes energia y te da hambre, pero avanzas!",
-              "effects": {"affinity": 16, "tribe_rep": 14, "homework": 8, "energy": -10, "hunger": -6, "time": 25}
+              "text": "Explícame la parte difícil, ¡porfa!",
+              "reply": "¡Me gusta esa iniciativa! Armamos el esquema rápido: cansa y da hambre, pero ya no tienes la hoja en blanco.",
+              "effects": {
+                "affinity": 16,
+                "tribe_rep": 14,
+                "homework": 8,
+                "energy": -10,
+                "hunger": -6,
+                "time": 25
+              }
             },
             {
-              "text": "30%? Apenas se como se llama el profe.",
-              "reply": "Ay, que panico me das! Al menos revisa el tablon del patio para sacar el indice rapido.",
-              "effects": {"affinity": 6, "tribe_rep": 4, "mood": 6, "time": 15}
+              "text": "¿30%? Apenas sé cómo se llama 'El Filtro'.",
+              "reply": "¡Ay, qué pánico me das! Rigoberto Salgado es implacable. Revisa el tablón del patio para rescatar el índice.",
+              "effects": {
+                "affinity": 6,
+                "tribe_rep": 4,
+                "mood": 6,
+                "time": 15
+              }
             },
             {
-              "text": "Algun consejo para la bibliografia?",
-              "reply": "Shhh! Usa el formato de la rubrica del tablon y no cites a Wikipedia como 'fuente ancestral'.",
-              "effects": {"affinity": 12, "tribe_rep": 8, "homework": 6, "energy": -6, "hunger": -4, "time": 20}
+              "text": "¿Algún consejo para la bibliografía?",
+              "reply": "¡Shhh! Usa el formato del tablón y por favor no cites a Wikipedia como 'fuente ancestral del conocimiento'.",
+              "effects": {
+                "affinity": 12,
+                "tribe_rep": 8,
+                "homework": 6,
+                "energy": -6,
+                "hunger": -4,
+                "time": 20
+              }
             }
           ]
         },
         {
-          "greeting": "Mi hoja de calculo marca alerta amarilla! Ya revisaste si tienes hambre o sueno antes de teclear?",
+          "greeting": "¡Mi hoja de cálculo marca alerta amarilla! Ya es martes y 'El Filtro' acaba de subir la rúbrica definitiva. ¿Al menos comiste algo antes de teclear?",
           "choices": [
             {
               "text": "Repasemos el borrador 20 minutos.",
-              "reply": "Excelente! Corregimos dos parrafos y ya se ve mucho mas presentable.",
-              "effects": {"affinity": 14, "tribe_rep": 12, "homework": 8, "energy": -12, "hunger": -6, "time": 25}
+              "reply": "¡Excelente! Corregimos dos párrafos y quitamos las faltas de dedo. Si llegas al 75% con buena afinidad, el club te respalda.",
+              "effects": {
+                "affinity": 14,
+                "tribe_rep": 12,
+                "homework": 8,
+                "energy": -12,
+                "hunger": -6,
+                "time": 25
+              }
             },
             {
-              "text": "Como evitas desmayarte en la laptop?",
-              "reply": "Cafe de la barra, algo de comer y no olvidar guardar el archivo cada 15 minutos!",
-              "effects": {"affinity": 10, "tribe_rep": 8, "mood": 8, "time": 15}
+              "text": "¿Cómo evitas desmayarte en la laptop?",
+              "reply": "Café de la barra, snacks en el mini-refri y guardar el archivo antes de que tu energía toque cero.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 8,
+                "time": 15
+              }
             },
             {
               "text": "Tranquila, todo sale al final.",
-              "reply": "Esa frase es estadisticamente peligrosa... pero al menos confio en que lo intentaras.",
-              "effects": {"affinity": 2, "tribe_rep": 2, "mood": 4, "time": 10}
+              "reply": "Esa frase es estadísticamente peligrosa… pero al menos confío en que sobrevivirás al miércoles.",
+              "effects": {
+                "affinity": 2,
+                "tribe_rep": 2,
+                "mood": 4,
+                "time": 10
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "¡Es MIÉRCOLES! La recta final del ensayo de Metodología. Si aún no llegas al 100%, no pierdas el tiempo con memes y concéntrate.",
+          "choices": [
+            {
+              "text": "Pulamos la sección de conclusiones ya.",
+              "reply": "¡Eso! Metimos tres citas reales y formato perfecto. Con mi firma del club y 75% de avance, Salgado cede.",
+              "effects": {
+                "affinity": 14,
+                "tribe_rep": 12,
+                "homework": 8,
+                "energy": -12,
+                "hunger": -6,
+                "time": 25
+              }
+            },
+            {
+              "text": "Dime que al menos el estrés pasará.",
+              "reply": "A las 18:01 serás libre… o estarás anotándote al extraordinario. ¡Tú puedes!",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 8,
+                "time": 15
+              }
+            },
+            {
+              "text": "Aún tengo tiempo de sobra, ¿no?",
+              "reply": "Acabo de oír el tic-tac en mi cabeza… por favor dime que tienes Apuntes en la mochila.",
+              "effects": {
+                "affinity": 2,
+                "tribe_rep": 2,
+                "mood": 4,
+                "time": 10
+              }
             }
           ]
         }
@@ -160,67 +427,152 @@
     {
       "id": "bruno",
       "name": "Bruno",
-      "role": "Barista Filosofo",
+      "role": "Barista Filósofo",
       "tribe": "Hippies",
       "room": "cafe",
-      "x": 4.0,
-      "y": 1.6,
+      "x": 0.5,
+      "y": 1.5,
       "facing": "SE",
-      "cooldown_reply": "Ya filosofamos suficiente por hoy, hermano! Si quieres trabajar en barra o comprar algo, aqui estoy.",
+      "cooldown_reply": "Ya filosofamos suficiente por hoy, hermano. Si quieres turno en barra o ver el menú secreto, aquí sigo.",
       "barks": [
-        "El cafe es energia liquida...",
+        "El café es energía líquida...",
         "Respira hondo, hermano.",
-        "Hay turno rapido en barra!"
+        "¡Hay turno rápido en barra!",
+        "Salgado bebe espresso doble.",
+        "Grano tostado, mente tranquila."
       ],
       "appearance": {
-        "skin": [206, 152, 112],
-        "hair_style": "spiky",
-        "hair_color": [42, 32, 26],
+        "modular_base": "hombre_base",
+        "bust_id": "bruno",
+        "skin_idx": 3,
+        "hair_style": "hippie",
+        "hair_color_idx": 0,
+        "facial_hair": "goatee",
+        "torso_style": "apron",
+        "arm_style": "rolled",
+        "bottom_style": "baggy",
+        "shoe_style": "boots",
+        "top_color_idx": 1,
+        "bottom_color_idx": 6,
+        "accessory_idx": 0,
+        "skin": [
+          206,
+          146,
+          72
+        ],
+        "hair_color": [
+          110,
+          76,
+          48
+        ],
         "outfit": "apron",
-        "shirt_color": [234, 224, 202],
-        "accent_color": [86, 134, 82],
-        "pants_color": [74, 62, 52],
-        "shoe_color": [126, 92, 64],
+        "shirt_color": [
+          246,
+          232,
+          224
+        ],
+        "accent_color": [
+          38,
+          133,
+          76
+        ],
+        "pants_color": [
+          110,
+          76,
+          48
+        ],
+        "shoe_color": [
+          110,
+          76,
+          48
+        ],
         "glasses": false
       },
       "dialogues": [
         {
-          "greeting": "Paz y cafeina, viajero. Te veo aura de 'debo entregar una tarea el miercoles y estoy en cero'. Que necesitas?",
+          "greeting": "Paz y cafeína, viajero. Te veo aura de 'el Prof. Salgado me encargó 30 páginas para el miércoles y estoy en cero'. ¿Qué necesitas?",
           "choices": [
             {
-              "text": "Trabajar turno Barista Expres (60 min)",
-              "reply": "Eso es actitud, socio! Ponte el delantal, agarra la jarra y a servir tazas a toda maquina!",
-              "effects": {"start_minigame": "barista"}
+              "text": "Trabajar turno Barista Exprés (60 min)",
+              "reply": "¡Eso es actitud, socio! Ponte el delantal, agarra la jarra y a servir tazas a toda máquina.",
+              "effects": {
+                "start_minigame": "barista"
+              }
             },
             {
-              "text": "Ver barra de cafes e items",
-              "reply": "Claro hermano, mira que tenemos en la barra hoy.",
-              "effects": {"open_shop": "cafe"}
+              "text": "Ver barra de cafés e ítems",
+              "reply": "Claro hermano, mira qué tenemos en la barra hoy… incluidos un par de tesoros académicos.",
+              "effects": {
+                "open_shop": "cafe"
+              }
             },
             {
-              "text": "Dame tu filosofia anti-estres.",
-              "reply": "Las tareas pasan, las ojeras quedan... pero un buen cafe y comer a tiempo salvan tu semestre.",
-              "effects": {"affinity": 10, "tribe_rep": 8, "mood": 16, "time": 15}
+              "text": "Dame tu filosofía anti-estrés.",
+              "reply": "Las tareas pasan, las ojeras quedan… pero un buen café y comer a tiempo salvan tu semestre.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 16,
+                "time": 15
+              }
             }
           ]
         },
         {
-          "greeting": "Los granos tostados dicen que hoy el reloj corre mas rapido. Turno en barra, cafe o una pausa mental?",
+          "greeting": "Los granos tostados dicen que este martes el reloj corre el doble. Si juntas $48 y confianza aquí en barra, ese Ensayo Reciclado hace milagros.",
           "choices": [
             {
-              "text": "Trabajar turno Barista Expres (60 min)",
-              "reply": "Perfecto! Los clientes ya estan haciendo fila. Conecta bien las flechas!",
-              "effects": {"start_minigame": "barista"}
+              "text": "Trabajar turno Barista Exprés (60 min)",
+              "reply": "¡Perfecto! Los clientes ya están haciendo fila. Conecta bien las flechas.",
+              "effects": {
+                "start_minigame": "barista"
+              }
             },
             {
-              "text": "Ver barra de cafes e items",
-              "reply": "Aqui tienes el menu fresco del dia, hermano.",
-              "effects": {"open_shop": "cafe"}
+              "text": "Ver barra de cafés e ítems",
+              "reply": "Aquí tienes el menú fresco del día, hermano.",
+              "effects": {
+                "open_shop": "cafe"
+              }
             },
             {
-              "text": "Otro consejo cosmico de supervivencia.",
-              "reply": "Si tu estomago ruge mas fuerte que tu laptop, para y come algo antes de rendirte.",
-              "effects": {"affinity": 10, "tribe_rep": 8, "mood": 14, "time": 15}
+              "text": "Otro consejo cósmico de supervivencia.",
+              "reply": "Si tu estómago ruge más fuerte que tu laptop, para y come algo antes de rendirte.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 14,
+                "time": 15
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "Miércoles, hermano. La cafetería huele a espresso y desesperación colectiva. Salgado pasó por un americano doble sin azúcar… mal augurio.",
+          "choices": [
+            {
+              "text": "Trabajar turno Barista Exprés (60 min)",
+              "reply": "¡A darlo todo en el último día! Propinas frescas para cerrar cualquier plan antes de las 18:00.",
+              "effects": {
+                "start_minigame": "barista"
+              }
+            },
+            {
+              "text": "Ver barra de cafés e ítems",
+              "reply": "Última llamada para café gourmet, apuntes o tesoros bajo el mostrador.",
+              "effects": {
+                "open_shop": "cafe"
+              }
+            },
+            {
+              "text": "Dame un último consejo de paz interior.",
+              "reply": "Entregues un PDF de oro o una obra de arte improvisada, respira hondo: el mundo sigue girando a las 18:01.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 14,
+                "time": 15
+              }
             }
           ]
         }
@@ -232,64 +584,347 @@
       "role": "Reina de los Chismes",
       "tribe": "Populars",
       "room": "cafe",
-      "x": 5.5,
-      "y": 5.4,
+      "x": 6.2,
+      "y": 6.0,
       "facing": "SW",
-      "cooldown_reply": "Ya te conte todos los chismes frescos de hoy! Vuelve manana para la siguiente temporada.",
+      "cooldown_reply": "¡Ya te conté todos los chismes frescos de hoy! Vuelve mañana para el siguiente episodio.",
       "barks": [
-        "El profe anda estricto hoy!",
+        "¡'El Filtro' anda estricto!",
         "Ese hoodie tiene estilo.",
-        "Sobrevives al miercoles?"
+        "¿Sobrevives al miércoles?",
+        "Cero dramas, puro café.",
+        "Chisme caliente en el patio."
       ],
       "appearance": {
-        "skin": [242, 198, 166],
+        "modular_base": "mujer_base",
+        "bust_id": "valeria",
+        "skin_idx": 0,
         "hair_style": "ponytail",
-        "hair_color": [196, 138, 62],
-        "outfit": "tee",
-        "shirt_color": [224, 88, 138],
-        "accent_color": [250, 236, 128],
-        "pants_color": [60, 74, 122],
-        "shoe_color": [246, 240, 246],
+        "hair_color_idx": 2,
+        "torso_style": "pop_top",
+        "arm_style": "short",
+        "bottom_style": "default",
+        "shoe_style": "default",
+        "top_color_idx": 9,
+        "bottom_color_idx": 0,
+        "accessory_idx": 0,
+        "skin": [
+          255,
+          209,
+          213
+        ],
+        "hair_color": [
+          218,
+          177,
+          99
+        ],
+        "outfit": "pop_top",
+        "shirt_color": [
+          200,
+          120,
+          175
+        ],
+        "accent_color": [
+          243,
+          168,
+          51
+        ],
+        "pants_color": [
+          62,
+          59,
+          101
+        ],
+        "shoe_color": [
+          246,
+          232,
+          224
+        ],
         "glasses": false
       },
       "dialogues": [
         {
-          "greeting": "Por fin apareces! Dicen que el Profe va a estar vigilando el patio el miercoles a las 6. Ya tienes tu tarea?",
+          "greeting": "¡Por fin apareces! Dicen que el Prof. Salgado va a estar rondando con su pluma roja hasta el miércoles a las 18:00. ¿Ya empezaste tu ensayo?",
           "choices": [
             {
-              "text": "Cuentame que anda diciendo el campus!",
-              "reply": "Que todos estan sufriendo en el escritorio! Si quieres dinero rapido para cafe, Bruno siempre busca ayuda.",
-              "effects": {"affinity": 14, "tribe_rep": 12, "mood": 10, "time": 15}
+              "text": "Cuéntame qué anda diciendo el campus.",
+              "reply": "Que todos sufren frente a la laptop… pero Bruno tiene un Ensayo Reciclado en barra y hasta un Pase VIP si prefieres el camino con estilo.",
+              "effects": {
+                "affinity": 14,
+                "tribe_rep": 12,
+                "mood": 10,
+                "time": 15
+              }
             },
             {
-              "text": "Tu estilo Habbo se ve increible hoy.",
-              "reply": "Aww, gracias! Tu tampoco te ves mal para alguien que claramente va a trasnochar haciendo un PDF.",
-              "effects": {"affinity": 18, "tribe_rep": 12, "mood": 14, "time": 10}
+              "text": "Tu estilo Habbo se ve increíble hoy.",
+              "reply": "¡Aww, gracias! Tú tampoco te ves mal para alguien que claramente va a trasnochar haciendo un PDF.",
+              "effects": {
+                "affinity": 18,
+                "tribe_rep": 12,
+                "mood": 14,
+                "time": 10
+              }
             },
             {
-              "text": "Como aguantas la semana sin colapsar?",
-              "reply": "Regla basica: no estudies con el estomago vacio o te desmayas en el teclado. El sofa ayuda!",
-              "effects": {"affinity": 8, "tribe_rep": 6, "mood": 8, "time": 15}
+              "text": "¿Cómo aguantas la semana sin colapsar?",
+              "reply": "Regla básica: no estudies con el estómago vacío o te desmayas en el teclado. ¡El sofá del fondo salva vidas!",
+              "effects": {
+                "affinity": 8,
+                "tribe_rep": 6,
+                "mood": 8,
+                "time": 15
+              }
             }
           ]
         },
         {
-          "greeting": "Dicen que alguien se quedo dormido frente a su laptop y perdio medio parrafo! Espero no seas tu...",
+          "greeting": "¡Chisme de martes! Alguien se quedó dormido frente al teclado y perdió medio párrafo sin guardar. Dime que no fuiste tú…",
           "choices": [
             {
               "text": "Al menos mi estilo sigue intacto.",
-              "reply": "Eso si! Un buen outfit sube el animo aunque el deadline te respire en la nuca.",
-              "effects": {"affinity": 14, "tribe_rep": 10, "mood": 12, "time": 10}
+              "reply": "¡Eso sí! Un buen outfit levanta el ánimo aunque el deadline te respire en la nuca.",
+              "effects": {
+                "affinity": 14,
+                "tribe_rep": 10,
+                "mood": 12,
+                "time": 10
+              }
             },
             {
-              "text": "Que recompensa da entregar a tiempo?",
-              "reply": "Orgullo, tranquilidad... y sobrevivir al capitulo 1 sin cara de zombie!",
-              "effects": {"affinity": 10, "tribe_rep": 8, "mood": 10, "time": 15}
+              "text": "¿Qué recompensa da entregar a tiempo?",
+              "reply": "Orgullo, paz mental… y no ver al Prof. Salgado sonreír cuando reparte boletas de extraordinario.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 10,
+                "time": 15
+              }
             },
             {
-              "text": "Viste si el refri del dormi tiene comida?",
-              "reply": "Conociendo ese refri, seguro solo le queda pizza limitada y mostaza historica!",
-              "effects": {"affinity": 10, "tribe_rep": 6, "mood": 8, "time": 10}
+              "text": "¿Viste si el refri del dormi tiene comida?",
+              "reply": "Conociendo ese refri, seguro solo le queda pizza fría y mostaza con historia prehispánica.",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 6,
+                "mood": 8,
+                "time": 10
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "¡Drama total este miércoles! Medio campus está buscando fotocopias de último minuto y la cafetería se volvió zona de guerra. ¿Listo para el cierre?",
+          "choices": [
+            {
+              "text": "Mantengo la calma y el buen gusto.",
+              "reply": "¡Me encanta esa seguridad! Si traes Pase VIP y nos tienes a Leo y a mí contentos, armamos la mejor excusa del semestre.",
+              "effects": {
+                "affinity": 14,
+                "tribe_rep": 10,
+                "mood": 12,
+                "time": 10
+              }
+            },
+            {
+              "text": "¿Aún puedo rescatar el ensayo?",
+              "reply": "Si no llegas al 100%, cierra con tus aliados antes de las 18:00. ¡No dejes que 'El Filtro' gane!",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 8,
+                "mood": 10,
+                "time": 15
+              }
+            },
+            {
+              "text": "Si repruebo, me voy a vivir al sofá.",
+              "reply": "Ay no, Bruno ya cobra renta emocional por ese sofá. ¡Ponte las pilas!",
+              "effects": {
+                "affinity": 10,
+                "tribe_rep": 6,
+                "mood": 8,
+                "time": 10
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salgado",
+      "name": "Prof. Salgado",
+      "role": "El Filtro (Metodología)",
+      "tribe": "Facultad",
+      "is_faculty": true,
+      "room": "cafe",
+      "x": 5.0,
+      "y": 1.3,
+      "facing": "SW",
+      "schedule": [
+        {
+          "start": 0,
+          "end": 840,
+          "room": "cafe",
+          "x": 5.0,
+          "y": 1.3,
+          "facing": "SW"
+        },
+        {
+          "start": 840,
+          "end": 1440,
+          "room": "quad",
+          "x": 6.2,
+          "y": 2.6,
+          "facing": "SW"
+        }
+      ],
+      "cooldown_reply": "Vuelva a su ensayo, joven. Mi pluma roja y el cierre del miércoles a las 18:00 no descansan.",
+      "barks": [
+        "Cero Wikipedia en mi materia.",
+        "APA 9.ª edición, por favor.",
+        "Miércoles 18:00, sin prórroga.",
+        "Ese café no sustituye citas.",
+        "Ya huelo el extraordinario..."
+      ],
+      "appearance": {
+        "modular_base": "hombre_base",
+        "skin_idx": 0,
+        "hair_style": "professor",
+        "hair_color_idx": 8,
+        "top_color_idx": 8,
+        "bottom_color_idx": 3,
+        "torso_style": "tweed",
+        "arm_style": "suit",
+        "shoe_style": "dress",
+        "facial_hair": "mustache",
+        "accessory_idx": 1,
+        "bust_id": "salgado",
+        "skin": [
+          228,
+          184,
+          152
+        ],
+        "hair_color": [
+          148,
+          154,
+          166
+        ],
+        "outfit": "sweater",
+        "shirt_color": [
+          62,
+          68,
+          84
+        ],
+        "accent_color": [
+          176,
+          48,
+          56
+        ],
+        "pants_color": [
+          42,
+          46,
+          56
+        ],
+        "shoe_color": [
+          48,
+          42,
+          38
+        ],
+        "glasses": true
+      },
+      "dialogues": [
+        {
+          "greeting": "¿Aún paseando? Espero que su ensayo de 30 páginas vaya más avanzado que su vida social.",
+          "choices": [
+            {
+              "text": "¿Un consejo rápido de APA 9.ª ed.?",
+              "reply": "La sangría francesa no muerde, joven. Revise las fuentes de la Biblioteca y quizá se salve.",
+              "effects": {
+                "homework": 4,
+                "intellect": 1,
+                "mood": -4,
+                "time": 15
+              }
+            },
+            {
+              "text": "Excelente cátedra hoy, profesor.",
+              "reply": "No me endulce el oído, que eso no añade ni una cuartilla. Bueno... aprecio la cortesía.",
+              "effects": {
+                "affinity": 8,
+                "mood": 4,
+                "charisma": 1,
+                "time": 10
+              }
+            },
+            {
+              "text": "Me regreso a trabajar, profe.",
+              "reply": "Sensata decisión. El miércoles a las 18:00 se cierra el portal sin excepción.",
+              "effects": {
+                "mood": 2,
+                "time": 5
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "Martes ya. La mitad del grupo sigue discutiendo si el interlineado es 1.5 o 2.0.",
+          "choices": [
+            {
+              "text": "Revisar rúbrica oficial con usted.",
+              "reply": "Portada, índice, desarrollo, citas en APA 9.ª ed. y conclusiones propias. Nada de copiar y pegar.",
+              "effects": {
+                "homework": 5,
+                "intellect": 1,
+                "mood": -4,
+                "time": 15
+              }
+            },
+            {
+              "text": "¿No hay chance de prórroga?",
+              "reply": "JA. Buena broma. Siga escribiendo antes de que nos veamos en el extraordinario.",
+              "effects": {
+                "mood": -2,
+                "streetwise": 1,
+                "time": 10
+              }
+            },
+            {
+              "text": "Prometo entregar a tiempo.",
+              "reply": "Eso espero. Me gusta tachar nombres de la lista de reprobados... de vez en cuando.",
+              "effects": {
+                "affinity": 6,
+                "mood": 4,
+                "time": 5
+              }
+            }
+          ]
+        },
+        {
+          "greeting": "Último día, joven. A las 18:00 en punto cae la guillotina del sistema.",
+          "choices": [
+            {
+              "text": "¿Qué pesa más en la calificación?",
+              "reply": "Que el documento realmente exista, que esté bien citado y que no huela a improvisación de último minuto.",
+              "effects": {
+                "homework": 4,
+                "intellect": 1,
+                "time": 10
+              }
+            },
+            {
+              "text": "Deseeme suerte, profe.",
+              "reply": "La suerte es para quien no estudió. Usted aún tiene hasta las 18:00 para demostrar lo contrario.",
+              "effects": {
+                "affinity": 6,
+                "mood": 2,
+                "time": 5
+              }
+            },
+            {
+              "text": "Nos vemos en la entrega.",
+              "reply": "Ahí estaré, con la pluma roja recién afilada.",
+              "effects": {
+                "time": 5
+              }
             }
           ]
         }

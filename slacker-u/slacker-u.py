@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -25,6 +26,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--scale", type=float, default=0.0, help="Escala ventana Windows (0=autoajuste, 1=640x480, 1.5=960x720)")
     parser.add_argument("--fps", type=int, default=30, help="FPS objetivo (por defecto 30)")
+    parser.add_argument(
+        "--no-asset-sync",
+        action="store_true",
+        help="No sincroniza automaticamente PNGs modulares en Windows al iniciar",
+    )
     parser.add_argument("--screenshot", type=Path, default=None, help="Renderiza captura PNG y sale (modo headless)")
     parser.add_argument(
         "--scene",
@@ -49,10 +55,49 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _sync_modular_assets_if_needed(data_dir: Path) -> None:
+    """En Windows, re-exporta modular_chars.json si hay PNGs fuente mas recientes."""
+    if os.name != "nt":
+        return
+    art_root = Path(__file__).resolve().parent.parent / "slacker-studio"
+    export_script = art_root / "modular_v1" / "export_to_game.py"
+    if not export_script.is_file():
+        return
+    target_json = data_dir / "modular_chars.json"
+    target_mtime = target_json.stat().st_mtime if target_json.is_file() else -1.0
+    newest_src = -1.0
+    sources: list[Path] = []
+    mod_dir = art_root / "modular_v1" / "modules"
+    if mod_dir.is_dir():
+        sources.extend(mod_dir.rglob("*.png"))
+    rec_dir = art_root / "modular_v1" / "recipes"
+    if rec_dir.is_dir():
+        sources.extend(rec_dir.glob("*.json"))
+    f0_dir = art_root / "fase0_base"
+    if f0_dir.is_dir():
+        sources.extend(f0_dir.glob("*_96x112.png"))
+        sources.extend(f0_dir.glob("*_12x14.png"))
+    for p in sources:
+        try:
+            mt = p.stat().st_mtime
+        except OSError:
+            continue
+        if mt > newest_src:
+            newest_src = mt
+    if newest_src > target_mtime:
+        subprocess.run(
+            [sys.executable, str(export_script), "--source", "auto_launch", "--no-ingame-shots"],
+            cwd=str(export_script.parent),
+            check=False,
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     data_dir = BASE_DIR / "slacker_u" / "data"
     saves_dir = BASE_DIR / "saves"
+    if not args.no_asset_sync and args.backend != "tekko":
+        _sync_modular_assets_if_needed(data_dir)
 
     if args.screenshot is not None or args.backend == "headless":
         backend = PILCanvasBackend()

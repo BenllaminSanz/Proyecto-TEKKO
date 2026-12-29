@@ -1,0 +1,30 @@
+SLACKER U — PACK FASE 0 BASE (LISTO PARA PIXILART)
+=================================================
+Contenido autorizado:
+- Bustos de dialogo (Opcion 2):
+  * hombre_base_busto_96x112.png   (96x112 px, RGBA transparente 1:1)
+  * mujer_base_busto_96x112.png    (96x112 px, RGBA transparente 1:1)
+- Sprites base isometricos 2:1 (Opcion 2):
+  * hombre_base_sprite_40x72.png   (40x72 px, RGBA transparente 1:1)
+  * mujer_base_sprite_40x72.png    (40x72 px, RGBA transparente 1:1)
+- Sprites mini / minijuegos (Opcion D — Micro-Peon):
+  * hombre_base_mini_12x14.png     (12x14 px, RGBA transparente 1:1)
+  * mujer_base_mini_12x14.png      (12x14 px, RGBA transparente 1:1)
+- Paleta oficial exacta (42 colores):
+  * slacker_u_paleta_42.hex        (42 codigos HEX sin #)
+  * slacker_u_paleta_42.gpl        (formato GIMP / Aseprite / Pixilart)
+  * slacker_u_paleta_42_swatch.png (imagen 42x1 con 1 px por color exacto)
+
+Como abrir en Pixilart (https://www.pixilart.com/draw):
+1. Abrir un sprite (sin reescalar):
+   - Menu File -> Open Image (o Import -> Image to Layer).
+   - Selecciona el PNG 1:1 que quieras editar (conserva tamano y transparencia).
+   - Asegurate de no activar suavizado ni redimensionar el lienzo.
+2. Cargar la paleta de 42 colores:
+   - En el panel de colores (Palette), usa la opcion Import / Upload Palette
+     y carga slacker_u_paleta_42.hex o slacker_u_paleta_42.gpl.
+   - Si prefieres referencia visual directa, abre slacker_u_paleta_42_swatch.png
+     en una capa temporal y toma colores con el cuentagotas (Eyedropper / I).
+3. Al exportar tus ediciones desde Pixilart:
+   - Exporta como PNG a escala 1x (1:1 real) con fondo transparente.
+   - Conserva el mismo tamano de lienzo (96x112, 40x72 o 12x14) y solo los 42 colores.

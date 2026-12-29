@@ -1,5 +1,19 @@
 # Registro de cambios
 
+## 2026-12-29 — Integración de Slacker Studio, Slacker U modular y homologación documental
+
+- **Motor de edición integrado (`slacker-studio/`):**
+  - Integrado el Estudio Unificado de Pixel Art Modular y Editor de Salas Isométricas en `slacker-studio/` (scripts Python, `room_editor.js`, `modules/`, `furniture/`, `recipes/`, paleta oficial de 42 colores en `fase0_base/` y referencias `gen2_hijo2_base/`).
+  - Eliminadas rutas locales absolutas en todos los scripts y `.bat` (`abrir-editor.bat`, `sincronizar-juego.bat`, `export_to_game.py`, `studio_catalog.py`, `char_history.py`, `build_*.py` y `_sync_modular_assets_if_needed` en `slacker-u/slacker-u.py`) para operar 100% con rutas relativas al repositorio.
+  - Excluidos en `.gitignore` los artefactos locales regenerables (`editor_*.html`, `backups/`, `history/`, `validation/`, `assembled/`).
+- **Slacker U (`slacker-u/`):**
+  - Consolidada la arquitectura modular de `slacker_u/` (`engine.py` y `pixel_art.py` como fachadas sobre `constants.py`, `world.py`, `inventory.py`, `minigames.py`, `menus.py`, `saves.py`, `render_*`, `art_*` y `ui_font.py`) junto con el catálogo de sprites modulares `data/modular_chars.json`.
+  - Mantenida la carpeta `slacker-u/` autocontenida para despliegue limpio en `ports_scripts/slacker-u/` en la consola TEKKO ONE.
+- **Homologación documental y privacidad:**
+  - Actualizados `README.md`, `slacker-u/README.md`, `docs/MEMORIA_TECNICA_IA.md` y creado `slacker-studio/README.md`.
+  - Reemplazado `contexto_proyecto.md` (volcado histórico con rutas privadas y codificación rota) por un mapa compacto y limpio del monorepo.
+  - Integración de la rama `feat/mp3-v2-ui` en `main` para publicar el estado unificado en GitHub.
+
 ## 2026-12-28 — Reproductor MP3 v4 confirmado con carátulas, guía DraStic y estado de hardware
 
 - **Reproductor MP3 v4 confirmado al completo en consola física TEKKO ONE:**

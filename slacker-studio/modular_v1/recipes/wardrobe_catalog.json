@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "components": {
+    "hombre_base:acc:glasses": {
+      "name": "Lentes de pasta",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "none"
+    },
+    "hombre_base:acc:shades": {
+      "name": "Lentes Oscuros",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "none"
+    },
+    "hombre_base:hair:spiky": {
+      "name": "Puntas / Pinchos",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:hair:ponytail": {
+      "name": "Coleta",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:hair:beanie": {
+      "name": "Gorro Beanie",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:hair:hippie": {
+      "name": "Melena Hippie",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:hair:professor": {
+      "name": "Corte Profesor",
+      "player_enabled": false,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:facial:goatee": {
+      "name": "Barba de candado",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:facial:mustache": {
+      "name": "Bigote clásico",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "hair"
+    },
+    "hombre_base:torso:hoodie": {
+      "name": "Sudadera Hoodie",
+      "player_enabled": true,
+      "layer_anchor": "torso",
+      "recolor_mode": "top",
+      "paired_arm": "hoodie"
+    },
+    "hombre_base:torso:apron": {
+      "name": "Mandil Cafetería",
+      "player_enabled": true,
+      "layer_anchor": "torso",
+      "recolor_mode": "top",
+      "paired_arm": "rolled"
+    },
+    "hombre_base:torso:tweed": {
+      "name": "Saco Tweed",
+      "player_enabled": false,
+      "layer_anchor": "torso",
+      "recolor_mode": "top",
+      "paired_arm": "suit"
+    },
+    "hombre_base:arm:hoodie": {
+      "name": "Mangas Hoodie",
+      "player_enabled": true,
+      "layer_anchor": "arm",
+      "recolor_mode": "top"
+    },
+    "hombre_base:arm:rolled": {
+      "name": "Mangas arremangadas",
+      "player_enabled": true,
+      "layer_anchor": "arm",
+      "recolor_mode": "top"
+    },
+    "hombre_base:arm:suit": {
+      "name": "Mangas de saco",
+      "player_enabled": false,
+      "layer_anchor": "arm",
+      "recolor_mode": "top"
+    },
+    "hombre_base:leg:baggy": {
+      "name": "Pantalón Baggy",
+      "player_enabled": true,
+      "layer_anchor": "leg",
+      "recolor_mode": "bottom"
+    },
+    "hombre_base:shoe:boots": {
+      "name": "Botas urbanas",
+      "player_enabled": true,
+      "layer_anchor": "shoe",
+      "recolor_mode": "none"
+    },
+    "hombre_base:shoe:dress": {
+      "name": "Zapatos formales",
+      "player_enabled": false,
+      "layer_anchor": "shoe",
+      "recolor_mode": "none"
+    },
+    "mujer_base:acc:glasses": {
+      "name": "Lentes de pasta",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "none"
+    },
+    "mujer_base:acc:shades": {
+      "name": "Lentes Oscuros",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "none"
+    },
+    "mujer_base:hair:spiky": {
+      "name": "Puntas / Pinchos",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "mujer_base:hair:beanie": {
+      "name": "Gorro Beanie",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "mujer_base:hair:bun": {
+      "name": "Chongo / Moño",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "mujer_base:hair:ponytail": {
+      "name": "Coleta Alta",
+      "player_enabled": true,
+      "layer_anchor": "hair",
+      "recolor_mode": "hair"
+    },
+    "mujer_base:torso:cardigan": {
+      "name": "Cárdigan Club",
+      "player_enabled": true,
+      "layer_anchor": "torso",
+      "recolor_mode": "top",
+      "paired_arm": "cardigan"
+    },
+    "mujer_base:torso:pop_top": {
+      "name": "Top Pop",
+      "player_enabled": true,
+      "layer_anchor": "torso",
+      "recolor_mode": "top",
+      "paired_arm": "short"
+    },
+    "mujer_base:arm:cardigan": {
+      "name": "Mangas Cárdigan",
+      "player_enabled": true,
+      "layer_anchor": "arm",
+      "recolor_mode": "top"
+    },
+    "mujer_base:arm:short": {
+      "name": "Mangas cortas",
+      "player_enabled": true,
+      "layer_anchor": "arm",
+      "recolor_mode": "top"
+    },
+    "mujer_base:leg:slacks": {
+      "name": "Pantalón de vestir",
+      "player_enabled": true,
+      "layer_anchor": "leg",
+      "recolor_mode": "bottom"
+    },
+    "mujer_base:shoe:loafers": {
+      "name": "Mocasines",
+      "player_enabled": true,
+      "layer_anchor": "shoe",
+      "recolor_mode": "none"
+    },
+    "hombre_base:facial:goatee_v2": {
+      "name": "Bigote Vaquero",
+      "player_enabled": true,
+      "layer_anchor": "head",
+      "recolor_mode": "hair",
+      "paired_arm": null
+    }
+  }
+}

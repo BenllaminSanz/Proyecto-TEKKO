@@ -16,6 +16,13 @@
 # Partidas locales de Slacker U
 /slacker-u/saves/
 
+# Artefactos generados y respaldos locales del motor de edición (Slacker Studio)
+/slacker-studio/modular_v1/backups/
+/slacker-studio/modular_v1/history/
+/slacker-studio/modular_v1/validation/
+/slacker-studio/modular_v1/assembled/
+/slacker-studio/modular_v1/editor_*.html
+
 # Archivos temporales comunes
 .DS_Store
 Thumbs.db

@@ -1,6 +1,9 @@
 {
   "start_room": "dorm",
-  "start_pos": [3.0, 3.0],
+  "start_pos": [
+    3,
+    3
+  ],
   "rooms": {
     "dorm": {
       "id": "dorm",
@@ -9,136 +12,1057 @@
       "width": 6,
       "height": 6,
       "has_walls": true,
-      "bg_color": [22, 28, 42],
-      "wall_color": [224, 212, 188],
-      "trim_color": [128, 86, 54],
+      "bg_color": [
+        22,
+        28,
+        42
+      ],
+      "wall_color": [
+        224,
+        212,
+        188
+      ],
+      "trim_color": [
+        128,
+        86,
+        54
+      ],
       "floor_style": "wood",
-      "floor_color_a": [196, 158, 110],
-      "floor_color_b": [182, 144, 98],
+      "floor_color_a": [
+        196,
+        158,
+        110
+      ],
+      "floor_color_b": [
+        182,
+        144,
+        98
+      ],
       "wall_decos": [
-        {"side": "north", "pos": 2.2, "kind": "window"},
-        {"side": "north", "pos": 4.5, "kind": "poster", "color": [216, 76, 74]},
-        {"side": "west", "pos": 1.6, "kind": "poster", "color": [74, 146, 218]}
+        {
+          "side": "north",
+          "pos": 0.6,
+          "kind": "window"
+        },
+        {
+          "side": "north",
+          "pos": 1.7,
+          "kind": "poster_gender",
+          "color": [
+            216,
+            76,
+            74
+          ]
+        },
+        {
+          "side": "west",
+          "pos": 1,
+          "kind": "poster_gender",
+          "color": [
+            74,
+            146,
+            218
+          ]
+        }
       ],
       "furniture": [
         {
           "id": "my_bed",
           "kind": "bed",
           "label": "Cama sin tender",
-          "x": 1.0,
-          "y": 0.5,
-          "blocks": [[0, 0], [1, 0]],
+          "x": 0.4,
+          "y": 0.0,
+          "blocks": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
           "action": "Siesta / Dormir",
           "sleep_mode": true,
-          "effects": {"energy": 42, "hunger": -10, "mood": 10, "time": 120},
-          "message": "Te echas 2 horas de 'siesta de 10 minutos'. Te despiertas con hambre pero como nuevo!"
+          "effects": {
+            "energy": 42,
+            "hunger": -10,
+            "mood": 10,
+            "time": 120
+          },
+          "message": "Te echas 2 horas de 'siesta de 10 minutos'. Sueñas con bibliografías en APA y despiertas con hambre pero como nuevo."
         },
         {
           "id": "my_desk",
           "kind": "desk",
           "label": "Escritorio y laptop",
-          "x": 4.0,
-          "y": 0.5,
-          "blocks": [[3, 0], [4, 0]],
+          "x": 4.6,
+          "y": -0.2,
+          "blocks": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
           "action": "Avanzar tarea",
           "is_study": true,
-          "effects": {"homework": 9, "energy": -22, "hunger": -14, "mood": -14, "time": 105},
+          "effects": {
+            "homework": 9,
+            "energy": -22,
+            "hunger": -14,
+            "mood": -14,
+            "time": 105
+          },
           "submit_action": "Entregar tarea (100%)",
-          "submit_message": "Subes el PDF final al portal del Profesor justo antes de que se trabe el Wi-Fi del campus!",
-          "message": "Abres el documento en blanco... y 14 pestanas de memes. Sufres, pero avanzas la tarea!"
+          "submit_message": "Subes 'Ensayo_FINAL_DEFINITIVO_v4.pdf' al portal del Prof. Salgado justo antes de que se caiga el Wi-Fi del campus.",
+          "message": "Abres 'Ensayo_FINAL_v1.docx'… y 14 pestañas de memes. Sufres un poco, pero avanzas de verdad."
         },
         {
           "id": "my_fridge",
           "kind": "fridge",
           "label": "Mini-refri",
-          "x": 0.2,
-          "y": 3.0,
-          "blocks": [[0, 3]],
+          "x": -0.2,
+          "y": 3.2,
+          "blocks": [
+            [
+              0,
+              3
+            ]
+          ],
           "action": "Abrir refri",
           "open_fridge": true,
-          "limit_message": "Solo queda un bote de mostaza de 2019 y luz fria. Toca comprar comida en la cafeteria.",
-          "message": "Abres tu mini-refri universitario."
+          "limit_message": "Solo queda un bote de mostaza de 2019 y luz fría. Toca surtirse en El Grano Tostado.",
+          "message": "Abres tu mini-refri universitario con esperanza contenida."
+        },
+        {
+          "id": "my_wardrobe",
+          "kind": "wardrobe",
+          "label": "Armario",
+          "x": -0.1,
+          "y": 2.4,
+          "blocks": [
+            [
+              0,
+              4
+            ]
+          ],
+          "action": "Cambiar vestuario",
+          "open_wardrobe": true,
+          "message": "Abres tu armario para elegir otro look universitario."
         },
         {
           "id": "dorm_plant",
           "kind": "plant",
           "label": "Planta sobreviviente",
-          "x": 5.0,
-          "y": 3.5,
-          "blocks": [[5, 3]],
+          "x": 5.2,
+          "y": 5.2,
+          "blocks": [
+            [
+              5,
+              3
+            ]
+          ],
           "action": "Cuidar planta",
           "daily_limit": 1,
-          "limit_message": "Ya la regaste hoy! Si le echas mas agua la vas a ahogar igual que a tu promedio.",
-          "effects": {"mood": 7, "time": 10},
-          "message": "Le hablas bonito y limpias sus hojas. Mas resistente que tu promedio."
+          "limit_message": "¡Ya la regaste hoy! Si le echas más agua la vas a ahogar igual que a tu promedio.",
+          "effects": {
+            "mood": 7,
+            "time": 10
+          },
+          "message": "Le hablas bonito y limpias sus hojas. Oficialmente es más resistente que tu promedio."
+        },
+        {
+          "id": "my_trash_bin",
+          "kind": "trash_bin",
+          "label": "Bote de basura",
+          "x": 2.0,
+          "y": 5.1,
+          "blocks": [
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Tirar basura",
+          "is_trash_bin": true,
+          "message": "El bote oficial para rescatar la dignidad del Cuarto 204."
+        },
+        {
+          "id": "my_tekko",
+          "kind": "tekko_console",
+          "label": "Consola TEKKO",
+          "x": 2.7,
+          "y": -0.2,
+          "blocks": [
+            [
+              5,
+              2
+            ]
+          ],
+          "action": "Jugar TEKKO",
+          "is_tekko_console": true,
+          "daily_limit": 2,
+          "limit_message": "Ya le diste dos buenas sesiones a tu TEKKO hoy. ¡A salvar ese ensayo!",
+          "effects": {
+            "mood": 16,
+            "energy": -6,
+            "time": 25
+          },
+          "message": "Una partida rápida en tu consola TEKKO te despeja la mente de golpe."
+        },
+        {
+          "id": "clutter_cans",
+          "kind": "clutter_cans",
+          "label": "Latas aplastadas",
+          "x": 3.8,
+          "y": 1.4,
+          "blocks": [
+            [
+              2,
+              2
+            ]
+          ],
+          "action": "Recoger latas",
+          "clutter_item_id": "basura_latas",
+          "clutter_energy_cost": 6,
+          "clutter_time": 5,
+          "message": "Juntas las latas aplastadas en tu mochila. Ahora llévalas al bote de basura."
+        },
+        {
+          "id": "clutter_clothes",
+          "kind": "clutter_clothes",
+          "label": "Ropa tirada",
+          "x": -0.2,
+          "y": 0.8,
+          "blocks": [
+            [
+              4,
+              2
+            ]
+          ],
+          "action": "Recoger ropa",
+          "clutter_item_id": "basura_ropa",
+          "clutter_energy_cost": 8,
+          "clutter_time": 10,
+          "message": "Recoges el bulto de ropa sucia y lo metes a la mochila. Toca tirarlo en el bote."
+        },
+        {
+          "id": "clutter_pizza_box",
+          "kind": "clutter_box",
+          "label": "Caja de pizza vieja",
+          "x": 4.9,
+          "y": 3.6,
+          "blocks": [
+            [
+              4,
+              4
+            ]
+          ],
+          "action": "Recoger caja",
+          "clutter_item_id": "basura_caja",
+          "clutter_energy_cost": 8,
+          "clutter_time": 10,
+          "message": "Cargas la caja de pizza tiesa en tu mochila (2x2). ¡Directo al bote de basura!"
+        },
+        {
+          "id": "clutter_pizza_box_2",
+          "kind": "clutter_box",
+          "label": "Caja de pizza vieja",
+          "x": 1.7,
+          "y": 0.0,
+          "blocks": [
+            [
+              4,
+              4
+            ]
+          ],
+          "action": "Recoger caja",
+          "clutter_item_id": "basura_caja",
+          "clutter_energy_cost": 8,
+          "clutter_time": 10,
+          "message": "Cargas la caja de pizza tiesa en tu mochila (2x2). ¡Directo al bote de basura!",
+          "flip_x": true
+        },
+        {
+          "id": "clutter_cans_2",
+          "kind": "clutter_cans",
+          "label": "Latas aplastadas",
+          "x": -0.2,
+          "y": 4.0,
+          "blocks": [
+            [
+              2,
+              2
+            ]
+          ],
+          "action": "Recoger latas",
+          "clutter_item_id": "basura_latas",
+          "clutter_energy_cost": 6,
+          "clutter_time": 5,
+          "message": "Juntas las latas aplastadas en tu mochila. Ahora llévalas al bote de basura."
+        },
+        {
+          "id": "clutter_clothes_2",
+          "kind": "clutter_clothes",
+          "label": "Ropa tirada",
+          "x": 4.6,
+          "y": 2.5,
+          "blocks": [
+            [
+              4,
+              2
+            ]
+          ],
+          "action": "Recoger ropa",
+          "clutter_item_id": "basura_ropa",
+          "clutter_energy_cost": 8,
+          "clutter_time": 10,
+          "message": "Recoges el bulto de ropa sucia y lo metes a la mochila. Toca tirarlo en el bote.",
+          "flip_x": true
         }
       ],
       "doors": [
         {
           "x": 3,
           "y": 5,
-          "label": "Salir al Patio Central",
+          "label": "Salir al Pasillo",
+          "target_room": "hallway",
+          "target_x": 1,
+          "target_y": 2
+        }
+      ]
+    },
+    "hallway": {
+      "id": "hallway",
+      "name": "PASILLO DE LA RESIDENCIA",
+      "short_name": "Pasillo",
+      "width": 12,
+      "height": 4,
+      "has_walls": true,
+      "bg_color": [
+        24,
+        28,
+        40
+      ],
+      "wall_color": [
+        220,
+        212,
+        194
+      ],
+      "trim_color": [
+        114,
+        82,
+        54
+      ],
+      "floor_style": "checker",
+      "floor_color_a": [
+        208,
+        196,
+        174
+      ],
+      "floor_color_b": [
+        188,
+        174,
+        150
+      ],
+      "wall_decos": [
+        {
+          "side": "north",
+          "pos": 0.9,
+          "kind": "window"
+        },
+        {
+          "side": "north",
+          "pos": 7.4,
+          "kind": "poster",
+          "color": [
+            86,
+            178,
+            212
+          ]
+        },
+        {
+          "side": "north",
+          "pos": 6,
+          "kind": "poster",
+          "color": [
+            86,
+            178,
+            212
+          ]
+        },
+        {
+          "side": "north",
+          "pos": 2,
+          "kind": "window",
+          "color": [
+            86,
+            178,
+            212
+          ]
+        }
+      ],
+      "furniture": [
+        {
+          "id": "hall_board",
+          "kind": "board",
+          "label": "Tablón del Pasillo",
+          "x": -0.2,
+          "y": 0.6,
+          "blocks": [
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Ver avisos del piso",
+          "daily_limit": 1,
+          "limit_message": "Ya leíste los chismes del pasillo hoy. Siguen buscando quién dejó la pizza en el microondas.",
+          "effects": {
+            "mood": 3,
+            "time": 5
+          },
+          "message": "Reglas del piso 2: 1) No cantar en la regadera después de las 23:00. 2) El wifi se cae si miras feo al módem.",
+          "flip_x": true
+        },
+        {
+          "id": "hall_lockers",
+          "kind": "hall_lockers",
+          "label": "Casilleros del piso 2",
+          "x": 3.5,
+          "y": -0.2,
+          "blocks": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "action": "Revisar casilleros",
+          "daily_limit": 1,
+          "limit_message": "Los casilleros siguen bien cerrados con candado. Mejor ni intentarlo.",
+          "effects": {
+            "mood": 2,
+            "time": 5
+          },
+          "message": "Alguien pegó un sticker de 'Prohibido prestar apuntes el domingo' en el casillero 204."
+        },
+        {
+          "id": "hall_plant",
+          "kind": "plant",
+          "label": "Maceta del pasillo",
+          "x": 7.0,
+          "y": -0.2,
+          "blocks": [
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Ver maceta",
+          "daily_limit": 1,
+          "limit_message": "La maceta sigue viva por pura terquedad. Mejor déjala en paz por hoy.",
+          "effects": {
+            "mood": 2,
+            "time": 5
+          },
+          "message": "Alguien le puso lentes de sol de cartón a la maceta del pasillo. Te saca una sonrisa."
+        },
+        {
+          "id": "hall_trash",
+          "kind": "trash_bin",
+          "label": "Bote del pasillo",
+          "x": 11.2,
+          "y": 3.0,
+          "blocks": [
+            [
+              8,
+              0
+            ]
+          ],
+          "action": "Mirar bote",
+          "effects": {
+            "time": 0
+          },
+          "message": "Está lleno de volantes doblados de 'Clases de guitarra en 3 días'."
+        },
+        {
+          "id": "hall_storage_door",
+          "kind": "storage_locker",
+          "label": "Bodega de Limpieza",
+          "x": 11.1,
+          "y": -0.2,
+          "blocks": [
+            [
+              9,
+              0
+            ]
+          ],
+          "action": "Bodega (Cap. 3+)",
+          "effects": {
+            "time": 0
+          },
+          "message": "La Bodega de Limpieza tiene candado por ahora. El trabajo de Mandadero se desbloquea en el Capítulo 3."
+        },
+        {
+          "id": "hall_lockers_2",
+          "kind": "hall_lockers",
+          "label": "Casilleros del piso 2",
+          "x": 9.3,
+          "y": -0.1,
+          "blocks": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "action": "Revisar casilleros",
+          "daily_limit": 1,
+          "limit_message": "Los casilleros siguen bien cerrados con candado. Mejor ni intentarlo.",
+          "effects": {
+            "mood": 2,
+            "time": 5
+          },
+          "message": "Alguien pegó un sticker de 'Prohibido prestar apuntes el domingo' en el casillero 204."
+        }
+      ],
+      "doors": [
+        {
+          "x": 0,
+          "y": 2,
+          "label": "Volver a Cuarto 204",
+          "target_room": "dorm",
+          "target_x": 3,
+          "target_y": 4
+        },
+        {
+          "x": 6,
+          "y": 0,
+          "label": "Entrar al Baño Compartido",
+          "target_room": "bathroom",
+          "target_x": 2.9,
+          "target_y": 3.1
+        },
+        {
+          "x": 11,
+          "y": 2,
+          "label": "Salir a la Explanada",
           "target_room": "quad",
-          "target_x": 1.0,
-          "target_y": 4.0
+          "target_x": 1,
+          "target_y": 4
+        }
+      ]
+    },
+    "bathroom": {
+      "id": "bathroom",
+      "name": "BAÑO COMPARTIDO",
+      "short_name": "Baño Compartido",
+      "width": 6,
+      "height": 5,
+      "has_walls": true,
+      "bg_color": [
+        20,
+        30,
+        42
+      ],
+      "wall_color": [
+        208,
+        228,
+        232
+      ],
+      "trim_color": [
+        78,
+        126,
+        144
+      ],
+      "floor_style": "checker",
+      "floor_color_a": [
+        224,
+        236,
+        240
+      ],
+      "floor_color_b": [
+        178,
+        206,
+        218
+      ],
+      "wall_decos": [],
+      "furniture": [
+        {
+          "id": "bath_shower",
+          "kind": "shower",
+          "label": "Regadera compartida",
+          "x": -0.2,
+          "y": -0.1,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Darse un baño",
+          "effects": {
+            "hygiene": 65,
+            "mood": 6,
+            "energy": 4,
+            "time": 20
+          },
+          "message": "Agua tibia a presión decente. Sales renovado, sin nubecita verde y listo para sobrevivir al campus."
+        },
+        {
+          "id": "bath_sink",
+          "kind": "sink",
+          "label": "Lavabo y espejo #1",
+          "x": 3.6,
+          "y": -0.1,
+          "blocks": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "action": "Lavarse y arreglarse",
+          "daily_limit": 2,
+          "limit_message": "Ya te peinaste dos veces hoy. Si sigues así vas a gastar el espejo.",
+          "effects": {
+            "hygiene": 25,
+            "mood": 4,
+            "charisma": 1,
+            "time": 10
+          },
+          "message": "Te lavas la cara y te acomodas el fleco frente al espejo empañado. ¡+1 Carisma!"
+        },
+        {
+          "id": "bath_sink_2",
+          "kind": "sink",
+          "label": "Lavabo y espejo #2",
+          "x": 4.4,
+          "y": -0.1,
+          "blocks": [
+            [
+              4,
+              0
+            ]
+          ],
+          "action": "Lavarse las manos",
+          "daily_limit": 2,
+          "limit_message": "Ya te lavaste dos veces en este lavabo hoy. Deja jabón para el resto del piso.",
+          "effects": {
+            "hygiene": 20,
+            "mood": 3,
+            "time": 10
+          },
+          "message": "Agua fría y jabón de menta industrial del baño comunitario. Sales despierto al instante."
+        },
+        {
+          "id": "bath_towel_rack",
+          "kind": "towel_rack",
+          "label": "Toallero y cesto",
+          "x": 5.1,
+          "y": -0.2,
+          "blocks": [
+            [
+              5,
+              0
+            ]
+          ],
+          "action": "Tomar toalla limpia",
+          "daily_limit": 1,
+          "limit_message": "Ya te secaste con la única toalla sin olor a humedad de hoy.",
+          "effects": {
+            "mood": 3,
+            "time": 5
+          },
+          "message": "Hay una toalla sorprendentemente seca y esponjosa. Un pequeño milagro universitario."
+        },
+        {
+          "id": "bath_toilet",
+          "kind": "toilet",
+          "label": "Inodoro #1",
+          "x": -0.1,
+          "y": 2.1,
+          "blocks": [
+            [
+              0,
+              1
+            ]
+          ],
+          "action": "Usar baño",
+          "effects": {
+            "hygiene": 4,
+            "mood": 4,
+            "time": 10
+          },
+          "message": "Una pausa estratégica lejos del caos del campus. Incluso había papel."
+        },
+        {
+          "id": "bath_toilet_2",
+          "kind": "toilet",
+          "label": "Inodoro #2",
+          "x": -0.1,
+          "y": 3.1,
+          "blocks": [
+            [
+              0,
+              2
+            ]
+          ],
+          "action": "Usar baño",
+          "effects": {
+            "hygiene": 4,
+            "mood": 4,
+            "time": 10
+          },
+          "message": "El cubículo del medio del baño comunitario: sorprendentemente limpio para ser martes."
+        },
+        {
+          "id": "bath_toilet_3",
+          "kind": "toilet",
+          "label": "Inodoro #3",
+          "x": -0.1,
+          "y": 4.0,
+          "blocks": [
+            [
+              0,
+              3
+            ]
+          ],
+          "action": "Usar baño",
+          "effects": {
+            "hygiene": 4,
+            "mood": 4,
+            "time": 10
+          },
+          "message": "El último inodoro de la fila: alguien dejó una frase filosófica en la pared sobre el café gratis."
+        },
+        {
+          "id": "bath_trash",
+          "kind": "trash_bin",
+          "label": "Bote del baño",
+          "x": 2.1,
+          "y": 4.2,
+          "blocks": [
+            [
+              5,
+              2
+            ]
+          ],
+          "action": "Revisar bote",
+          "effects": {
+            "time": 0
+          },
+          "message": "Bote de papel del baño compartido."
+        },
+        {
+          "id": "bath_plant",
+          "kind": "plant",
+          "label": "Helecho de vapor",
+          "x": 5.1,
+          "y": 4.2,
+          "blocks": [
+            [
+              5,
+              3
+            ]
+          ],
+          "action": "Aroma a jabón",
+          "daily_limit": 1,
+          "limit_message": "Ya respiraste suficiente vapor con olor a pino barato hoy.",
+          "effects": {
+            "mood": 4,
+            "time": 5
+          },
+          "message": "El vapor tibio y el olor a jabón de lavanda te despejan la mente por un momento."
+        },
+        {
+          "id": "bath_shower_2",
+          "kind": "shower",
+          "label": "Regadera compartida",
+          "x": 0.7,
+          "y": -0.1,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Darse un baño",
+          "effects": {
+            "hygiene": 65,
+            "mood": 6,
+            "energy": 4,
+            "time": 20
+          },
+          "message": "Agua tibia a presión decente. Sales renovado, sin nubecita verde y listo para sobrevivir al campus."
+        },
+        {
+          "id": "bath_shower_3",
+          "kind": "shower",
+          "label": "Regadera compartida",
+          "x": 1.6,
+          "y": -0.1,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Darse un baño",
+          "effects": {
+            "hygiene": 65,
+            "mood": 6,
+            "energy": 4,
+            "time": 20
+          },
+          "message": "Agua tibia a presión decente. Sales renovado, sin nubecita verde y listo para sobrevivir al campus."
+        },
+        {
+          "id": "bath_sink_3",
+          "kind": "sink",
+          "label": "Lavabo y espejo #1",
+          "x": 2.8,
+          "y": -0.1,
+          "blocks": [
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "action": "Lavarse y arreglarse",
+          "daily_limit": 2,
+          "limit_message": "Ya te peinaste dos veces hoy. Si sigues así vas a gastar el espejo.",
+          "effects": {
+            "hygiene": 25,
+            "mood": 4,
+            "charisma": 1,
+            "time": 10
+          },
+          "message": "Te lavas la cara y te acomodas el fleco frente al espejo empañado. ¡+1 Carisma!"
+        }
+      ],
+      "doors": [
+        {
+          "x": 3,
+          "y": 4,
+          "label": "Salir al Pasillo",
+          "target_room": "hallway",
+          "target_x": 6,
+          "target_y": 1
         }
       ]
     },
     "quad": {
       "id": "quad",
-      "name": "PATIO CENTRAL - SLACKER U",
-      "short_name": "Patio Central",
+      "name": "EXPLANADA / PATIO - SLACKER U",
+      "short_name": "Explanada / Patio",
       "width": 10,
       "height": 10,
       "has_walls": false,
-      "bg_color": [28, 46, 54],
+      "bg_color": [
+        28,
+        46,
+        54
+      ],
       "floor_style": "grass",
-      "floor_color_a": [104, 174, 88],
-      "floor_color_b": [92, 160, 78],
+      "floor_color_a": [
+        104,
+        174,
+        88
+      ],
+      "floor_color_b": [
+        92,
+        160,
+        78
+      ],
       "path_tiles": [
-        [0, 4], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4],
-        [4, 0], [4, 1], [4, 2], [4, 3], [4, 5], [4, 6], [4, 7], [4, 8], [4, 9],
-        [5, 0], [5, 1], [5, 2], [5, 3], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9]
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ]
       ],
       "furniture": [
         {
           "id": "quad_tree_1",
           "kind": "tree",
-          "label": "Arbol del patio",
+          "label": "Árbol del patio",
           "x": 1.2,
           "y": 1.0,
-          "blocks": [[1, 1]],
-          "action": "Sombra del arbol",
+          "blocks": [
+            [
+              1,
+              1
+            ]
+          ],
+          "action": "Sombra del árbol",
           "daily_limit": 1,
-          "limit_message": "Ya tomaste tu siesta zen bajo este arbol hoy. A estudiar, campeon!",
-          "effects": {"energy": 12, "mood": 10, "hunger": -4, "time": 30},
-          "message": "Brisa fresca bajo el arbol. Casi olvidas que la tarea vence el miercoles a las 18:00."
+          "limit_message": "Ya tomaste tu pausa zen bajo este árbol hoy. ¡A salvar ese ensayo, campeón!",
+          "effects": {
+            "energy": 12,
+            "mood": 10,
+            "hunger": -4,
+            "time": 30
+          },
+          "message": "Brisa fresca bajo el árbol. Por un segundo casi olvidas que el ensayo de 'El Filtro' vence el miércoles."
         },
         {
           "id": "quad_tree_2",
           "kind": "tree",
-          "label": "Arbol viejo",
-          "x": 8.2,
-          "y": 1.2,
-          "blocks": [[8, 1]],
+          "label": "Árbol viejo",
+          "x": 9.1,
+          "y": -0.1,
+          "blocks": [
+            [
+              8,
+              1
+            ]
+          ],
           "action": "Mirar ardillas",
           "daily_limit": 1,
-          "limit_message": "Las ardillas ya se escondieron de tanto que las miras. Vuelve manana!",
-          "effects": {"mood": 10, "time": 15},
-          "message": "Una ardilla te roba una migaja de galleta y te juzga en silencio."
-        },
-        {
-          "id": "quad_tree_3",
-          "kind": "tree",
-          "label": "Arbol del sur",
-          "x": 0.5,
-          "y": 8.8,
-          "blocks": [[0, 9]],
-          "action": "Respirar aire",
-          "daily_limit": 1,
-          "limit_message": "Ya respiraste suficiente oxigeno gratis por hoy. Toca aire de cafeteria!",
-          "effects": {"energy": 8, "mood": 8, "time": 20},
-          "message": "Un momento de paz lejos de las notificaciones y de tu documento en blanco."
+          "limit_message": "Las ardillas ya se escondieron de tanto que las miras. ¡Vuelve mañana!",
+          "effects": {
+            "mood": 10,
+            "time": 15
+          },
+          "message": "Una ardilla te roba una migaja de galleta y te juzga como si fuera el Prof. Salgado."
         },
         {
           "id": "quad_tree_4",
@@ -146,23 +1070,71 @@
           "label": "Pino de la esquina",
           "x": 9.0,
           "y": 8.8,
-          "blocks": [[9, 9]],
+          "blocks": [
+            [
+              9,
+              9
+            ]
+          ],
           "action": "Buscar wifi",
-          "effects": {"mood": -2, "time": 10},
-          "message": "Una rayita de senal y cero inspiracion. Mejor vuelve a las mesas."
+          "effects": {
+            "mood": -2,
+            "time": 10
+          },
+          "message": "Una rayita de señal y cero inspiración. Mejor vuelve a las mesas."
         },
         {
           "id": "quad_bench",
           "kind": "bench",
           "label": "Banca del campus",
-          "x": 1.8,
-          "y": 6.5,
-          "blocks": [[1, 6], [2, 6]],
+          "x": 0.8,
+          "y": 3.1,
+          "blocks": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
           "action": "Despejarse",
           "daily_limit": 2,
-          "limit_message": "Ya calentaste esa banca dos veces hoy. Vas a echar raices ahi!",
-          "effects": {"energy": 8, "mood": 14, "hunger": -4, "time": 25},
+          "limit_message": "Ya calentaste esa banca dos veces hoy. ¡Vas a echar raíces ahí!",
+          "effects": {
+            "energy": 8,
+            "mood": 14,
+            "hunger": -4,
+            "time": 25
+          },
           "message": "Saludas a dos desconocidos fingiendo recordar sus nombres. Te despejas un poco."
+        },
+        {
+          "id": "quad_bench_se",
+          "kind": "bench_se",
+          "label": "Banca frente al andador",
+          "x": 2.9,
+          "y": 7.0,
+          "blocks": [
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "action": "Ver pasar gente",
+          "daily_limit": 1,
+          "limit_message": "Ya viste suficientes alumnos corriendo tarde por hoy.",
+          "effects": {
+            "energy": 6,
+            "mood": 10,
+            "time": 20
+          },
+          "message": "Ves pasar a medio campus cargando maquetas y cafés. Te sientes menos solo en tu crisis."
         },
         {
           "id": "quad_bench_2",
@@ -170,138 +1142,1096 @@
           "label": "Banca soleada",
           "x": 7.2,
           "y": 2.0,
-          "blocks": [[7, 2], [8, 2]],
+          "blocks": [
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              2
+            ]
+          ],
           "action": "Descansar al sol",
           "daily_limit": 2,
-          "limit_message": "Demasiado sol por hoy! Te vas a broncear en lugar de entregar la tarea.",
-          "effects": {"energy": 10, "mood": 10, "hunger": -3, "time": 25},
-          "message": "El sol pega perfecto. Te dan ganas de adoptar un gato y dejar la carrera."
+          "limit_message": "¡Demasiado sol por hoy! Te vas a broncear en lugar de entregar el ensayo.",
+          "effects": {
+            "energy": 10,
+            "mood": 10,
+            "hunger": -3,
+            "time": 25
+          },
+          "message": "El sol pega perfecto. Te dan ganas de adoptar un gato y olvidarte de Metodología."
+        },
+        {
+          "id": "quad_lamp_1",
+          "kind": "lamp_post",
+          "label": "Farol del patio",
+          "x": 3.6,
+          "y": 3.3,
+          "blocks": [
+            [
+              3,
+              3
+            ]
+          ],
+          "action": "Mirar farol",
+          "effects": {
+            "time": 0
+          },
+          "message": "Un farol clásico de Slacker U. Parpadea solo cuando alguien dice 'examen sorpresa'."
+        },
+        {
+          "id": "quad_lamp_2",
+          "kind": "lamp_post",
+          "label": "Farol del andador",
+          "x": 6.2,
+          "y": 5.6,
+          "blocks": [
+            [
+              6,
+              5
+            ]
+          ],
+          "action": "Mirar farol",
+          "effects": {
+            "time": 0
+          },
+          "message": "Este farol ilumina perfecto el regreso a la residencia."
+        },
+        {
+          "id": "quad_bush_1",
+          "kind": "bush",
+          "label": "Arbusto con flores",
+          "x": -0.1,
+          "y": 7.4,
+          "blocks": [
+            [
+              1,
+              5
+            ]
+          ],
+          "action": "Oler flores",
+          "daily_limit": 1,
+          "limit_message": "Las abejas te piden que ya las dejes trabajar en paz.",
+          "effects": {
+            "mood": 3,
+            "time": 5
+          },
+          "message": "Pequeñas flores de colores junto al andador."
+        },
+        {
+          "id": "quad_bush_2",
+          "kind": "bush",
+          "label": "Arbusto podado",
+          "x": 8.2,
+          "y": 5.5,
+          "blocks": [
+            [
+              8,
+              5
+            ]
+          ],
+          "action": "Revisar arbusto",
+          "effects": {
+            "time": 0
+          },
+          "message": "Jardinería sorprendentemente simétrica para una universidad que no arregla el wifi."
+        },
+        {
+          "id": "quad_bush_3",
+          "kind": "bush",
+          "label": "Seto del sur",
+          "x": 6.5,
+          "y": 8.6,
+          "blocks": [
+            [
+              6,
+              8
+            ]
+          ],
+          "action": "Revisar seto",
+          "effects": {
+            "time": 0
+          },
+          "message": "Una mariquita cruza una hoja sin prisa. Envidiable."
         },
         {
           "id": "quad_board",
           "kind": "board",
-          "label": "Tablon de anuncios",
-          "x": 6.8,
-          "y": 0.7,
-          "blocks": [[6, 0], [7, 0]],
-          "action": "Leer rubrica",
+          "label": "Tablón de anuncios",
+          "x": 6.9,
+          "y": -0.2,
+          "blocks": [
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Leer rúbrica",
           "once_flag": "board_read",
-          "effects": {"homework": 6, "time": 15},
-          "message": "AVISO DEL PROFE: Tarea obligatoria antes del MIE 18:00! Lees la rubrica y ya tienes el indice listo (+6% tarea).",
-          "repeat_message": "Mismo aviso subrayado en rojo: entrega limite MIE 18:00. Mejor ponte las pilas."
+          "effects": {
+            "homework": 6,
+            "time": 15
+          },
+          "message": "AVISO DEL PROF. SALGADO: Ensayo final obligatorio antes del MIE 18:00 (cero Wikipedia). Rescatas la rúbrica oficial y ya tienes el índice (+6% tarea).",
+          "repeat_message": "El mismo aviso subrayado con pluma roja: cierre improrrogable MIE 18:00. Mejor ponte las pilas."
+        },
+        {
+          "id": "quad_tree_5",
+          "kind": "tree",
+          "label": "Árbol del sur",
+          "x": -0.1,
+          "y": 9.3,
+          "blocks": [
+            [
+              0,
+              9
+            ]
+          ],
+          "action": "Respirar aire",
+          "daily_limit": 1,
+          "limit_message": "Ya respiraste suficiente oxígeno gratis por hoy. ¡Toca aire de cafetería!",
+          "effects": {
+            "energy": 8,
+            "mood": 8,
+            "time": 20
+          },
+          "message": "Un momento de paz lejos de los grupos en pánico y de tu documento en blanco."
         }
       ],
       "doors": [
         {
           "x": 0,
           "y": 4,
-          "label": "Volver a Cuarto 204",
-          "target_room": "dorm",
-          "target_x": 3.0,
-          "target_y": 4.0
+          "label": "Entrar a la Residencia",
+          "target_room": "hallway",
+          "target_x": 10,
+          "target_y": 2
         },
         {
           "x": 9,
           "y": 4,
-          "label": "Entrar a la Cafeteria",
+          "label": "Entrar a la Cafetería",
           "target_room": "cafe",
-          "target_x": 1.0,
-          "target_y": 4.0
+          "target_x": 1,
+          "target_y": 4
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "label": "Entrar a la Biblioteca",
+          "target_room": "library",
+          "target_x": 4,
+          "target_y": 4
+        },
+        {
+          "x": 4,
+          "y": 9,
+          "label": "Ir a Tienda de Baratijas",
+          "target_room": "baratijas",
+          "target_x": 4,
+          "target_y": 4
+        }
+      ]
+    },
+    "library": {
+      "id": "library",
+      "name": "BIBLIOTECA CENTRAL",
+      "short_name": "Biblioteca",
+      "width": 8,
+      "height": 6,
+      "has_walls": true,
+      "bg_color": [
+        22,
+        24,
+        34
+      ],
+      "wall_color": [
+        216,
+        206,
+        184
+      ],
+      "trim_color": [
+        98,
+        68,
+        42
+      ],
+      "floor_style": "wood",
+      "floor_color_a": [
+        168,
+        132,
+        92
+      ],
+      "floor_color_b": [
+        152,
+        118,
+        82
+      ],
+      "wall_decos": [
+        {
+          "side": "north",
+          "pos": 3.5,
+          "kind": "window"
+        },
+        {
+          "side": "west",
+          "pos": 3.2,
+          "kind": "poster",
+          "color": [
+            92,
+            152,
+            118
+          ]
+        },
+        {
+          "side": "west",
+          "pos": 4,
+          "kind": "poster",
+          "color": [
+            86,
+            178,
+            212
+          ]
+        }
+      ],
+      "furniture": [
+        {
+          "id": "lib_shelf_apa",
+          "kind": "bookshelf",
+          "label": "Estante APA 9.ª ed.",
+          "x": 0.2,
+          "y": -0.2,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Consultar APA 9.ª",
+          "daily_limit": 1,
+          "limit_message": "Ya exprimiste este estante hoy. ¡Tus ojos piden clemencia!",
+          "effects": {
+            "homework": 8,
+            "intellect": 1,
+            "energy": -10,
+            "hunger": -6,
+            "time": 35
+          },
+          "message": "Encuentras el manual intacto de APA 9.ª edición. Las citas ya no te dan tanto miedo (+1 Intelecto)."
+        },
+        {
+          "id": "lib_book_cart",
+          "kind": "book_cart",
+          "label": "Carrito de devoluciones",
+          "x": 3.4,
+          "y": -0.2,
+          "blocks": [
+            [
+              3,
+              0
+            ]
+          ],
+          "action": "Hojear novedades",
+          "daily_limit": 1,
+          "limit_message": "Ya ojeaste los libros recién devueltos hoy.",
+          "effects": {
+            "mood": 4,
+            "intellect": 1,
+            "time": 10
+          },
+          "message": "Entre apuntes de cálculo aparece un cómic antiguo subrayado. ¡+1 Intelecto!"
+        },
+        {
+          "id": "lib_shelf_2",
+          "kind": "bookshelf",
+          "label": "Archivo de tesis",
+          "x": 6.8,
+          "y": -0.2,
+          "blocks": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "action": "Revisar tesis",
+          "daily_limit": 1,
+          "limit_message": "Ya revisaste las tesis viejas hoy. ¡No copies y pegues todo!",
+          "effects": {
+            "homework": 6,
+            "intellect": 1,
+            "mood": -4,
+            "energy": -8,
+            "time": 25
+          },
+          "message": "Ojeas tesis de hace diez años. Te deprimes un poquito, pero sacas buenas referencias (+1 Intelecto)."
+        },
+        {
+          "id": "lib_plant",
+          "kind": "plant",
+          "label": "Planta de biblioteca",
+          "x": 7.2,
+          "y": 1.2,
+          "blocks": [
+            [
+              7,
+              1
+            ]
+          ],
+          "action": "Silencio verde",
+          "effects": {
+            "time": 0
+          },
+          "message": "Hasta la planta parece respetar el reglamento de silencio."
+        },
+        {
+          "id": "lib_study_desk",
+          "kind": "study_table",
+          "label": "Mesa de estudio silenciosa",
+          "x": 2.1,
+          "y": 3.0,
+          "blocks": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "action": "Estudiar a fondo",
+          "is_study": true,
+          "effects": {
+            "homework": 13,
+            "intellect": 1,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -8,
+            "hygiene": -4,
+            "time": 80
+          },
+          "message": "Silencio absoluto y concentración total. Avanzas un bloque pesado del ensayo (+1 Intelecto).",
+          "flip_x": true
+        },
+        {
+          "id": "lib_tutor_desk",
+          "kind": "study_table",
+          "label": "Módulo de Asesorías",
+          "x": 2.0,
+          "y": 4.7,
+          "blocks": [
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "action": "Módulo Asesor (Cap. 3+)",
+          "effects": {
+            "time": 0
+          },
+          "message": "Las asesorías remuneradas aún no abren convocatoria. El trabajo de Asesor/Tutor se activa en el Capítulo 3.",
+          "flip_x": true
+        },
+        {
+          "id": "lib_shelf_apa_2",
+          "kind": "bookshelf",
+          "label": "Estante APA 9.ª ed.",
+          "x": 1.6,
+          "y": -0.2,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Consultar APA 9.ª",
+          "daily_limit": 1,
+          "limit_message": "Ya exprimiste este estante hoy. ¡Tus ojos piden clemencia!",
+          "effects": {
+            "homework": 8,
+            "intellect": 1,
+            "energy": -10,
+            "hunger": -6,
+            "time": 35
+          },
+          "message": "Encuentras el manual intacto de APA 9.ª edición. Las citas ya no te dan tanto miedo (+1 Intelecto)."
+        },
+        {
+          "id": "lib_shelf_3",
+          "kind": "bookshelf",
+          "label": "Archivo de tesis",
+          "x": 5.4,
+          "y": -0.2,
+          "blocks": [
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "action": "Revisar tesis",
+          "daily_limit": 1,
+          "limit_message": "Ya revisaste las tesis viejas hoy. ¡No copies y pegues todo!",
+          "effects": {
+            "homework": 6,
+            "intellect": 1,
+            "mood": -4,
+            "energy": -8,
+            "time": 25
+          },
+          "message": "Ojeas tesis de hace diez años. Te deprimes un poquito, pero sacas buenas referencias (+1 Intelecto)."
+        },
+        {
+          "id": "lib_study_desk_2",
+          "kind": "study_table",
+          "label": "Mesa de estudio silenciosa",
+          "x": 0.1,
+          "y": 2.6,
+          "blocks": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "action": "Estudiar a fondo",
+          "is_study": true,
+          "effects": {
+            "homework": 13,
+            "intellect": 1,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -8,
+            "hygiene": -4,
+            "time": 80
+          },
+          "message": "Silencio absoluto y concentración total. Avanzas un bloque pesado del ensayo (+1 Intelecto).",
+          "flip_x": true
+        },
+        {
+          "id": "lib_study_desk_3",
+          "kind": "study_table",
+          "label": "Mesa de estudio silenciosa",
+          "x": 0.0,
+          "y": 4.3,
+          "blocks": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "action": "Estudiar a fondo",
+          "is_study": true,
+          "effects": {
+            "homework": 13,
+            "intellect": 1,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -8,
+            "hygiene": -4,
+            "time": 80
+          },
+          "message": "Silencio absoluto y concentración total. Avanzas un bloque pesado del ensayo (+1 Intelecto).",
+          "flip_x": true
+        }
+      ],
+      "doors": [
+        {
+          "x": 4,
+          "y": 5,
+          "label": "Salir a la Explanada",
+          "target_room": "quad",
+          "target_x": 4,
+          "target_y": 1
+        }
+      ]
+    },
+    "baratijas": {
+      "id": "baratijas",
+      "name": "TIENDA DE BARATIJAS Y MUEBLES",
+      "short_name": "Tienda Baratijas",
+      "width": 8,
+      "height": 6,
+      "has_walls": true,
+      "bg_color": [
+        34,
+        24,
+        30
+      ],
+      "wall_color": [
+        238,
+        214,
+        182
+      ],
+      "trim_color": [
+        134,
+        72,
+        42
+      ],
+      "floor_style": "checker",
+      "floor_color_a": [
+        228,
+        212,
+        186
+      ],
+      "floor_color_b": [
+        188,
+        152,
+        120
+      ],
+      "wall_decos": [
+        {
+          "side": "north",
+          "pos": 3.2,
+          "kind": "window"
+        },
+        {
+          "side": "west",
+          "pos": 2,
+          "kind": "poster",
+          "color": [
+            228,
+            118,
+            56
+          ]
+        }
+      ],
+      "furniture": [
+        {
+          "id": "baratijas_shelf",
+          "kind": "bookshelf",
+          "label": "Estante de saldos",
+          "x": 0.3,
+          "y": -0.2,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "action": "Regatear baratijas",
+          "daily_limit": 1,
+          "limit_message": "Ya regateaste hoy. El dueño dice que vuelvas mañana.",
+          "effects": {
+            "mood": 6,
+            "streetwise": 1,
+            "time": 10
+          },
+          "message": "Practicas tu mejor cara de regateo entre cajas de segunda mano (+1 Colmillo)."
+        },
+        {
+          "id": "baratijas_counter",
+          "kind": "shop_counter",
+          "label": "Mostrador de baratijas",
+          "x": 3.1,
+          "y": -0.1,
+          "blocks": [
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "action": "Ver catálogo",
+          "open_shop": "baratijas",
+          "message": "Patinetas usadas, cartuchos retro y decorativos para levantar tu Cuarto 204."
+        },
+        {
+          "id": "baratijas_arcade",
+          "kind": "arcade_cabinet",
+          "label": "Maquinita retro",
+          "x": 7.1,
+          "y": -0.1,
+          "blocks": [
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Probar arcade",
+          "daily_limit": 1,
+          "limit_message": "El dueño te mira feo porque solo juegas el demo gratis.",
+          "effects": {
+            "mood": 8,
+            "time": 10
+          },
+          "message": "Te avientas el nivel 1 en el demo antes de que pida ficha. ¡Qué joya!"
+        },
+        {
+          "id": "baratijas_thrift",
+          "kind": "thrift_table",
+          "label": "Mesa de saldos retro",
+          "x": -0.1,
+          "y": 4.8,
+          "blocks": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "action": "Buscar tesoros",
+          "daily_limit": 1,
+          "limit_message": "Ya revolviste todos los vinilos y cámaras por hoy.",
+          "effects": {
+            "mood": 5,
+            "time": 5
+          },
+          "message": "Vinilos rayados, una cámara sin rollo y una mini lámpara de lava hipnótica.",
+          "flip_x": true
+        },
+        {
+          "id": "baratijas_plant",
+          "kind": "plant",
+          "label": "Vitrina curiosa",
+          "x": 5.1,
+          "y": 5.1,
+          "blocks": [
+            [
+              6,
+              3
+            ]
+          ],
+          "action": "Mirar vitrina",
+          "daily_limit": 1,
+          "limit_message": "Ya admiraste todos los cachivaches del aparador por hoy.",
+          "effects": {
+            "mood": 4,
+            "time": 5
+          },
+          "message": "Ves un trofeo escolar polvoso y una lámpara de lava que te levanta el ánimo."
+        },
+        {
+          "id": "baratijas_arcade_2",
+          "kind": "arcade_cabinet",
+          "label": "Maquinita retro",
+          "x": 6.1,
+          "y": 0.0,
+          "blocks": [
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Probar arcade",
+          "daily_limit": 1,
+          "limit_message": "El dueño te mira feo porque solo juegas el demo gratis.",
+          "effects": {
+            "mood": 8,
+            "time": 10
+          },
+          "message": "Te avientas el nivel 1 en el demo antes de que pida ficha. ¡Qué joya!"
+        },
+        {
+          "id": "baratijas_thrift_2",
+          "kind": "thrift_table",
+          "label": "Mesa de saldos retro",
+          "x": 0.0,
+          "y": 3.5,
+          "blocks": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "action": "Buscar tesoros",
+          "daily_limit": 1,
+          "limit_message": "Ya revolviste todos los vinilos y cámaras por hoy.",
+          "effects": {
+            "mood": 5,
+            "time": 5
+          },
+          "message": "Vinilos rayados, una cámara sin rollo y una mini lámpara de lava hipnótica.",
+          "flip_x": true
+        }
+      ],
+      "doors": [
+        {
+          "x": 4,
+          "y": 5,
+          "label": "Volver a la Explanada",
+          "target_room": "quad",
+          "target_x": 4,
+          "target_y": 8
         }
       ]
     },
     "cafe": {
       "id": "cafe",
-      "name": "CAFETERIA - EL GRANO TOSTADO",
-      "short_name": "Cafeteria",
+      "name": "CAFETERÍA - EL GRANO TOSTADO",
+      "short_name": "Cafetería",
       "width": 9,
       "height": 8,
       "has_walls": true,
-      "bg_color": [36, 26, 30],
-      "wall_color": [232, 206, 174],
-      "trim_color": [112, 66, 44],
+      "bg_color": [
+        36,
+        26,
+        30
+      ],
+      "wall_color": [
+        232,
+        206,
+        174
+      ],
+      "trim_color": [
+        112,
+        66,
+        44
+      ],
       "floor_style": "checker",
-      "floor_color_a": [224, 214, 194],
-      "floor_color_b": [172, 146, 122],
+      "floor_color_a": [
+        224,
+        214,
+        194
+      ],
+      "floor_color_b": [
+        172,
+        146,
+        122
+      ],
       "wall_decos": [
-        {"side": "north", "pos": 2.4, "kind": "menu_board"},
-        {"side": "north", "pos": 5.6, "kind": "window"},
-        {"side": "west", "pos": 2.0, "kind": "poster", "color": [88, 172, 124]}
+        {
+          "side": "north",
+          "pos": 2.4,
+          "kind": "menu_board"
+        },
+        {
+          "side": "north",
+          "pos": 4.5,
+          "kind": "window"
+        },
+        {
+          "side": "west",
+          "pos": 2,
+          "kind": "poster",
+          "color": [
+            88,
+            172,
+            124
+          ]
+        }
       ],
       "furniture": [
         {
           "id": "cafe_counter",
           "kind": "coffee_counter",
           "label": "Barra de espresso",
-          "x": 2.4,
-          "y": 0.4,
-          "blocks": [[1, 0], [2, 0], [3, 0]],
+          "x": 0.6,
+          "y": 0.0,
+          "blocks": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
           "action": "Tienda y Barista",
           "open_shop": "cafe",
-          "effects": {"energy": 30, "hunger": 28, "mood": 10, "time": 20},
-          "message": "Cafe cargado con bagel tibio. La combinacion perfecta para sobrevivir al campus!"
+          "effects": {
+            "energy": 30,
+            "hunger": 28,
+            "mood": 10,
+            "time": 20
+          },
+          "message": "Café cargado con bagel tibio. La combinación sagrada para sobrevivir a 'El Filtro'."
         },
         {
           "id": "cafe_vending",
           "kind": "vending",
-          "label": "Maquina Fizz-O-Matic",
-          "x": 7.2,
-          "y": 0.4,
-          "blocks": [[7, 0]],
-          "action": "Snack+Refresco ($3)",
+          "label": "Máquina Fizz-O-Matic",
+          "x": 7.9,
+          "y": -0.2,
+          "blocks": [
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Refresco ($3)",
           "cost": 3,
-          "effects": {"energy": 12, "hunger": 22, "mood": 8, "time": 10},
-          "message": "Golpeas la maquina con carino y caen un refresco y unas papitas. Hoy es tu dia."
+          "daily_limit": 2,
+          "limit_message": "La Fizz-O-Matic parpadea 'SIN CAMBIO'. Bruno dice que la rellena mañana.",
+          "effects": {
+            "energy": 8,
+            "hunger": 12,
+            "mood": 4,
+            "time": 10
+          },
+          "message": "Metes $3, la máquina zumba como impresora vieja y suelta un refresco bien frío.",
+          "lucky_flag": "cafe_vending_jackpot",
+          "lucky_chance": 0.25,
+          "lucky_effects": {
+            "energy": 14,
+            "hunger": 24,
+            "mood": 10,
+            "time": 10
+          },
+          "lucky_message": "Le das un golpecito con cariño y caen un refresco y unas papitas extra. ¡Hoy es tu día!"
         },
         {
           "id": "cafe_table_1",
           "kind": "cafe_table",
           "label": "Mesa de estudio",
-          "x": 2.2,
-          "y": 4.8,
-          "blocks": [[2, 5]],
+          "x": 3.8,
+          "y": 5.1,
+          "blocks": [
+            [
+              3,
+              5
+            ]
+          ],
           "action": "Estudiar tarea",
           "is_study": true,
-          "effects": {"homework": 11, "energy": -18, "hunger": -12, "mood": -10, "time": 90},
-          "message": "Tecleas furiosamente entre tazas ajenas. Cada parrafo cuesta vida, pero la tarea avanza!"
+          "effects": {
+            "homework": 11,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -10,
+            "time": 90
+          },
+          "message": "Tecleas furiosamente entre tazas ajenas. Cada párrafo cuesta vida, pero el ensayo avanza."
         },
         {
           "id": "cafe_table_2",
           "kind": "cafe_table",
           "label": "Mesa junto al centro",
-          "x": 5.2,
-          "y": 3.6,
-          "blocks": [[5, 3]],
+          "x": 3.7,
+          "y": 6.9,
+          "blocks": [
+            [
+              5,
+              3
+            ]
+          ],
           "action": "Estudiar tarea",
           "is_study": true,
-          "effects": {"homework": 11, "energy": -18, "hunger": -12, "mood": -10, "time": 90},
-          "message": "Escribes medio capitulo con musica lofi de fondo y olor a espresso quemado!"
+          "effects": {
+            "homework": 11,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -10,
+            "time": 90
+          },
+          "message": "Escribes medio capítulo con música lofi de fondo y olor a espresso recién quemado."
         },
         {
           "id": "cafe_couch",
-          "kind": "couch",
-          "label": "Sofa de la esquina",
-          "x": 6.6,
-          "y": 6.4,
-          "blocks": [[6, 6], [7, 6]],
-          "action": "Sofa de esquina",
+          "kind": "couch_se",
+          "label": "Sofá de la esquina",
+          "x": 0.3,
+          "y": 6.3,
+          "blocks": [
+            [
+              0,
+              6
+            ]
+          ],
+          "action": "Sofá de esquina",
           "daily_limit": 2,
-          "limit_message": "Bruno te mira feo porque acaparas el sofa todo el dia. Deja que otros sufran!",
-          "effects": {"energy": 20, "mood": 16, "hunger": -5, "time": 35},
-          "message": "El sofa te abraza suavemente. Casi olvidas que existe el reloj del campus."
+          "limit_message": "Bruno te mira feo porque acaparas el sofá todo el día. ¡Deja que otros sufran!",
+          "effects": {
+            "energy": 20,
+            "mood": 16,
+            "hunger": -5,
+            "time": 35
+          },
+          "message": "El sofá te abraza suavemente. Casi olvidas que el reloj de Salgado sigue corriendo."
+        },
+        {
+          "id": "cafe_aframe",
+          "kind": "menu_aframe",
+          "label": "Pizarra de promociones",
+          "x": 0.8,
+          "y": 2.9,
+          "blocks": [
+            [
+              1,
+              2
+            ]
+          ],
+          "action": "Leer especial del día",
+          "effects": {
+            "time": 0
+          },
+          "message": "Hoy: Espresso doble + bagel tibio por $6. 'Aprobado por sobrevivientes de Metodología'."
+        },
+        {
+          "id": "cafe_trash",
+          "kind": "trash_bin",
+          "label": "Bote de la cafetería",
+          "x": 8.0,
+          "y": 5.9,
+          "blocks": [
+            [
+              8,
+              0
+            ]
+          ],
+          "action": "Mirar bote",
+          "effects": {
+            "time": 0
+          },
+          "message": "Montaña de vasos con nombres mal escritos."
         },
         {
           "id": "cafe_plant",
           "kind": "plant",
           "label": "Ficus de la barra",
-          "x": 8.2,
-          "y": 2.2,
-          "blocks": [[8, 2]],
-          "action": "Oler el cafe",
+          "x": 8.1,
+          "y": 7.1,
+          "blocks": [
+            [
+              8,
+              2
+            ]
+          ],
+          "action": "Oler el café",
           "daily_limit": 1,
-          "limit_message": "Ya inhalaste suficiente aroma por hoy. Si quieres energia, compra un cafe!",
-          "effects": {"mood": 6, "time": 10},
-          "message": "El aroma a grano tostado te levanta el espiritu por un rato."
+          "limit_message": "Ya inhalaste suficiente aroma por hoy. ¡Si quieres energía, compra un café!",
+          "effects": {
+            "mood": 6,
+            "time": 10
+          },
+          "message": "El aroma a grano tostado te devuelve las ganas de terminar el semestre."
+        },
+        {
+          "id": "cafe_vending_2",
+          "kind": "vending",
+          "label": "Máquina Fizz-O-Matic",
+          "x": 7.0,
+          "y": -0.2,
+          "blocks": [
+            [
+              7,
+              0
+            ]
+          ],
+          "action": "Refresco ($3)",
+          "cost": 3,
+          "daily_limit": 2,
+          "limit_message": "La Fizz-O-Matic parpadea 'SIN CAMBIO'. Bruno dice que la rellena mañana.",
+          "effects": {
+            "energy": 8,
+            "hunger": 12,
+            "mood": 4,
+            "time": 10
+          },
+          "message": "Metes $3, la máquina zumba como impresora vieja y suelta un refresco bien frío.",
+          "lucky_flag": "cafe_vending_jackpot",
+          "lucky_chance": 0.25,
+          "lucky_effects": {
+            "energy": 14,
+            "hunger": 24,
+            "mood": 10,
+            "time": 10
+          },
+          "lucky_message": "Le das un golpecito con cariño y caen un refresco y unas papitas extra. ¡Hoy es tu día!"
+        },
+        {
+          "id": "cafe_table_3",
+          "kind": "cafe_table",
+          "label": "Mesa junto al centro",
+          "x": 7.7,
+          "y": 3.7,
+          "blocks": [
+            [
+              5,
+              3
+            ]
+          ],
+          "action": "Estudiar tarea",
+          "is_study": true,
+          "effects": {
+            "homework": 11,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -10,
+            "time": 90
+          },
+          "message": "Escribes medio capítulo con música lofi de fondo y olor a espresso recién quemado."
+        },
+        {
+          "id": "cafe_table_4",
+          "kind": "cafe_table",
+          "label": "Mesa junto al centro",
+          "x": 7.7,
+          "y": 1.8,
+          "blocks": [
+            [
+              5,
+              3
+            ]
+          ],
+          "action": "Estudiar tarea",
+          "is_study": true,
+          "effects": {
+            "homework": 11,
+            "energy": -18,
+            "hunger": -12,
+            "mood": -10,
+            "time": 90
+          },
+          "message": "Escribes medio capítulo con música lofi de fondo y olor a espresso recién quemado."
         }
       ],
       "doors": [
@@ -310,8 +2240,8 @@
           "y": 4,
           "label": "Salir al Patio Central",
           "target_room": "quad",
-          "target_x": 8.0,
-          "target_y": 4.0
+          "target_x": 8,
+          "target_y": 4
         }
       ]
     }

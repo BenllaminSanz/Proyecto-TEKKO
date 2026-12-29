@@ -1,0 +1,687 @@
+{
+  "version": 1,
+  "items": {
+    "bed": {
+      "name": "Cama sin tender",
+      "room": "dorm",
+      "category": "furniture",
+      "anchor": [
+        52,
+        62
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "desk": {
+      "name": "Escritorio y laptop",
+      "room": "dorm",
+      "category": "furniture",
+      "anchor": [
+        46,
+        60
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "fridge": {
+      "name": "Mini-refri",
+      "room": "dorm",
+      "category": "furniture",
+      "anchor": [
+        32,
+        58
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "wardrobe": {
+      "name": "Armario",
+      "room": "dorm",
+      "category": "furniture",
+      "anchor": [
+        37,
+        78
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "plant": {
+      "name": "Planta sobreviviente",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        24,
+        48
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "trash_bin": {
+      "name": "Bote de basura",
+      "room": "dorm",
+      "category": "prop",
+      "anchor": [
+        29,
+        52
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "tekko_console": {
+      "name": "Consola TEKKO",
+      "room": "dorm",
+      "category": "prop",
+      "anchor": [
+        38,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "clutter_cans": {
+      "name": "Latas aplastadas",
+      "room": "dorm",
+      "category": "clutter",
+      "anchor": [
+        28,
+        30
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        15,
+        6,
+        0,
+        2
+      ]
+    },
+    "clutter_clothes": {
+      "name": "Ropa tirada",
+      "room": "dorm",
+      "category": "clutter",
+      "anchor": [
+        29,
+        30
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        16,
+        7,
+        0,
+        2
+      ]
+    },
+    "clutter_box": {
+      "name": "Caja de pizza vieja",
+      "room": "dorm",
+      "category": "clutter",
+      "anchor": [
+        30,
+        32
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        17,
+        8,
+        0,
+        2
+      ]
+    },
+    "poster_hombre_north": {
+      "name": "Póster Hombre (Norte)",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        16,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "poster_hombre_west": {
+      "name": "Póster Hombre (Oeste)",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        16,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "poster_mujer_north": {
+      "name": "Póster Mujer (Norte)",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        16,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "poster_mujer_west": {
+      "name": "Póster Mujer (Oeste)",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        16,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "poster_retro": {
+      "name": "Póster Coleccionable",
+      "room": "dorm",
+      "category": "decor",
+      "anchor": [
+        18,
+        62
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "board": {
+      "name": "Tablón de anuncios",
+      "room": "quad",
+      "category": "prop",
+      "anchor": [
+        36,
+        66
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "shower": {
+      "name": "Regadera compartida",
+      "room": "bathroom",
+      "category": "furniture",
+      "anchor": [
+        39,
+        82
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "sink": {
+      "name": "Lavabo y espejo",
+      "room": "bathroom",
+      "category": "furniture",
+      "anchor": [
+        37,
+        72
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "tree": {
+      "name": "Árbol del patio",
+      "room": "quad",
+      "category": "decor",
+      "anchor": [
+        42,
+        92
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        22,
+        10,
+        0,
+        2
+      ]
+    },
+    "bench": {
+      "name": "Banca (vista SW)",
+      "room": "quad",
+      "category": "furniture",
+      "anchor": [
+        46,
+        46
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "bookshelf": {
+      "name": "Estante de libros",
+      "room": "library",
+      "category": "furniture",
+      "anchor": [
+        46,
+        84
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "shop_counter": {
+      "name": "Mostrador de baratijas",
+      "room": "baratijas",
+      "category": "furniture",
+      "anchor": [
+        56,
+        70
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "coffee_counter": {
+      "name": "Barra de espresso",
+      "room": "cafe",
+      "category": "furniture",
+      "anchor": [
+        56,
+        66
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "vending": {
+      "name": "Máquina Fizz-O-Matic",
+      "room": "cafe",
+      "category": "prop",
+      "anchor": [
+        38,
+        80
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "cafe_table": {
+      "name": "Mesa bistro con sillas",
+      "room": "cafe",
+      "category": "furniture",
+      "anchor": [
+        44,
+        58
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "couch": {
+      "name": "Sofá (vista SW)",
+      "room": "cafe",
+      "category": "furniture",
+      "anchor": [
+        52,
+        58
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "dog": {
+      "name": "Perrito del campus",
+      "room": "quad",
+      "category": "prop",
+      "anchor": [
+        30,
+        44
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        13,
+        5,
+        0,
+        2
+      ],
+      "hidden_in_furniture": true,
+      "pet_frames": [
+        {
+          "id": "dog",
+          "label": "f0 · Reposo"
+        },
+        {
+          "id": "dog_f1",
+          "label": "f1 · Saltito / Cola +"
+        },
+        {
+          "id": "dog_f2",
+          "label": "f2 · Reposo 2"
+        },
+        {
+          "id": "dog_f3",
+          "label": "f3 · Cola -"
+        }
+      ]
+    },
+    "dog_f1": {
+      "name": "Perrito f1 (Saltito / Cola +)",
+      "room": "quad",
+      "category": "prop",
+      "anchor": [
+        30,
+        44
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        13,
+        5,
+        0,
+        2
+      ],
+      "hidden_in_furniture": true,
+      "pet_frame_of": "dog"
+    },
+    "dog_f2": {
+      "name": "Perrito f2 (Reposo 2)",
+      "room": "quad",
+      "category": "prop",
+      "anchor": [
+        30,
+        44
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        13,
+        5,
+        0,
+        2
+      ],
+      "hidden_in_furniture": true,
+      "pet_frame_of": "dog"
+    },
+    "dog_f3": {
+      "name": "Perrito f3 (Cola -)",
+      "room": "quad",
+      "category": "prop",
+      "anchor": [
+        30,
+        44
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        13,
+        5,
+        0,
+        2
+      ],
+      "hidden_in_furniture": true,
+      "pet_frame_of": "dog"
+    },
+    "storage_locker": {
+      "name": "Puerta de bodega",
+      "room": "hallway",
+      "category": "prop",
+      "anchor": [
+        34,
+        76
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "hall_lockers": {
+      "name": "Casilleros del pasillo",
+      "room": "hallway",
+      "category": "furniture",
+      "anchor": [
+        48,
+        76
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "toilet": {
+      "name": "Inodoro (vista SE)",
+      "room": "bathroom",
+      "category": "furniture",
+      "anchor": [
+        32,
+        60
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "towel_rack": {
+      "name": "Toallero y cesto",
+      "room": "bathroom",
+      "category": "prop",
+      "anchor": [
+        26,
+        52
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "bench_se": {
+      "name": "Banca (vista SE)",
+      "room": "quad",
+      "category": "furniture",
+      "anchor": [
+        46,
+        46
+      ],
+      "tiles": [
+        1,
+        2
+      ],
+      "floor_shadow": null
+    },
+    "lamp_post": {
+      "name": "Farol del patio",
+      "room": "quad",
+      "category": "decor",
+      "anchor": [
+        26,
+        88
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        10,
+        4,
+        0,
+        2
+      ]
+    },
+    "bush": {
+      "name": "Arbusto con flores",
+      "room": "quad",
+      "category": "decor",
+      "anchor": [
+        31,
+        42
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        16,
+        7,
+        0,
+        2
+      ]
+    },
+    "study_table": {
+      "name": "Mesa de estudio con lámpara",
+      "room": "library",
+      "category": "furniture",
+      "anchor": [
+        49,
+        62
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "book_cart": {
+      "name": "Carrito de libros",
+      "room": "library",
+      "category": "prop",
+      "anchor": [
+        36,
+        58
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "arcade_cabinet": {
+      "name": "Maquinita arcade retro",
+      "room": "baratijas",
+      "category": "prop",
+      "anchor": [
+        36,
+        84
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "thrift_table": {
+      "name": "Mesa de saldos retro",
+      "room": "baratijas",
+      "category": "furniture",
+      "anchor": [
+        44,
+        54
+      ],
+      "tiles": [
+        2,
+        1
+      ],
+      "floor_shadow": null
+    },
+    "couch_se": {
+      "name": "Sofá (vista SE)",
+      "room": "cafe",
+      "category": "furniture",
+      "anchor": [
+        52,
+        58
+      ],
+      "tiles": [
+        1,
+        2
+      ],
+      "floor_shadow": null
+    },
+    "menu_aframe": {
+      "name": "Pizarra caballete",
+      "room": "cafe",
+      "category": "decor",
+      "anchor": [
+        28,
+        54
+      ],
+      "tiles": [
+        1,
+        1
+      ],
+      "floor_shadow": [
+        12,
+        5,
+        0,
+        2
+      ]
+    }
+  }
+}

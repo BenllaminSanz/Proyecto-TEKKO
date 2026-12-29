@@ -1,0 +1,601 @@
+{
+  "character": "mujer_base",
+  "direction_pair": [
+    "NE",
+    "NW"
+  ],
+  "source_ref": "assembled/mujer_base/se/f0.png",
+  "palette": "fase0_base/slacker_u_paleta_42.hex",
+  "canvas": [
+    40,
+    72
+  ],
+  "anchor": [
+    20,
+    68
+  ],
+  "z_order": [
+    "shadow",
+    "arm_far",
+    "shoe_far_or_step_fwd",
+    "leg_far",
+    "shoe_near_idle",
+    "leg_near",
+    "shoe_step_back",
+    "waist",
+    "torso",
+    "arm_near",
+    "head_bald",
+    "hair"
+  ],
+  "frames": {
+    "NE": {
+      "f0": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_far.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_near.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        }
+      ],
+      "f1": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        }
+      ],
+      "f2": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_idle.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_far.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_near.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_idle.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": false
+        }
+      ],
+      "f3": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_fwd.png",
+          "dx": 1,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_back.png",
+          "dx": -3,
+          "dy": -1,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": false
+        }
+      ]
+    },
+    "NW": {
+      "f0": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_far.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_near.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        }
+      ],
+      "f1": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        }
+      ],
+      "f2": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_idle.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_far.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_near.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_idle.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_idle.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": -1,
+          "flip_x": true
+        }
+      ],
+      "f3": [
+        {
+          "module": "shared/shadow_base.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true,
+          "alpha": 120
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_far_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_fwd.png",
+          "dx": -1,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_far_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_leg_near_fwd.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_shoe_step_back.png",
+          "dx": 3,
+          "dy": -1,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_waist.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_torso.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_arm_near_back.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_head_bald.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        },
+        {
+          "module": "mujer_base/ne/ne_hair.png",
+          "dx": 0,
+          "dy": 0,
+          "flip_x": true
+        }
+      ]
+    }
+  },
+  "animations": {
+    "idle": [
+      "f0"
+    ],
+    "walk": [
+      "f1",
+      "f2",
+      "f3",
+      "f2"
+    ],
+    "step_ms": 110
+  }
+}

@@ -11,6 +11,7 @@ from typing import Any
 from .engine import InputState, SCREEN_H, SCREEN_W
 from .font import GLYPHS, sanitize_char
 from .pixel_art import PixelSurface
+from .ui_font import get_glyph as get_ui_glyph
 
 # ---------------------------------------------------------------------------
 # Backend Headless / Base PIL (sirve para Windows y para exportar capturas PNG)
@@ -84,6 +85,37 @@ class PILCanvasBackend:
                         else:
                             self.draw.rectangle((px, py, px + scale - 1, py + scale - 1), fill=col)
             cx += 6 * scale
+            if cx >= max_x:
+                break
+
+    def draw_ui_text(
+        self,
+        text: str,
+        x: int,
+        y: int,
+        rgb: tuple[int, int, int],
+        size: str = "md",
+        max_x: int = SCREEN_W,
+        shadow: tuple[int, int, int] | None = None,
+    ) -> None:
+        if not text:
+            return
+        if shadow is not None:
+            self.draw_ui_text(text, x + 1, y + 1, shadow, size=size, max_x=max_x, shadow=None)
+        col = (rgb[0], rgb[1], rgb[2], 255)
+        cx = int(x)
+        cy = int(y)
+        for raw_ch in text:
+            adv, spans = get_ui_glyph(raw_ch, size)
+            for sy, sx, sw in spans:
+                px0 = cx + sx
+                if px0 >= max_x:
+                    continue
+                px1 = min(max_x - 1, px0 + sw - 1)
+                if px1 >= 0:
+                    py = cy + sy
+                    self.draw.rectangle((max(0, px0), py, px1, py), fill=col)
+            cx += adv
             if cx >= max_x:
                 break
 
@@ -180,6 +212,9 @@ class WindowsTkBackend(PILCanvasBackend):
             "x": "B", "backspace": "B", "k": "B",
             "c": "X", "tab": "X", "i": "X",
             "v": "Y", "u": "Y", "h": "Y", "f1": "Y",
+            "q": "L1", "prior": "L1",
+            "e": "R1", "next": "R1",
+            "m": "MAP",
             "escape": "START", "p": "START",
         }
         return mapping.get(k)
@@ -220,10 +255,10 @@ class WindowsTkBackend(PILCanvasBackend):
         pressed = set(self._just_pressed)
         self._just_pressed.clear()
         return InputState(
-            up="UP" in self._held,
-            down="DOWN" in self._held,
-            left="LEFT" in self._held,
-            right="RIGHT" in self._held,
+            up=("UP" in self._held) or ("DPAD_UP" in pressed),
+            down=("DOWN" in self._held) or ("DPAD_DOWN" in pressed),
+            left=("LEFT" in self._held) or ("DPAD_LEFT" in pressed),
+            right=("RIGHT" in self._held) or ("DPAD_RIGHT" in pressed),
             pressed=pressed,
             quit_requested=self._closed,
         )
@@ -492,6 +527,40 @@ class TekkoSDL2Backend:
             if cx >= max_x:
                 break
 
+    def draw_ui_text(
+        self,
+        text: str,
+        x: int,
+        y: int,
+        rgb: tuple[int, int, int],
+        size: str = "md",
+        max_x: int = SCREEN_W,
+        shadow: tuple[int, int, int] | None = None,
+    ) -> None:
+        if not text:
+            return
+        if shadow is not None:
+            self.draw_ui_text(text, x + 1, y + 1, shadow, size=size, max_x=max_x, shadow=None)
+        self.sdl.SDL_SetRenderDrawColor(self.renderer, rgb[0], rgb[1], rgb[2], 255)
+        cx = int(x)
+        cy = int(y)
+        for raw_ch in text:
+            adv, spans = get_ui_glyph(raw_ch, size)
+            for sy, sx, sw in spans:
+                px0 = cx + sx
+                if px0 >= max_x:
+                    continue
+                px_start = max(0, px0)
+                px_end = min(max_x, px0 + sw)
+                w = px_end - px_start
+                if w > 0:
+                    self.sdl.SDL_RenderFillRect(
+                        self.renderer, ctypes.byref(_SDLRect(px_start, cy + sy, w, 1))
+                    )
+            cx += adv
+            if cx >= max_x:
+                break
+
     def _read_buttons(self) -> dict[str, bool]:
         self.sdl.SDL_JoystickUpdate()
         if not self.joystick:
@@ -509,6 +578,8 @@ class TekkoSDL2Backend:
             "B": btn(BTN_B),
             "X": btn(BTN_X),
             "Y": btn(BTN_Y),
+            "L1": btn(BTN_L1),
+            "R1": btn(BTN_R1),
             "START": btn(BTN_START),
             "SELECT": btn(BTN_SELECT),
         }

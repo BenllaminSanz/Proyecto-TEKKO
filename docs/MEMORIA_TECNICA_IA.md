@@ -1,6 +1,6 @@
 # Memoria técnica operativa para futuras sesiones de IA
 
-**Proyecto:** TEKKO ONE / consola R36S · **Revisión de placa referida:** `GA36-MB V1.2-20260416` · **Actualizada:** 2026-12-28.
+**Proyecto:** TEKKO ONE / consola R36S · **Revisión de placa referida:** `GA36-MB V1.2-20260416` · **Actualizada:** 2026-12-29.
 
 Esta memoria resume hechos del repositorio, logs de hardware aportados y estado Git inspeccionado. Antes de modificar hardware, volver a comprobar la identidad y el estado de la tarjeta: no asumir que las letras de unidad o `/dev/sdX` persisten entre sesiones.
 
@@ -87,13 +87,32 @@ reproductor-mp3/
   reproductor-v4.py, reproductor-v4-launcher.sh, reproductor-v4-entry.xml
   README.md, reproductor-v1-README.md, reproductor-v3-README.md, reproductor-v4-README.md
   archivo/   # Hola Audio, v2, sondas, play.sh y sus notas
+slacker-u/
+  slacker-u.py, jugar-en-windows.bat, slacker-u-launcher.sh, slacker-u-entry.xml
+  README.md, RUTA_DISENO.md
+  slacker_u/ # Motor modular (constants, world, inventory, minigames, menus, saves,
+             # render_*, art_*, ui_font, backends) y data/*.json
+  tests/     # Suite unitaria de Slacker U
+slacker-studio/
+  README.md, abrir-editor.bat, sincronizar-juego.bat
+  fase0_base/, gen2_hijo2_base/
+  modular_v1/ # Motor de edición web local (pixel art modular + room_editor.js),
+              # export_to_game.py, modules/, furniture/, recipes/
 docs/
   ARQUITECTURA_Y_ACCESO_TEKKO.md
+  GUIA_RESTAURACION_Y_MIGRACION.md
   HALLAZGOS-PERSONALIZACION.md
+  IMAGENES_DE_ARRANQUE.md
   USO-Y-EMULACION.md
   PARTICION_LINUX.md
   SYSTEM.md
   MEMORIA_TECNICA_IA.md
+  analisis-arranque-tekko.md
+tests/
+  test_reproductor_v3.py, test_reproductor_v4.py, test_optimizacion_reproductor.py,
+  test_optional_sdl_symbol.py, test_consola_tekko.py
+archivo/
+  hola-mundo-tekko/
 ```
 
 ### Destinos observados en la microSD
@@ -113,7 +132,7 @@ docs/
 
 ## 4. Git: convenciones y cautelas
 
-- Checkout verificado: `feat/mp3-v2-ui`; el repo además tenía `main`, `backup-pruebas` y refs remotas. La documentación solicitada debe vivir en esta rama del repositorio.
+- Rama principal publicada: `main` (unificada desde `feat/mp3-v2-ui` el 2026-12-29 con `reproductor-v4`, `slacker-u` modular y `slacker-studio`).
 - El tag de rollback `v1.0-audio-ok` no apareció al ejecutar `git tag --list` en este checkout. **No afirmar que existe ni usar `git checkout v1.0-audio-ok` sin comprobarlo**; si no está local/remoto, restaurar archivos desde `reproductor-mp3/` del commit de base apropiado o seleccionar el commit con evidencia. No crear tags sin petición explícita.
 - `reproductor-v1` corresponde al punto de reversión técnico y sigue versionado. `reproductor-v3` se conserva intacta como versión estable anterior. `reproductor-v4` está **completamente validada en consola** (volumen unificado `0–100%` `raw 0..48`, integración con Parche Audio v3.1, ahorro de pantalla `X >= 0.7 s`, carátulas decodificadas con `libturbojpeg`/`libpng16`, interfaz homologada y `BTN_START = 9`). L2=6 y R2=7 siguen sin asignar en el reproductor. Hola Mundo está en `archivo/hola-mundo-tekko/`. Stardew Valley se listaba como `星露谷物语`. Su último log fue `Exec format error` al ejecutar Mono aarch64; este userspace es ARM de 32 bits.
 - No hacer pull automático. No hacer commit salvo que se pida. La documentación del 2026-12-26 puede estar modificada y sin commit.
