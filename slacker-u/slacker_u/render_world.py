@@ -1,6 +1,7 @@
 """Renderizado isometrico del mundo, HUD, prompts, dialogos, alertas y toasts."""
 from __future__ import annotations
 
+import heapq
 import math
 from typing import Any
 
@@ -33,7 +34,7 @@ from .constants import (
     RenderBackend,
     _LCD_SEGMENTS,
 )
-from .font import text_width, wrap_text
+from .render_widgets import HUD_H, draw_habbo_speech_bubble
 from .ui_font import ui_line_height, ui_text_width, ui_wrap_text
 
 
@@ -64,20 +65,20 @@ class RenderWorldMixin:
                     adj[i].append(j)
                     indeg[j] += 1
 
-        def center_key(idx: int) -> tuple[float, float]:
+        def center_key(idx: int) -> tuple[float, float, int]:
             b = items[idx][0]
-            return ((b[0] + b[2]) * 0.5 + (b[1] + b[3]) * 0.5, (b[0] + b[2]) * 0.5)
+            return ((b[0] + b[2]) * 0.5 + (b[1] + b[3]) * 0.5, (b[0] + b[2]) * 0.5, idx)
 
-        ready = sorted([i for i in range(n) if indeg[i] == 0], key=center_key)
+        ready: list[tuple[float, float, int]] = [center_key(i) for i in range(n) if indeg[i] == 0]
+        heapq.heapify(ready)
         order: list[int] = []
         while ready:
-            u = ready.pop(0)
+            _, _, u = heapq.heappop(ready)
             order.append(u)
             for v in adj[u]:
                 indeg[v] -= 1
                 if indeg[v] == 0:
-                    ready.append(v)
-            ready.sort(key=center_key)
+                    heapq.heappush(ready, center_key(v))
 
         if len(order) < n:
             seen = set(order)
@@ -114,6 +115,7 @@ class RenderWorldMixin:
 
         # Perrito del martes en la Explanada / Patio (animado en SE/SW)
         if self._is_tuesday_dog_visible():
+            self._ensure_dog_frames()
             dframes = self._dog_frames.get(self.dog_facing) or self._dog_frames.get("SE")
             if dframes:
                 dtex, dax, day = dframes[self.dog_anim_frame % len(dframes)]
@@ -227,9 +229,9 @@ class RenderWorldMixin:
         b.fill_rect(tip_x - 2, by + bh, 5, 3, BUBBLE_BG, 248)
         b.fill_rect(tip_x - 1, by + bh + 3, 3, 2, border_col, 248)
         if sym == "heart":
-            htex = self._ui_icon_cache.get("heart_full")
+            htex = self._get_ui_icon("heart_full")
             if htex is not None:
-                hw, hh = self._ui_icon_sizes.get("heart_full", (12, 12))
+                hw, hh = self._get_ui_icon_size("heart_full")
                 b.blit_texture(htex, bx + (bw - hw) // 2, by + (bh - hh) // 2)
             else:
                 # Corazón pixel-art compacto de respaldo
@@ -252,8 +254,8 @@ class RenderWorldMixin:
             b.fill_rect(cx - 2, cy - 1, 4, 2, hi)
         else:
             tcol = border_col if sym in ("!", "?") else BUBBLE_BORDER
-            tw = text_width(sym, 2)
-            b.draw_text(sym, bx + (bw - tw) // 2, by + 4, tcol, 2)
+            tw = ui_text_width(sym, "md")
+            b.draw_ui_text(sym, bx + (bw - tw) // 2, by + 3, tcol, size="md")
 
     def _render_world_overlays(self, ox: int, oy: int) -> None:
         b = self.backend
@@ -262,22 +264,7 @@ class RenderWorldMixin:
             npc = self.npcs.get(self.active_bark_npc)
             if npc is not None and npc["room"] == self.room_id:
                 sx, sy = grid_to_iso(float(npc["x"]), float(npc["y"]), ox, oy)
-                msg = self.active_bark_text
-                lines = wrap_text(msg, 360, scale=2)[:2]
-                bw = max((text_width(ln, 2) for ln in lines), default=0) + 16
-                bh = 24 if len(lines) <= 1 else 42
-                bx = max(8, min(SCREEN_W - bw - 8, sx - bw // 2))
-                by = max(58, sy - 76 - bh)
-                b.fill_rect(bx, by, bw, bh, BUBBLE_BG, 245)
-                b.rect_outline(bx, by, bw, bh, BUBBLE_BORDER)
-                # Piquito inferior del globo Habbo
-                px_tip = max(bx + 8, min(bx + bw - 10, sx))
-                b.fill_rect(px_tip - 2, by + bh, 5, 3, BUBBLE_BG, 245)
-                b.fill_rect(px_tip - 1, by + bh + 3, 3, 2, BUBBLE_BORDER, 245)
-                ly = by + 5
-                for ln in lines:
-                    b.draw_text(ln, bx + 8, ly, BUBBLE_BORDER, 2, bx + bw - 4)
-                    ly += 18
+                draw_habbo_speech_bubble(b, sx, sy - 76, self.active_bark_text, max_w=360, min_y=58)
 
         # Gestos/iconos flotantes de cinemática sobre personajes
         if self.event_emotes:
@@ -349,19 +336,6 @@ class RenderWorldMixin:
                 ic = self._get_ui_icon("heart_half")
             else:
                 ic = self._get_ui_icon("heart_empty")
-            if ic is not None:
-                b.blit_texture(ic, x + idx * gap, y)
-
-    def _draw_stars(self, b: RenderBackend, x: int, y: int, half_stars: int, gap: int = 15) -> None:
-        score = max(0, min(10, int(half_stars)))
-        for idx in range(5):
-            rem = score - idx * 2
-            if rem >= 2:
-                ic = self._get_ui_icon("star_full")
-            elif rem == 1:
-                ic = self._get_ui_icon("star_half")
-            else:
-                ic = self._get_ui_icon("star_empty")
             if ic is not None:
                 b.blit_texture(ic, x + idx * gap, y)
 
@@ -532,6 +506,7 @@ class RenderWorldMixin:
 
         pw = 0
         if npc is not None:
+            self._ensure_char_loaded(npc["id"])
             b.blit_texture(self._portrait_cache[npc["id"]], bx + 10, by + 10)
             pw, _ph = self._portrait_sizes.get(npc["id"], (64, 64))
             tcol = self._tribe_color(npc["tribe"])

@@ -191,6 +191,7 @@ class ReproductorV4Tests(unittest.TestCase):
         self.assertIn("prime_route_from_h2w", text)
         self.assertIn("restore_mixer()", text)
         self.assertIn("trap restore_mixer EXIT", text)
+        self.assertIn("SESSION_LOCK=/tmp/tekko-mp3.lock", text)
         for forbidden in (
             "sset 'Audio speaker out'",
             "cset name='Audio speaker out'",
@@ -203,6 +204,131 @@ class ReproductorV4Tests(unittest.TestCase):
             "sset 'Speaker Function' spk",
         ):
             self.assertNotIn(forbidden, text)
+
+    def test_playback_controller_state_machine_with_mocks(self):
+        class FakeMixer:
+            def __init__(self):
+                self.calls: list[str] = []
+
+            def Mix_PauseMusic(self):
+                self.calls.append("pause")
+
+            def Mix_ResumeMusic(self):
+                self.calls.append("resume")
+
+            def Mix_HaltMusic(self):
+                self.calls.append("halt")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            t1 = root / "01.mp3"
+            t2 = root / "02.mp3"
+            t1.write_bytes(b"\xff\xfb\x90\x00" + b"\x00" * 32)
+            t2.write_bytes(b"\xff\xfb\x90\x00" + b"\x00" * 32)
+            state_path = root / v4.STATE_NAME
+
+            player = v4.Player(root, state_path)
+            player.queue = [t1, t2]
+            player.queue_index = 0
+            player.current = t1
+            player.state = "PLAY"
+            player.volume_target = 45
+
+            mixer = FakeMixer()
+            bl_state = {"val": 160}
+            now_box = {"t": 100.0}
+            loaded: list[Path] = []
+
+            def fake_load(path: Path, autoplay: bool) -> bool:
+                loaded.append(path)
+                player.current = path
+                player.state = "PLAY" if autoplay else "STOP"
+                return True
+
+            ctrl = v4.PlaybackController(
+                player,
+                mixer,
+                load_track_fn=fake_load,
+                read_bl_fn=lambda: bl_state["val"],
+                write_bl_fn=lambda val: (bl_state.__setitem__("val", val) or True),
+                clock_fn=lambda: now_box["t"],
+            )
+
+            # Pause / resume acumula paused_total
+            self.assertEqual(ctrl.toggle_pause(), "PAUSE")
+            now_box["t"] += 4.5
+            self.assertEqual(ctrl.toggle_pause(), "PLAY")
+            self.assertAlmostEqual(player.paused_total, 4.5, places=2)
+            self.assertEqual(mixer.calls, ["pause", "resume"])
+
+            # Skip con repeat OFF avanza y luego detiene al final
+            self.assertTrue(ctrl.skip(1))
+            self.assertEqual(player.current, t2)
+            self.assertEqual(loaded, [t2])
+            self.assertFalse(ctrl.skip(1))
+            self.assertEqual(player.state, "STOP")
+            self.assertEqual(mixer.calls[-1], "halt")
+
+            # Screen off y wake restauran backlight previo
+            self.assertTrue(ctrl.enter_screen_off())
+            self.assertTrue(player.screen_off)
+            self.assertEqual(bl_state["val"], 0)
+            self.assertTrue(ctrl.wake_screen())
+            self.assertFalse(player.screen_off)
+            self.assertEqual(bl_state["val"], 160)
+
+            # Sleep timer detiene y persiste estado atómicamente
+            player.state = "PLAY"
+            self.assertEqual(ctrl.cycle_sleep(), 15)
+            self.assertFalse(ctrl.check_sleep())
+            now_box["t"] += 15 * 60 + 1
+            self.assertTrue(ctrl.check_sleep())
+            self.assertEqual(player.state, "STOP")
+            saved = v4.load_state(state_path)
+            self.assertEqual(saved["volume"], 45)
+            self.assertEqual(saved["track"], "02.mp3")
+
+    def test_no_undefined_names_in_v4_and_tekko_mp3(self) -> None:
+        import ast
+        import builtins
+
+        mp3_dir = Path(__file__).resolve().parent.parent / "reproductor-mp3"
+        files = [mp3_dir / "reproductor-v4.py"] + sorted((mp3_dir / "tekko_mp3").glob("*.py"))
+        for f in files:
+            tree = ast.parse(f.read_text(encoding="utf-8"), filename=str(f))
+            defined = set(dir(builtins)) | {"__file__", "__name__"}
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.Import, ast.ImportFrom)):
+                    for alias in node.names:
+                        defined.add(alias.asname or alias.name.split(".")[0])
+                elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    defined.add(node.name)
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        for arg in node.args.posonlyargs + node.args.args + node.args.kwonlyargs:
+                            defined.add(arg.arg)
+                        if node.args.vararg:
+                            defined.add(node.args.vararg.arg)
+                        if node.args.kwarg:
+                            defined.add(node.args.kwarg.arg)
+                elif isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+                    defined.add(node.id)
+                elif isinstance(node, ast.ExceptHandler) and node.name:
+                    defined.add(node.name)
+                elif isinstance(node, ast.comprehension):
+                    for n in ast.walk(node.target):
+                        if isinstance(n, ast.Name):
+                            defined.add(n.id)
+                elif isinstance(node, ast.Lambda):
+                    for arg in node.args.posonlyargs + node.args.args + node.args.kwonlyargs:
+                        defined.add(arg.arg)
+            undef = sorted(
+                {
+                    node.id
+                    for node in ast.walk(tree)
+                    if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load) and node.id not in defined
+                }
+            )
+            self.assertEqual(undef, [], f"Nombres no definidos en {f.name}: {undef}")
 
 
 if __name__ == "__main__":

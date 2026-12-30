@@ -14,6 +14,9 @@ VOL_HELPER=/storage/.config/tekko-audio-vol.sh
 TARGET_FILE=/run/tekko-audio.target
 H2W_FILE=/sys/class/switch/h2w/state
 LCD_BL_FILE=/sys/devices/virtual/disp/disp/attr/lcd_bl
+SESSION_LOCK=/tmp/tekko-mp3.lock
+SESSION_ID="$$"
+printf '%s\n' "$SESSION_ID" >"$SESSION_LOCK" 2>/dev/null || true
 umask 022
 mkdir -p "$APP_DIR" 2>/dev/null || true
 if ! : >>"$LOG" 2>/dev/null; then printf 'ERROR: no se puede escribir %s\n' "$LOG" >&2; exit 1; fi
@@ -164,8 +167,13 @@ restore_mixer() {
     fi
     log_alsa_summary 'after_restore'
     # Re-disparar Speaker Function tras devolver el foco a EmulationStation para despertar la BGM.
+    # Solo se ejecuta si no se inició otra sesión del reproductor durante la pausa.
     (
         sleep 0.8
+        cur_session=$(cat "$SESSION_LOCK" 2>/dev/null | tr -d '\r\n')
+        if [[ -n "$cur_session" && "$cur_session" != "$SESSION_ID" ]]; then
+            exit 0
+        fi
         st=$(cat "$H2W_FILE" 2>/dev/null | tr -d '\r\n')
         case "$st" in
             1|2)

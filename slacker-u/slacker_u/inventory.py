@@ -404,14 +404,6 @@ class InventoryEconomyMixin:
         self.apply_effects(effects, is_study=is_study)
         return True
 
-    def _owned_inventory_items(self) -> list[tuple[str, int, dict]]:
-        result: list[tuple[str, int, dict]] = []
-        for item_id, item in self.items_by_id.items():
-            qty = self.count_item(item_id)
-            if qty > 0:
-                result.append((item_id, qty, item))
-        return result
-
     def open_shop(self, shop_id: str = "cafe") -> None:
         self.shop_id = shop_id
         self.shop_items = [

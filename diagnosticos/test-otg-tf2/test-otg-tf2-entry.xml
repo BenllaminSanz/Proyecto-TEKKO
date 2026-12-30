@@ -1,0 +1,5 @@
+<game>
+  <path>./test-otg-tf2/test-otg-tf2-launcher.sh</path>
+  <name>Test Hardware OTG + TF2</name>
+  <desc>Diagnostico fisico de solo lectura para validar si el puerto USB-C OTG y la segunda ranura TF2 funcionan en la TEKKO ONE.</desc>
+</game>

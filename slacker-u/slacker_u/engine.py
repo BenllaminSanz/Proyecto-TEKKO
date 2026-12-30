@@ -5,9 +5,12 @@ import json
 import math
 import random
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
+
+from .data_validation import validate_game_data
 
 from .constants import (
     ATTR_LABELS,
@@ -99,7 +102,6 @@ from .constants import (
     _SCREEN_DIR_TO_FACING,
     _WALK_CYCLE_4,
 )
-from .font import text_width, wrap_text
 from .inventory import InventoryEconomyMixin
 from .menus import MenusPhoneMixin
 from .minigames import MinigamesMixin
@@ -155,6 +157,9 @@ class SlackerUGame(
         self.rooms_cfg = json.loads((data_dir / "rooms.json").read_text(encoding="utf-8"))
         self.npcs_cfg = json.loads((data_dir / "npcs.json").read_text(encoding="utf-8"))
         self.items_cfg = json.loads((data_dir / "items.json").read_text(encoding="utf-8"))
+        data_errors = validate_game_data(self.rooms_cfg, self.npcs_cfg, self.items_cfg)
+        if data_errors:
+            raise ValueError("Datos de juego invalidos: " + "; ".join(data_errors[:5]))
         self.rooms: dict[str, dict] = self.rooms_cfg["rooms"]
         self.tribes_meta: dict[str, dict] = self.npcs_cfg["tribes"]
         self.max_item_stack: int = max(1, int(self.items_cfg.get("max_stack", 5)))
@@ -165,8 +170,10 @@ class SlackerUGame(
             dict(c) for c in self.items_cfg.get("barista_customers", [])
         ]
 
-        # Caché de recursos subidos al backend
-        self._room_cache: dict[str, tuple[Any, int, int, int, int]] = {}
+        # Caché de recursos subidos al backend (salas con LRU para 512 MB RAM)
+        self._room_cache: OrderedDict[str, tuple[Any, int, int, int, int]] = OrderedDict()
+        self._room_cache_max: int = 4
+        self._phone_msgs_cache: tuple[tuple[Any, ...], list[dict[str, Any]]] | None = None
         self._furn_cache: dict[str, tuple[Any, int, int]] = {}
         self._furn_cache_flipped: dict[str, tuple[Any, int, int]] = {}
         self._dog_frames: dict[str, list[tuple[Any, int, int]]] = {}
@@ -240,7 +247,6 @@ class SlackerUGame(
         self.phone_msg_cursor: int = 0
         self.phone_rel_tribe_idx: int = 0
         self.phone_rel_npc_cursor: int = 0
-        self.phone_job_cursor: int = 0
         self.phone_opt_cursor: int = 0
         self.phone_opt_confirm: str | None = None
         self.bp_cx: int = 0
@@ -328,6 +334,9 @@ class SlackerUGame(
         self._bark_counter: int = 0
         self.running: bool = True
         self.elapsed: float = 0.0
+        self._has_any_save_cache: bool | None = None
+        self._repeat_dir: str | None = None
+        self._repeat_timer: float = 0.0
 
         self._preload_assets()
 
@@ -404,27 +413,45 @@ class SlackerUGame(
             app["hat_color"] = [214, 72, 66] if self.player_gender == "hombre" else [196, 86, 152]
         return app
 
+    def _destroy_tex(self, handle: Any | None) -> None:
+        if handle is not None:
+            self.backend.destroy_texture(handle)
+
+    def _replace_tex(self, attr_name: str, surf: Any) -> Any:
+        old = getattr(self, attr_name, None)
+        new_tex = self.backend.upload_surface(surf)
+        setattr(self, attr_name, new_tex)
+        if old is not None and old is not new_tex:
+            self.backend.destroy_texture(old)
+        return new_tex
+
     def _apply_player_appearance(self, preview_facing: str = "SE") -> None:
         self.player_appearance = self._build_player_appearance()
-        self._room_cache.pop("dorm", None)
+        old_dorm = self._room_cache.pop("dorm", None)
+        if old_dorm is not None:
+            self._destroy_tex(old_dorm[0])
         self._upload_character("player", self.player_appearance)
-        self._player_preview_tex = self.backend.upload_surface(
-            build_player_full_preview(self.player_appearance, "SE", 0)
+        self._replace_tex(
+            "_player_preview_tex",
+            build_player_full_preview(self.player_appearance, "SE", 0),
         )
-        self._player_bust_tex = self.backend.upload_surface(
-            build_player_bust(self.player_appearance)
+        self._replace_tex(
+            "_player_bust_tex",
+            build_player_bust(self.player_appearance),
         )
         mini_surf = build_player_mini(self.player_appearance)
-        self._player_mini_tex = self.backend.upload_surface(mini_surf)
-        self._player_mini_2x_tex = self.backend.upload_surface(mini_surf.scale_nearest(2))
+        self._replace_tex("_player_mini_tex", mini_surf)
+        self._replace_tex("_player_mini_2x_tex", mini_surf.scale_nearest(2))
         if self.mode == "char_create":
             wf = self.cc_walk_frame if self.cc_walk_preview else 0
-            self.cc_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, preview_facing, wf)
+            self._replace_tex(
+                "cc_preview_tex",
+                build_player_full_preview(self.player_appearance, preview_facing, wf),
             )
         elif self.mode == "wardrobe":
-            self.wardrobe_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, preview_facing, 0)
+            self._replace_tex(
+                "wardrobe_preview_tex",
+                build_player_full_preview(self.player_appearance, preview_facing, 0),
             )
 
     def _export_player_profile(self) -> dict[str, Any]:
@@ -484,54 +511,43 @@ class SlackerUGame(
             return (int(tex[1]), int(tex[2]))
         return (0, 0)
 
+    def _render_loading_screen(self, step_label: str, progress: float, anim_tick: int = 0) -> None:
+        """Pantalla de carga sencilla con animacion de puntos y barra de progreso."""
+        b = self.backend
+        b.clear((14, 20, 32))
+        px, py, pw, ph = 90, 152, 460, 176
+        b.fill_rect(px, py, pw, ph, (22, 30, 48))
+        b.rect_outline(px, py, pw, ph, UI_ACCENT)
+        b.rect_outline(px + 2, py + 2, pw - 4, ph - 4, UI_TOP_BORDER)
+        b.fill_rect(px + 2, py + ph - 4, pw - 4, 2, UI_CYAN)
+
+        title = "SLACKER U"
+        b.draw_ui_text(title, (SCREEN_W - ui_text_width(title, "lg")) // 2, py + 24, UI_ACCENT, size="lg", shadow=UI_BLACK)
+        dots = "." * ((anim_tick % 3) + 1)
+        msg = f"{step_label}{dots}"
+        b.draw_ui_text(msg, (SCREEN_W - ui_text_width(msg, "md")) // 2, py + 62, UI_WHITE, size="md", shadow=UI_BLACK)
+
+        # Barra de progreso
+        bx, by, bw, bh = px + 44, py + 104, pw - 88, 18
+        b.fill_rect(bx, by, bw, bh, (12, 16, 26))
+        b.rect_outline(bx, by, bw, bh, UI_TOP_BORDER)
+        fill_w = max(4, int(round((bw - 4) * max(0.0, min(1.0, progress)))))
+        b.fill_rect(bx + 2, by + 2, fill_w, bh - 4, HUD_ORANGE_MID)
+        b.fill_rect(bx + 2, by + 2, fill_w, 4, HUD_ORANGE_TOP)
+
+        # Indicador animado de actividad (3 bloques)
+        dx0 = (SCREEN_W - 44) // 2
+        dy0 = py + 138
+        active_dot = anim_tick % 3
+        for idx in range(3):
+            col = UI_CYAN if idx == active_dot else (64, 78, 102)
+            b.fill_rect(dx0 + idx * 18, dy0, 8, 8, col)
+        b.present()
+
     def _preload_assets(self) -> None:
-        # Jugador
+        """Precarga minima para abrir rapido el titulo con pantalla de carga animada; el resto carga bajo demanda."""
+        self._render_loading_screen("Cargando protagonista", 0.15, 0)
         self._upload_character("player", self.player_appearance)
-        # NPCs
-        for npc in self.npcs_cfg["npcs"]:
-            self._upload_character(npc["id"], npc["appearance"])
-        # Muebles presentes en todas las salas + sprite del perrito y variantes evolutivas
-        seen_kinds: set[str] = {"dog", "bed_pro", "desk_pro", "wardrobe_pro"}
-        seen_flipped: set[str] = set()
-        for room in self.rooms.values():
-            for furn in room.get("furniture", []):
-                seen_kinds.add(furn["kind"])
-                if furn.get("flip_x"):
-                    seen_flipped.add(furn["kind"])
-                    if furn.get("id") == "my_bed":
-                        seen_flipped.add("bed_pro")
-                    elif furn.get("id") == "my_desk":
-                        seen_flipped.add("desk_pro")
-                    elif furn.get("id") == "my_wardrobe":
-                        seen_flipped.add("wardrobe_pro")
-        for kind in sorted(seen_kinds):
-            surf, ax, ay = build_furniture_sprite(kind)
-            self._furn_cache[kind] = (self.backend.upload_surface(surf), ax, ay)
-            if kind in seen_flipped:
-                fsurf = surf.flip_h()
-                self._furn_cache_flipped[kind] = (
-                    self.backend.upload_surface(fsurf),
-                    fsurf.w - 1 - ax,
-                    ay,
-                )
-        from .art_world import build_dog_anim_frames
-        dog_anim = build_dog_anim_frames()
-        self._dog_frames = {
-            facing: [(self.backend.upload_surface(sf), dax, day) for sf, dax, day in flist]
-            for facing, flist in dog_anim.items()
-        }
-        # Iconos de Barista Expres e items de inventario/tienda
-        for kind in BARISTA_ICON_KINDS:
-            self._barista_icon_cache[kind] = self.backend.upload_surface(build_barista_icon(kind))
-        for item_id in tuple(ITEM_ICON_KINDS) + tuple(self.items_by_id.keys()):
-            if item_id not in self._item_icon_cache:
-                self._item_icon_cache[item_id] = self.backend.upload_surface(build_item_icon(item_id))
-        self._item_icon_cache["__fallback__"] = self.backend.upload_surface(build_item_icon("__fallback__"))
-        # Iconos UI 1:1 estilo Crazy Campus + preview de cuerpo entero
-        for ukind in UI_ICON_KINDS:
-            usurf = build_ui_icon(ukind)
-            self._ui_icon_cache[ukind] = self.backend.upload_surface(usurf)
-            self._ui_icon_sizes[ukind] = (usurf.w, usurf.h)
         self._player_preview_tex = self.backend.upload_surface(
             build_player_full_preview(self.player_appearance, "SE", 0)
         )
@@ -541,27 +557,92 @@ class SlackerUGame(
         mini_surf = build_player_mini(self.player_appearance)
         self._player_mini_tex = self.backend.upload_surface(mini_surf)
         self._player_mini_2x_tex = self.backend.upload_surface(mini_surf.scale_nearest(2))
+
+        self._render_loading_screen("Cargando logotipo", 0.40, 1)
         logo_surf = build_title_logo()
         self._title_logo_tex = self.backend.upload_surface(logo_surf)
         self._title_logo_size = (logo_surf.w, logo_surf.h)
-        # Mapa General ilustrado estilo CU (fondo 330x274 + 5 edificios normal/locked)
-        self._world_map_bg_tex = self.backend.upload_surface(build_world_map_bg(330, 274))
-        for zid in WORLD_MAP_BUILDING_IDS:
-            for locked in (False, True):
-                bsurf = build_world_map_building(zid, locked=locked)
-                self._world_map_bldg_cache[(zid, locked)] = (
-                    self.backend.upload_surface(bsurf),
-                    bsurf.w,
-                    bsurf.h,
-                )
-        # Sala inicial pre-horneada y sincronización inicial de horarios de NPCs
+
+        self._render_loading_screen("Preparando dormitorio", 0.68, 2)
         self._sync_npc_schedules()
         self._get_room_visual(self.room_id)
 
+        self._render_loading_screen("Acomodando campus", 0.90, 3)
+        start_room = self.rooms.get(self.room_id, {})
+        for furn in start_room.get("furniture", []):
+            self._get_furniture_tex(
+                self._effective_furniture_kind(furn),
+                bool(furn.get("flip_x", False)),
+            )
+        self._render_loading_screen("Listo", 1.0, 4)
+
+    def _ensure_char_loaded(self, char_id: str) -> None:
+        if char_id in self._char_cache:
+            return
+        if char_id == "player":
+            self._upload_character("player", self.player_appearance)
+            return
+        npc = self.npcs.get(char_id)
+        if npc is not None and "appearance" in npc:
+            self._upload_character(char_id, npc["appearance"])
+
+    def _ensure_dog_frames(self) -> None:
+        if self._dog_frames:
+            return
+        from .art_world import build_dog_anim_frames
+
+        dog_anim = build_dog_anim_frames()
+        self._dog_frames = {
+            facing: [(self.backend.upload_surface(sf), dax, day) for sf, dax, day in flist]
+            for facing, flist in dog_anim.items()
+        }
+
+    def _get_barista_icon(self, kind: str) -> Any:
+        if not self._barista_icon_cache:
+            for bkind in BARISTA_ICON_KINDS:
+                self._barista_icon_cache[bkind] = self.backend.upload_surface(build_barista_icon(bkind))
+        return self._barista_icon_cache.get(kind)
+
+    def _ensure_world_map_assets(self) -> None:
+        if self._world_map_bg_tex is None:
+            self._world_map_bg_tex = self.backend.upload_surface(build_world_map_bg(330, 274))
+        if not self._world_map_bldg_cache:
+            for zid in WORLD_MAP_BUILDING_IDS:
+                for locked in (False, True):
+                    bsurf = build_world_map_building(zid, locked=locked)
+                    self._world_map_bldg_cache[(zid, locked)] = (
+                        self.backend.upload_surface(bsurf),
+                        bsurf.w,
+                        bsurf.h,
+                    )
+
     def _get_item_icon(self, item_id: str) -> Any:
-        return self._item_icon_cache.get(item_id) or self._item_icon_cache["__fallback__"]
+        cached = self._item_icon_cache.get(item_id)
+        if cached is not None:
+            return cached
+        if item_id in ITEM_ICON_KINDS or item_id in self.items_by_id:
+            tex = self.backend.upload_surface(build_item_icon(item_id))
+            self._item_icon_cache[item_id] = tex
+            return tex
+        fb = self._item_icon_cache.get("__fallback__")
+        if fb is None:
+            fb = self.backend.upload_surface(build_item_icon("__fallback__"))
+            self._item_icon_cache["__fallback__"] = fb
+        return fb
 
     def _upload_character(self, char_id: str, appearance: dict) -> None:
+        old_dirs = self._char_cache.get(char_id)
+        if old_dirs:
+            seen_ids: set[int] = set()
+            for frames in old_dirs.values():
+                for handle in frames:
+                    hid = id(handle)
+                    if hid not in seen_ids:
+                        seen_ids.add(hid)
+                        self._destroy_tex(handle)
+        old_portrait = self._portrait_cache.get(char_id)
+        if old_portrait is not None:
+            self._destroy_tex(old_portrait)
         dirs = build_character_sprites(appearance)
         uploaded: dict[str, list[Any]] = {}
         first_surf = next((fs[0] for fs in dirs.values() if fs), None)
@@ -591,6 +672,7 @@ class SlackerUGame(
         self._walk_step = 0
 
     def _get_char_frames(self, char_id: str, facing: str) -> list[Any]:
+        self._ensure_char_loaded(char_id)
         dirs = self._char_cache.get(char_id, {})
         frames = dirs.get(facing)
         if frames:
@@ -611,28 +693,38 @@ class SlackerUGame(
         """Devuelve (texture, w, h) del busto/retrato para diálogos y cinemáticas."""
         if not char_id:
             return None, 0, 0
-        tex = self._portrait_cache.get(char_id)
-        if tex is not None:
-            w, h = self._portrait_sizes.get(char_id, (64, 64))
-            return tex, w, h
         if char_id == "dog":
+            self._ensure_dog_frames()
             dframes = self._dog_frames.get(self.dog_facing) or self._dog_frames.get("SE")
             if dframes:
                 dtex, _dax, _day = dframes[self.dog_anim_frame % len(dframes)]
                 dw, dh = self._tex_size(dtex)
                 return dtex, dw, dh
+            return None, 0, 0
+        self._ensure_char_loaded(char_id)
+        tex = self._portrait_cache.get(char_id)
+        if tex is not None:
+            w, h = self._portrait_sizes.get(char_id, (64, 64))
+            return tex, w, h
         return None, 0, 0
 
     def _get_room_visual(self, room_id: str) -> tuple[Any, int, int, int, int]:
-        if room_id not in self._room_cache:
-            r_data = self.rooms[room_id]
-            if room_id == "dorm":
-                r_data = dict(r_data)
-                r_data["_player_gender"] = self.player_gender
-                r_data["_owned_upgrades"] = list(self.flags.get("owned_upgrades", []))
-            surf, ox, oy = render_room_background(r_data)
-            self._room_cache[room_id] = (self.backend.upload_surface(surf), ox, oy, surf.w, surf.h)
-        return self._room_cache[room_id]
+        if room_id in self._room_cache:
+            self._room_cache.move_to_end(room_id)
+            return self._room_cache[room_id]
+        r_data = self.rooms[room_id]
+        if room_id == "dorm":
+            r_data = dict(r_data)
+            r_data["_player_gender"] = self.player_gender
+            r_data["_owned_upgrades"] = list(self.flags.get("owned_upgrades", []))
+        surf, ox, oy = render_room_background(r_data)
+        entry = (self.backend.upload_surface(surf), ox, oy, surf.w, surf.h)
+        self._room_cache[room_id] = entry
+        while len(self._room_cache) > self._room_cache_max:
+            evicted_id, evicted_entry = self._room_cache.popitem(last=False)
+            if evicted_id != room_id:
+                self._destroy_tex(evicted_entry[0])
+        return entry
 
     def _tribe_color(self, tribe_name: str) -> tuple[int, int, int]:
         if tribe_name in self.tribes_meta:
@@ -764,6 +856,127 @@ class SlackerUGame(
                 return
         self.camera_pos = (nx, ny)
 
+    _MENU_REPEAT_MODES: frozenset[str] = frozenset(
+        {
+            "title",
+            "phone",
+            "pause",
+            "slots",
+            "controls",
+            "shop",
+            "fridge",
+            "dialogue",
+            "sleep_menu",
+            "confirm_submit",
+            "wardrobe",
+            "char_create",
+        }
+    )
+    _MENU_REPEAT_DELAY: float = 0.35
+    _MENU_REPEAT_INTERVAL: float = 0.11
+
+    def _apply_menu_repeat(self, inp: InputState, dt: float) -> InputState:
+        """Auto-repeat suave de cruceta en menus/telefono al mantener una direccion."""
+        in_menu = self.mode in self._MENU_REPEAT_MODES or (
+            self.mode == "event" and self.event_stage == "choices"
+        )
+        if not in_menu:
+            self._repeat_dir = None
+            self._repeat_timer = 0.0
+            return inp
+
+        held_dirs: list[str] = []
+        if inp.up:
+            held_dirs.append("DPAD_UP")
+        if inp.down:
+            held_dirs.append("DPAD_DOWN")
+        if inp.left:
+            held_dirs.append("DPAD_LEFT")
+        if inp.right:
+            held_dirs.append("DPAD_RIGHT")
+
+        if len(held_dirs) != 1:
+            self._repeat_dir = None
+            self._repeat_timer = 0.0
+            return inp
+
+        held = held_dirs[0]
+        if held != self._repeat_dir or held in inp.pressed:
+            self._repeat_dir = held
+            self._repeat_timer = self._MENU_REPEAT_DELAY
+            return inp
+
+        self._repeat_timer -= dt
+        if self._repeat_timer <= 0.0:
+            self._repeat_timer += self._MENU_REPEAT_INTERVAL
+            return InputState(
+                up=inp.up,
+                down=inp.down,
+                left=inp.left,
+                right=inp.right,
+                pressed=set(inp.pressed) | {held},
+                quit_requested=inp.quit_requested,
+            )
+        return inp
+
+    def _static_render_key(self) -> tuple[Any, ...] | None:
+        """Firma de estado visual para evitar re-renderizar pantallas estaticas sin cambios."""
+        if (
+            self.toasts
+            or self.stat_popups
+            or self.room_flash_ttl > 0.0
+            or self.modal_status_ttl > 0.0
+            or self.camera_smooth_active
+            or self.stats.get("hygiene", 100) <= 0
+        ):
+            return None
+        redraw_gen = getattr(self.backend, "_redraw_gen", 0)
+        m = self.mode
+        if m == "title":
+            return (m, self.title_cursor, self.has_any_save(), self.room_id, redraw_gen)
+        if m == "phone":
+            hold_sig = tuple(sorted(self.bp_holding.items())) if self.bp_holding else None
+            return (
+                m,
+                self.phone_tab,
+                self.phone_msg_cursor,
+                self.phone_rel_tribe_idx,
+                self.phone_rel_npc_cursor,
+                self.phone_opt_cursor,
+                self.phone_opt_confirm,
+                self.bp_cx,
+                self.bp_cy,
+                hold_sig,
+                len(self.backpack_items),
+                self.map_zone_idx,
+                self.map_area_idx,
+                self.active_slot,
+                self.room_id,
+                redraw_gen,
+            )
+        if m == "pause":
+            return (m, self.pause_cursor, self.pause_confirm, redraw_gen)
+        if m == "slots":
+            return (m, self.slots_action, self.slots_cursor, self.slots_delete_confirm, self.slots_return_mode, self.active_slot, redraw_gen)
+        if m == "controls":
+            return (m, self.controls_return_mode, redraw_gen)
+        if m == "sleep_menu":
+            return (m, self.sleep_cursor, redraw_gen)
+        if m == "confirm_submit":
+            return (m, self.confirm_submit_cursor, redraw_gen)
+        if m == "shop":
+            return (m, self.shop_id, self.shop_cursor, self.stats.get("money"), len(self.backpack_items), redraw_gen)
+        if m == "fridge":
+            hold_sig = tuple(sorted(self.bp_holding.items())) if self.bp_holding else None
+            return (m, self.fridge_focus, self.fridge_cursor, self.bp_cx, self.bp_cy, hold_sig, len(self.backpack_items), len(self.fridge_inventory), redraw_gen)
+        if m == "dialogue":
+            return (m, self.active_npc_id, self.dialogue_stage, self.dialogue_cursor, self.dialogue_text, redraw_gen)
+        if m == "message":
+            return (m, self.message_title, self.message_text, redraw_gen)
+        if m == "ending":
+            return (m, self.ending_show_teaser, bool(self.current_ending), redraw_gen)
+        return None
+
     def update(self, inp: InputState, dt: float) -> None:
         if inp.quit_requested:
             self.running = False
@@ -771,6 +984,7 @@ class SlackerUGame(
 
         dt = min(dt, 0.1)
         self.elapsed += dt
+        inp = self._apply_menu_repeat(inp, dt)
 
         # Actualizar toasts, pop-ups de stats, flash de sala y estado modal
         for t in self.toasts:
@@ -827,9 +1041,11 @@ class SlackerUGame(
 
 
 def run_game_loop(game: SlackerUGame, poll_input, target_fps: int = 30) -> None:
-    """Bucle principal a paso estable (30 FPS por defecto para cuidar CPU/batería en A33)."""
+    """Bucle principal a paso estable (30 FPS por defecto; 60 Hz de sondeo en menus estaticos)."""
     frame_dt = 1.0 / float(target_fps)
+    idle_dt = min(frame_dt, 1.0 / 60.0)
     last = time.monotonic()
+    last_static_key: tuple[Any, ...] | None = None
     while game.running:
         now = time.monotonic()
         dt = now - last
@@ -838,7 +1054,14 @@ def run_game_loop(game: SlackerUGame, poll_input, target_fps: int = 30) -> None:
         game.update(inp, dt)
         if not game.running:
             break
+        static_key = game._static_render_key()
+        if not inp.pressed and static_key is not None and static_key == last_static_key:
+            spent = time.monotonic() - now
+            if spent < idle_dt:
+                time.sleep(idle_dt - spent)
+            continue
         game.render()
+        last_static_key = static_key
         spent = time.monotonic() - now
         if spent < frame_dt:
             time.sleep(frame_dt - spent)

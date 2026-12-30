@@ -155,400 +155,385 @@ def _draw_heart_icon(mode: str) -> PixelSurface:
     return s
 
 
+from typing import Callable
+
+_UI_K = (20, 24, 42, 255)
+_UI_BLUE = (24, 52, 132, 255)
+
+
+def _ui_hud_dollar() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(9, 1, 4, 20, _UI_BLUE)
+    s.fill_rect(5, 3, 12, 16, _UI_BLUE)
+    s.fill_rect(3, 5, 16, 6, _UI_BLUE)
+    s.fill_rect(3, 11, 16, 6, _UI_BLUE)
+    s.fill_rect(10, 2, 2, 18, (255, 220, 56, 255))
+    s.fill_rect(6, 4, 10, 3, (255, 232, 86, 255))
+    s.fill_rect(4, 5, 4, 5, (255, 214, 48, 255))
+    s.fill_rect(5, 9, 12, 3, (248, 198, 36, 255))
+    s.fill_rect(14, 11, 4, 5, (240, 182, 28, 255))
+    s.fill_rect(6, 15, 10, 3, (238, 178, 28, 255))
+    s.fill_rect(4, 14, 4, 2, (238, 178, 28, 255))
+    s.fill_rect(14, 6, 4, 2, (255, 232, 86, 255))
+    s.fill_rect(6, 5, 8, 1, (255, 250, 178, 255))
+    s.fill_rect(6, 10, 8, 1, (255, 246, 150, 255))
+    s.fill_rect(10, 3, 1, 2, (255, 250, 178, 255))
+    return s
+
+
+def _ui_hud_phone() -> PixelSurface:
+    s = PixelSurface(24, 28)
+    s.fill_rect(5, 1, 14, 26, _UI_K)
+    s.fill_rect(4, 2, 16, 24, _UI_K)
+    s.fill_rect(20, 8, 1, 4, _UI_K)
+    s.fill_rect(20, 14, 1, 2, _UI_K)
+    s.fill_rect(5, 2, 14, 24, (132, 146, 168, 255))
+    s.fill_rect(5, 2, 13, 1, (206, 218, 236, 255))
+    s.fill_rect(5, 3, 1, 22, (186, 200, 222, 255))
+    s.fill_rect(18, 3, 1, 22, (86, 100, 124, 255))
+    s.fill_rect(6, 25, 12, 1, (76, 88, 112, 255))
+    s.fill_rect(6, 3, 12, 22, (18, 22, 34, 255))
+    for py in range(4, 24):
+        t = (py - 4) / 19.0
+        row_col = mix((78, 198, 252, 255), (56, 78, 214, 255), t)
+        s.fill_rect(6, py, 12, 1, row_col)
+    s.fill_rect(10, 4, 4, 2, (14, 18, 28, 255))
+    s.px(12, 4, (74, 142, 224, 255))
+    for i in range(5):
+        s.px(7 + i, 8 - i // 2, (192, 242, 255, 140))
+        if i < 4:
+            s.px(7 + i, 10 - i // 2, (172, 228, 255, 95))
+    app_colors = (
+        ((64, 214, 118, 255), (252, 152, 54, 255), (238, 92, 148, 255)),
+        ((72, 218, 232, 255), (250, 214, 68, 255), (168, 108, 242, 255)),
+    )
+    for r_idx, row_cols in enumerate(app_colors):
+        ay = 9 + r_idx * 4
+        for c_idx, ac in enumerate(row_cols):
+            ax = 8 + c_idx * 3
+            s.fill_rect(ax, ay, 2, 2, ac)
+    s.fill_rect(8, 18, 8, 3, (238, 246, 255, 165))
+    s.fill_rect(9, 19, 2, 1, (48, 134, 224, 255))
+    s.fill_rect(12, 19, 3, 1, (246, 174, 52, 255))
+    s.fill_rect(9, 23, 6, 1, (244, 248, 255, 255))
+    return s
+
+
+def _ui_tab_messages() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(2, 5, 18, 13, _UI_BLUE)
+    s.fill_rect(3, 6, 16, 11, (248, 250, 254, 255))
+    for i in range(8):
+        s.px(3 + i, 6 + i, _UI_BLUE)
+        s.px(18 - i, 6 + i, _UI_BLUE)
+        if i < 6:
+            s.px(4 + i, 6 + i, (214, 226, 244, 255))
+            s.px(17 - i, 6 + i, (214, 226, 244, 255))
+    s.fill_rect(10, 12, 2, 2, _UI_BLUE)
+    s.fill_rect(13, 13, 4, 3, (226, 74, 72, 255))
+    return s
+
+
+def _ui_tab_stats() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(2, 3, 18, 16, _UI_BLUE)
+    s.fill_rect(3, 4, 16, 14, (28, 36, 56, 255))
+    bars = [
+        (5, 13, (64, 216, 96, 255)),
+        (10, 9, (248, 204, 62, 255)),
+        (15, 11, (238, 86, 86, 255)),
+    ]
+    for by, bw, col in bars:
+        s.fill_rect(4, by, 14, 3, (14, 18, 28, 255))
+        s.fill_rect(4, by, bw, 3, col)
+        s.fill_rect(4, by, bw, 1, (255, 255, 255, 255))
+    return s
+
+
+def _ui_tab_backpack() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(8, 2, 6, 4, _UI_K)
+    s.fill_rect(9, 3, 4, 2, (234, 182, 58, 255))
+    s.fill_rect(4, 5, 14, 15, _UI_K)
+    s.fill_rect(3, 7, 16, 11, _UI_K)
+    s.fill_rect(5, 6, 12, 13, (62, 122, 204, 255))
+    s.fill_rect(4, 8, 14, 9, (48, 102, 178, 255))
+    s.fill_rect(5, 6, 12, 5, (92, 156, 232, 255))
+    s.fill_rect(5, 11, 12, 1, _UI_K)
+    s.fill_rect(7, 13, 8, 5, _UI_K)
+    s.fill_rect(8, 14, 6, 3, (234, 182, 58, 255))
+    s.fill_rect(10, 10, 2, 3, (255, 226, 98, 255))
+    return s
+
+
+def _ui_tab_relations() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(5, 3, 4, 4, _UI_K)
+    s.fill_rect(3, 5, 8, 2, _UI_K)
+    s.fill_rect(6, 4, 2, 4, (255, 228, 72, 255))
+    s.fill_rect(4, 5, 6, 2, (255, 228, 72, 255))
+    hgrid = (
+        "....##..##....",
+        "...#RR##RR#...",
+        "..#RLRRRRRR#..",
+        "..#RRRRRRRR#..",
+        "..#RRRRRRDR#..",
+        "...#RRRRDR#...",
+        "....#RRDR#....",
+        ".....#RR#.....",
+        "......##......",
+    )
+    heart = _paint_icon_grid(
+        hgrid,
+        {"#": _UI_BLUE, "R": (238, 66, 96, 255), "L": (255, 168, 186, 255), "D": (182, 32, 62, 255)},
+    )
+    s.blit(heart, 6, 9)
+    return s
+
+
+def _ui_tab_map() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(2, 5, 18, 13, _UI_K)
+    s.fill_rect(3, 6, 5, 11, (112, 206, 118, 255))
+    s.fill_rect(8, 7, 6, 10, (242, 226, 178, 255))
+    s.fill_rect(14, 6, 5, 11, (108, 188, 236, 255))
+    s.fill_rect(5, 11, 11, 2, (218, 172, 92, 255))
+    s.fill_rect(8, 2, 6, 6, _UI_K)
+    s.fill_rect(9, 3, 4, 4, (238, 66, 66, 255))
+    s.fill_rect(10, 8, 2, 3, _UI_K)
+    return s
+
+
+def _ui_tab_jobs() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(9, 1, 4, 20, _UI_BLUE)
+    s.fill_rect(5, 3, 12, 16, _UI_BLUE)
+    s.fill_rect(3, 5, 16, 6, _UI_BLUE)
+    s.fill_rect(3, 11, 16, 6, _UI_BLUE)
+    s.fill_rect(10, 2, 2, 18, (88, 228, 118, 255))
+    s.fill_rect(6, 4, 10, 3, (112, 242, 134, 255))
+    s.fill_rect(4, 5, 4, 5, (64, 198, 92, 255))
+    s.fill_rect(5, 9, 12, 3, (88, 228, 118, 255))
+    s.fill_rect(14, 11, 4, 5, (52, 168, 78, 255))
+    s.fill_rect(6, 15, 10, 3, (52, 168, 78, 255))
+    s.fill_rect(14, 6, 4, 2, (112, 242, 134, 255))
+    s.fill_rect(4, 14, 4, 2, (52, 168, 78, 255))
+    return s
+
+
+def _ui_tab_options() -> PixelSurface:
+    s = PixelSurface(22, 22)
+    s.fill_rect(9, 9, 4, 11, _UI_K)
+    s.fill_rect(10, 10, 2, 9, (186, 132, 74, 255))
+    s.fill_rect(4, 3, 14, 6, _UI_K)
+    s.fill_rect(5, 4, 12, 4, (78, 132, 208, 255))
+    s.fill_rect(5, 4, 12, 2, (124, 180, 246, 255))
+    s.fill_rect(15, 4, 3, 5, _UI_K)
+    s.fill_rect(16, 5, 1, 3, (214, 226, 242, 255))
+    return s
+
+
+def _ui_stat_energy() -> PixelSurface:
+    s = _draw_yellow_tile(24, 24)
+    bolt = _paint_icon_grid(
+        (
+            ".....######.",
+            "....#YYYYY#.",
+            "...#YWWWW#..",
+            "..#YWWW##...",
+            ".#YWWWW####.",
+            "#YYYYYYYYY#.",
+            "####WWWWW#..",
+            "...#WWWW#...",
+            "..#YWWW#....",
+            ".#YWW##.....",
+            ".#YW#.......",
+            "..##........",
+        ),
+        {"#": _UI_K, "Y": (42, 178, 232, 255), "W": (182, 242, 255, 255)},
+    )
+    s.blit(bolt, 6, 6)
+    return s
+
+
+def _ui_stat_hunger() -> PixelSurface:
+    s = _draw_yellow_tile(24, 24)
+    burger = _paint_icon_grid(
+        (
+            "...########...",
+            ".##BBBBBBBB##.",
+            "#BBLBBLBBBBBB#",
+            "#BBBBBBBBBBBB#",
+            "#GGGGGGGGGGGG#",
+            "#YYYYYYYYYYYY#",
+            "#MMMMMMMMMMMM#",
+            "#DDDDDDDDDDDD#",
+            ".##BBBBBBBB##.",
+            "...########...",
+        ),
+        {
+            "#": _UI_K,
+            "B": (224, 148, 68, 255),
+            "L": (255, 226, 152, 255),
+            "G": (74, 198, 72, 255),
+            "Y": (255, 214, 48, 255),
+            "M": (122, 62, 36, 255),
+            "D": (196, 118, 46, 255),
+        },
+    )
+    s.blit(burger, 5, 7)
+    return s
+
+
+def _ui_stat_mood() -> PixelSurface:
+    s = _draw_yellow_tile(24, 24)
+    s.fill_rect(6, 5, 12, 14, _UI_K)
+    s.fill_rect(5, 6, 14, 12, _UI_K)
+    s.fill_rect(7, 6, 10, 12, (255, 210, 62, 255))
+    s.fill_rect(6, 7, 12, 10, (255, 210, 62, 255))
+    s.fill_rect(7, 7, 4, 2, (255, 242, 168, 255))
+    s.fill_rect(9, 9, 2, 2, _UI_K)
+    s.fill_rect(13, 9, 2, 2, _UI_K)
+    s.fill_rect(8, 13, 1, 1, _UI_K)
+    s.fill_rect(9, 14, 6, 1, _UI_K)
+    s.fill_rect(15, 13, 1, 1, _UI_K)
+    s.fill_rect(7, 12, 2, 1, (242, 118, 112, 255))
+    s.fill_rect(15, 12, 2, 1, (242, 118, 112, 255))
+    return s
+
+
+def _ui_stat_hygiene() -> PixelSurface:
+    s = _draw_yellow_tile(24, 24)
+    drop = _paint_icon_grid(
+        (
+            ".....##.....",
+            "....#CC#....",
+            "...#CWCC#...",
+            "..#CWCCCC#..",
+            ".#CWCCCCCC#.",
+            ".#CCCCCCCC#.",
+            ".#CDCCCCDC#.",
+            "..#DDDDDD#..",
+            "...######...",
+        ),
+        {"#": _UI_K, "C": (82, 206, 246, 255), "W": (222, 250, 255, 255), "D": (42, 152, 206, 255)},
+    )
+    s.blit(drop, 5, 7)
+    s.fill_rect(16, 5, 3, 3, (222, 250, 255, 255))
+    return s
+
+
+def _ui_stat_homework() -> PixelSurface:
+    s = _draw_yellow_tile(24, 24)
+    s.fill_rect(5, 4, 12, 16, _UI_K)
+    s.fill_rect(6, 5, 10, 14, (248, 250, 254, 255))
+    s.fill_rect(7, 7, 7, 1, (82, 118, 178, 255))
+    s.fill_rect(7, 10, 8, 1, (82, 118, 178, 255))
+    s.fill_rect(7, 13, 6, 1, (82, 118, 178, 255))
+    for i in range(6):
+        s.fill_rect(13 + i // 2, 15 - i, 3, 2, _UI_K)
+        s.fill_rect(14 + i // 2, 15 - i, 1, 1, (238, 104, 146, 255) if i < 2 else (255, 214, 64, 255))
+    return s
+
+
+def _ui_tribe_slackers() -> PixelSurface:
+    s = _draw_yellow_tile(26, 26)
+    s.fill_rect(5, 10, 14, 10, _UI_K)
+    s.fill_rect(7, 7, 10, 5, _UI_K)
+    s.fill_rect(6, 11, 12, 8, (72, 158, 224, 255))
+    s.fill_rect(8, 8, 8, 4, (216, 72, 66, 255))
+    s.fill_rect(6, 15, 12, 3, (186, 54, 52, 255))
+    s.fill_rect(10, 5, 4, 3, (250, 250, 254, 255))
+    return s
+
+
+def _ui_tribe_nerds() -> PixelSurface:
+    s = _draw_yellow_tile(26, 26)
+    s.fill_rect(3, 8, 9, 10, _UI_K)
+    s.fill_rect(14, 8, 9, 10, _UI_K)
+    s.fill_rect(11, 10, 4, 3, _UI_K)
+    s.fill_rect(5, 10, 5, 6, (158, 228, 250, 255))
+    s.fill_rect(16, 10, 5, 6, (158, 228, 250, 255))
+    s.fill_rect(5, 10, 2, 2, (242, 252, 255, 255))
+    s.fill_rect(16, 10, 2, 2, (242, 252, 255, 255))
+    return s
+
+
+def _ui_tribe_hippies() -> PixelSurface:
+    s = _draw_yellow_tile(26, 26)
+    green = (48, 178, 72, 255)
+    s.fill_rect(7, 4, 12, 18, _UI_K)
+    s.fill_rect(4, 7, 18, 12, _UI_K)
+    s.fill_rect(8, 5, 10, 16, green)
+    s.fill_rect(5, 8, 16, 10, green)
+    s.fill_rect(8, 8, 10, 10, (250, 218, 86, 255))
+    s.fill_rect(12, 6, 2, 14, green)
+    for i in range(5):
+        s.fill_rect(12 - i, 12 + i, 2, 2, green)
+        s.fill_rect(12 + i, 12 + i, 2, 2, green)
+    return s
+
+
+def _ui_tribe_populars() -> PixelSurface:
+    s = _draw_yellow_tile(26, 26)
+    s.fill_rect(4, 10, 18, 10, _UI_K)
+    s.fill_rect(4, 7, 4, 4, _UI_K)
+    s.fill_rect(11, 5, 4, 6, _UI_K)
+    s.fill_rect(18, 7, 4, 4, _UI_K)
+    s.fill_rect(5, 11, 16, 8, (232, 86, 146, 255))
+    s.fill_rect(5, 8, 2, 4, (246, 124, 174, 255))
+    s.fill_rect(12, 6, 2, 6, (246, 124, 174, 255))
+    s.fill_rect(19, 8, 2, 4, (246, 124, 174, 255))
+    s.fill_rect(5, 16, 16, 2, (255, 224, 86, 255))
+    s.fill_rect(12, 12, 2, 2, (255, 244, 172, 255))
+    return s
+
+
+def _ui_clock_mini() -> PixelSurface:
+    s = PixelSurface(14, 14)
+    s.fill_rect(3, 1, 8, 12, _UI_BLUE)
+    s.fill_rect(1, 3, 12, 8, _UI_BLUE)
+    s.fill_rect(3, 2, 8, 10, (250, 250, 254, 255))
+    s.fill_rect(2, 3, 10, 8, (250, 250, 254, 255))
+    s.fill_rect(6, 3, 2, 5, _UI_K)
+    s.fill_rect(7, 6, 4, 2, (226, 108, 42, 255))
+    return s
+
+
+UI_ICON_BUILDERS: dict[str, Callable[[], PixelSurface]] = {
+    "hud_dollar": _ui_hud_dollar,
+    "hud_phone": _ui_hud_phone,
+    "tab_messages": _ui_tab_messages,
+    "tab_stats": _ui_tab_stats,
+    "tab_backpack": _ui_tab_backpack,
+    "tab_relations": _ui_tab_relations,
+    "tab_map": _ui_tab_map,
+    "tab_jobs": _ui_tab_jobs,
+    "tab_options": _ui_tab_options,
+    "stat_energy": _ui_stat_energy,
+    "stat_hunger": _ui_stat_hunger,
+    "stat_mood": _ui_stat_mood,
+    "stat_hygiene": _ui_stat_hygiene,
+    "stat_homework": _ui_stat_homework,
+    "tribe_Slackers": _ui_tribe_slackers,
+    "tribe_Nerds": _ui_tribe_nerds,
+    "tribe_Hippies": _ui_tribe_hippies,
+    "tribe_Populars": _ui_tribe_populars,
+    "star_full": lambda: _draw_star_icon("full"),
+    "star_half": lambda: _draw_star_icon("half"),
+    "star_empty": lambda: _draw_star_icon("empty"),
+    "heart_full": lambda: _draw_heart_icon("full"),
+    "heart_half": lambda: _draw_heart_icon("half"),
+    "heart_empty": lambda: _draw_heart_icon("empty"),
+    "clock_mini": _ui_clock_mini,
+}
+
+
 def build_ui_icon(kind: str) -> PixelSurface:
     """Construye iconos pixel art nítidos 1:1 para el HUD y el menú de teléfono."""
-    k = (20, 24, 42, 255)
-    blue = (24, 52, 132, 255)
-
-    if kind == "hud_dollar":
-        grid = (
-            "........######........",
-            "........#YYYY#........",
-            ".....####YYYY####.....",
-            "...##YYYYYYYYYYYY##...",
-            "..#YYBBBBBBBBBBBBYY#..",
-            "..#YB############BY#..",
-            ".#YYB#YY##YY##YY#BYY#.",
-            ".#YYB#YYYYYYYYYY#BYY#.",
-            ".#YYB#YY####YY##BY##..",
-            "..#YYB#YYYYYYYY#YY#...",
-            "...##YB####YYYYB##....",
-            "....##YYYYYYYYBYY#....",
-            "...#YY#YY##YYYY#BYY#..",
-            "..#YYB#YYYYYYYY#BYY#..",
-            "..#YYB####YY####BYY#..",
-            "...##YY###YY###YY##...",
-            ".....####YYYY####.....",
-            "........#YYYY#........",
-            "........#BBBB#........",
-            "........######........",
-            "......................",
-            "......................",
-        )
-        # Reemplazar por glifo '$' simétrico limpio y nítido en 22x22
-        s = PixelSurface(22, 22)
-        s.fill_rect(9, 1, 4, 20, blue)
-        s.fill_rect(5, 3, 12, 16, blue)
-        s.fill_rect(3, 5, 16, 6, blue)
-        s.fill_rect(3, 11, 16, 6, blue)
-        s.fill_rect(10, 2, 2, 18, (255, 220, 56, 255))
-        s.fill_rect(6, 4, 10, 3, (255, 232, 86, 255))
-        s.fill_rect(4, 5, 4, 5, (255, 214, 48, 255))
-        s.fill_rect(5, 9, 12, 3, (248, 198, 36, 255))
-        s.fill_rect(14, 11, 4, 5, (240, 182, 28, 255))
-        s.fill_rect(6, 15, 10, 3, (238, 178, 28, 255))
-        s.fill_rect(4, 14, 4, 2, (238, 178, 28, 255))
-        s.fill_rect(14, 6, 4, 2, (255, 232, 86, 255))
-        # Brillo interno
-        s.fill_rect(6, 5, 8, 1, (255, 250, 178, 255))
-        s.fill_rect(6, 10, 8, 1, (255, 246, 150, 255))
-        s.fill_rect(10, 3, 1, 2, (255, 250, 178, 255))
-        return s
-
-    if kind == "hud_phone":
-        s = PixelSurface(24, 28)
-        # Contorno exterior estilizado (sin antena, esquinas redondeadas 1px)
-        s.fill_rect(5, 1, 14, 26, k)
-        s.fill_rect(4, 2, 16, 24, k)
-        # Botón lateral derecho (encendido / volumen)
-        s.fill_rect(20, 8, 1, 4, k)
-        s.fill_rect(20, 14, 1, 2, k)
-        # Marco metálico titanio / plata
-        s.fill_rect(5, 2, 14, 24, (132, 146, 168, 255))
-        s.fill_rect(5, 2, 13, 1, (206, 218, 236, 255))
-        s.fill_rect(5, 3, 1, 22, (186, 200, 222, 255))
-        s.fill_rect(18, 3, 1, 22, (86, 100, 124, 255))
-        s.fill_rect(6, 25, 12, 1, (76, 88, 112, 255))
-        # Bisel negro de pantalla
-        s.fill_rect(6, 3, 12, 22, (18, 22, 34, 255))
-        # Pantalla edge-to-edge con degradado azul cielo -> índigo vibrante
-        for py in range(4, 24):
-            t = (py - 4) / 19.0
-            row_col = mix((78, 198, 252, 255), (56, 78, 214, 255), t)
-            s.fill_rect(6, py, 12, 1, row_col)
-        # Dynamic Island / cámara superior centrada con brillo de lente
-        s.fill_rect(10, 4, 4, 2, (14, 18, 28, 255))
-        s.px(12, 4, (74, 142, 224, 255))
-        # Reflejo diagonal sutil en el cristal
-        for i in range(5):
-            s.px(7 + i, 8 - i // 2, (192, 242, 255, 140))
-            if i < 4:
-                s.px(7 + i, 10 - i // 2, (172, 228, 255, 95))
-        # Rejilla 3x2 de micro-iconos de apps coloridos (2x2 cada uno)
-        app_colors = (
-            ((64, 214, 118, 255), (252, 152, 54, 255), (238, 92, 148, 255)),
-            ((72, 218, 232, 255), (250, 214, 68, 255), (168, 108, 242, 255)),
-        )
-        for r_idx, row_cols in enumerate(app_colors):
-            ay = 9 + r_idx * 4
-            for c_idx, ac in enumerate(row_cols):
-                ax = 8 + c_idx * 3
-                s.fill_rect(ax, ay, 2, 2, ac)
-        # Mini tarjetas / dock inferior
-        s.fill_rect(8, 18, 8, 3, (238, 246, 255, 165))
-        s.fill_rect(9, 19, 2, 1, (48, 134, 224, 255))
-        s.fill_rect(12, 19, 3, 1, (246, 174, 52, 255))
-        # Barra gestual inferior blanca
-        s.fill_rect(9, 23, 6, 1, (244, 248, 255, 255))
-        return s
-
-    if kind == "tab_messages":
-        s = PixelSurface(22, 22)
-        s.fill_rect(2, 5, 18, 13, blue)
-        s.fill_rect(3, 6, 16, 11, (248, 250, 254, 255))
-        # Solapa V del sobre
-        for i in range(8):
-            s.px(3 + i, 6 + i, blue)
-            s.px(18 - i, 6 + i, blue)
-            if i < 6:
-                s.px(4 + i, 6 + i, (214, 226, 244, 255))
-                s.px(17 - i, 6 + i, (214, 226, 244, 255))
-        s.fill_rect(10, 12, 2, 2, blue)
-        # Sello rojo pequeño
-        s.fill_rect(13, 13, 4, 3, (226, 74, 72, 255))
-        return s
-
-    if kind == "tab_stats":
-        s = PixelSurface(22, 22)
-        s.fill_rect(2, 3, 18, 16, blue)
-        s.fill_rect(3, 4, 16, 14, (28, 36, 56, 255))
-        bars = [
-            (5, 13, (64, 216, 96, 255)),
-            (10, 9, (248, 204, 62, 255)),
-            (15, 11, (238, 86, 86, 255)),
-        ]
-        for by, bw, col in bars:
-            s.fill_rect(4, by, 14, 3, (14, 18, 28, 255))
-            s.fill_rect(4, by, bw, 3, col)
-            s.fill_rect(4, by, bw, 1, (255, 255, 255, 255))
-        return s
-
-    if kind == "tab_backpack":
-        s = PixelSurface(22, 22)
-        # Asa
-        s.fill_rect(8, 2, 6, 4, k)
-        s.fill_rect(9, 3, 4, 2, (234, 182, 58, 255))
-        # Cuerpo mochila
-        s.fill_rect(4, 5, 14, 15, k)
-        s.fill_rect(3, 7, 16, 11, k)
-        s.fill_rect(5, 6, 12, 13, (62, 122, 204, 255))
-        s.fill_rect(4, 8, 14, 9, (48, 102, 178, 255))
-        # Solapa y bolsillo frontal
-        s.fill_rect(5, 6, 12, 5, (92, 156, 232, 255))
-        s.fill_rect(5, 11, 12, 1, k)
-        s.fill_rect(7, 13, 8, 5, k)
-        s.fill_rect(8, 14, 6, 3, (234, 182, 58, 255))
-        # Hebilla
-        s.fill_rect(10, 10, 2, 3, (255, 226, 98, 255))
-        return s
-
-    if kind == "tab_relations":
-        s = PixelSurface(22, 22)
-        # Estrella amarilla arriba izquierda
-        s.fill_rect(5, 3, 4, 4, k)
-        s.fill_rect(3, 5, 8, 2, k)
-        s.fill_rect(6, 4, 2, 4, (255, 228, 72, 255))
-        s.fill_rect(4, 5, 6, 2, (255, 228, 72, 255))
-        # Corazón rojo abajo derecha
-        hgrid = (
-            "....##..##....",
-            "...#RR##RR#...",
-            "..#RLRRRRRR#..",
-            "..#RRRRRRRR#..",
-            "..#RRRRRRDR#..",
-            "...#RRRRDR#...",
-            "....#RRDR#....",
-            ".....#RR#.....",
-            "......##......",
-        )
-        heart = _paint_icon_grid(hgrid, {"#": blue, "R": (238, 66, 96, 255), "L": (255, 168, 186, 255), "D": (182, 32, 62, 255)})
-        s.blit(heart, 6, 9)
-        return s
-
-    if kind == "tab_map":
-        s = PixelSurface(22, 22)
-        # Mapa plegado de 3 paneles con camino y pin rojo
-        s.fill_rect(2, 5, 18, 13, k)
-        s.fill_rect(3, 6, 5, 11, (112, 206, 118, 255))
-        s.fill_rect(8, 7, 6, 10, (242, 226, 178, 255))
-        s.fill_rect(14, 6, 5, 11, (108, 188, 236, 255))
-        s.fill_rect(5, 11, 11, 2, (218, 172, 92, 255))
-        # Pin rojo arriba al centro
-        s.fill_rect(8, 2, 6, 6, k)
-        s.fill_rect(9, 3, 4, 4, (238, 66, 66, 255))
-        s.fill_rect(10, 8, 2, 3, k)
-        return s
-
-    if kind == "tab_jobs":
-        s = PixelSurface(22, 22)
-        # Signo '$' verde/dorado vibrante tipo Crazy Campus
-        s.fill_rect(9, 1, 4, 20, blue)
-        s.fill_rect(5, 3, 12, 16, blue)
-        s.fill_rect(3, 5, 16, 6, blue)
-        s.fill_rect(3, 11, 16, 6, blue)
-        s.fill_rect(10, 2, 2, 18, (88, 228, 118, 255))
-        s.fill_rect(6, 4, 10, 3, (112, 242, 134, 255))
-        s.fill_rect(4, 5, 4, 5, (64, 198, 92, 255))
-        s.fill_rect(5, 9, 12, 3, (88, 228, 118, 255))
-        s.fill_rect(14, 11, 4, 5, (52, 168, 78, 255))
-        s.fill_rect(6, 15, 10, 3, (52, 168, 78, 255))
-        s.fill_rect(14, 6, 4, 2, (112, 242, 134, 255))
-        s.fill_rect(4, 14, 4, 2, (52, 168, 78, 255))
-        return s
-
-    if kind == "tab_options":
-        s = PixelSurface(22, 22)
-        # Martillo azul/gris estilo pestaña Options
-        s.fill_rect(9, 9, 4, 11, k)
-        s.fill_rect(10, 10, 2, 9, (186, 132, 74, 255))
-        s.fill_rect(4, 3, 14, 6, k)
-        s.fill_rect(5, 4, 12, 4, (78, 132, 208, 255))
-        s.fill_rect(5, 4, 12, 2, (124, 180, 246, 255))
-        s.fill_rect(15, 4, 3, 5, k)
-        s.fill_rect(16, 5, 1, 3, (214, 226, 242, 255))
-        return s
-
-    if kind == "stat_energy":
-        s = _draw_yellow_tile(24, 24)
-        # Rayo azul/blanco + energía vibrante
-        bolt = _paint_icon_grid(
-            (
-                ".....######.",
-                "....#YYYYY#.",
-                "...#YWWWW#..",
-                "..#YWWW##...",
-                ".#YWWWW####.",
-                "#YYYYYYYYY#.",
-                "####WWWWW#..",
-                "...#WWWW#...",
-                "..#YWWW#....",
-                ".#YWW##.....",
-                ".#YW#.......",
-                "..##........",
-            ),
-            {"#": k, "Y": (42, 178, 232, 255), "W": (182, 242, 255, 255)},
-        )
-        s.blit(bolt, 6, 6)
-        return s
-
-    if kind == "stat_hunger":
-        s = _draw_yellow_tile(24, 24)
-        burger = _paint_icon_grid(
-            (
-                "...########...",
-                ".##BBBBBBBB##.",
-                "#BBLBBLBBBBBB#",
-                "#BBBBBBBBBBBB#",
-                "#GGGGGGGGGGGG#",
-                "#YYYYYYYYYYYY#",
-                "#MMMMMMMMMMMM#",
-                "#DDDDDDDDDDDD#",
-                ".##BBBBBBBB##.",
-                "...########...",
-            ),
-            {
-                "#": k,
-                "B": (224, 148, 68, 255),
-                "L": (255, 226, 152, 255),
-                "G": (74, 198, 72, 255),
-                "Y": (255, 214, 48, 255),
-                "M": (122, 62, 36, 255),
-                "D": (196, 118, 46, 255),
-            },
-        )
-        s.blit(burger, 5, 7)
-        return s
-
-    if kind == "stat_mood":
-        s = _draw_yellow_tile(24, 24)
-        # Carita feliz vibrante
-        s.fill_rect(6, 5, 12, 14, k)
-        s.fill_rect(5, 6, 14, 12, k)
-        s.fill_rect(7, 6, 10, 12, (255, 210, 62, 255))
-        s.fill_rect(6, 7, 12, 10, (255, 210, 62, 255))
-        s.fill_rect(7, 7, 4, 2, (255, 242, 168, 255))
-        # Ojos y sonrisa
-        s.fill_rect(9, 9, 2, 2, k)
-        s.fill_rect(13, 9, 2, 2, k)
-        s.fill_rect(8, 13, 1, 1, k)
-        s.fill_rect(9, 14, 6, 1, k)
-        s.fill_rect(15, 13, 1, 1, k)
-        s.fill_rect(7, 12, 2, 1, (242, 118, 112, 255))
-        s.fill_rect(15, 12, 2, 1, (242, 118, 112, 255))
-        return s
-
-    if kind == "stat_hygiene":
-        s = _draw_yellow_tile(24, 24)
-        # Gota celeste brillante + burbujas
-        drop = _paint_icon_grid(
-            (
-                ".....##.....",
-                "....#CC#....",
-                "...#CWCC#...",
-                "..#CWCCCC#..",
-                ".#CWCCCCCC#.",
-                ".#CCCCCCCC#.",
-                ".#CDCCCCDC#.",
-                "..#DDDDDD#..",
-                "...######...",
-            ),
-            {"#": k, "C": (82, 206, 246, 255), "W": (222, 250, 255, 255), "D": (42, 152, 206, 255)},
-        )
-        s.blit(drop, 5, 7)
-        s.fill_rect(16, 5, 3, 3, (222, 250, 255, 255))
-        return s
-
-    if kind == "stat_homework":
-        s = _draw_yellow_tile(24, 24)
-        # Hoja con líneas + lápiz rosa/amarillo
-        s.fill_rect(5, 4, 12, 16, k)
-        s.fill_rect(6, 5, 10, 14, (248, 250, 254, 255))
-        s.fill_rect(7, 7, 7, 1, (82, 118, 178, 255))
-        s.fill_rect(7, 10, 8, 1, (82, 118, 178, 255))
-        s.fill_rect(7, 13, 6, 1, (82, 118, 178, 255))
-        # Lápiz diagonal
-        for i in range(6):
-            s.fill_rect(13 + i // 2, 15 - i, 3, 2, k)
-            s.fill_rect(14 + i // 2, 15 - i, 1, 1, (238, 104, 146, 255) if i < 2 else (255, 214, 64, 255))
-        return s
-
-    if kind == "tribe_Slackers":
-        s = _draw_yellow_tile(26, 26)
-        # Gorro rojo + Zz azul
-        s.fill_rect(5, 10, 14, 10, k)
-        s.fill_rect(7, 7, 10, 5, k)
-        s.fill_rect(6, 11, 12, 8, (72, 158, 224, 255))
-        s.fill_rect(8, 8, 8, 4, (216, 72, 66, 255))
-        s.fill_rect(6, 15, 12, 3, (186, 54, 52, 255))
-        # Pompón
-        s.fill_rect(10, 5, 4, 3, (250, 250, 254, 255))
-        return s
-
-    if kind == "tribe_Nerds":
-        s = _draw_yellow_tile(26, 26)
-        # Lentes gruesos icónicos
-        s.fill_rect(3, 8, 9, 10, k)
-        s.fill_rect(14, 8, 9, 10, k)
-        s.fill_rect(11, 10, 4, 3, k)
-        s.fill_rect(5, 10, 5, 6, (158, 228, 250, 255))
-        s.fill_rect(16, 10, 5, 6, (158, 228, 250, 255))
-        s.fill_rect(5, 10, 2, 2, (242, 252, 255, 255))
-        s.fill_rect(16, 10, 2, 2, (242, 252, 255, 255))
-        return s
-
-    if kind == "tribe_Hippies":
-        s = _draw_yellow_tile(26, 26)
-        # Símbolo de la paz verde brillante
-        green = (48, 178, 72, 255)
-        s.fill_rect(7, 4, 12, 18, k)
-        s.fill_rect(4, 7, 18, 12, k)
-        s.fill_rect(8, 5, 10, 16, green)
-        s.fill_rect(5, 8, 16, 10, green)
-        s.fill_rect(8, 8, 10, 10, (250, 218, 86, 255))
-        s.fill_rect(12, 6, 2, 14, green)
-        for i in range(5):
-            s.fill_rect(12 - i, 12 + i, 2, 2, green)
-            s.fill_rect(12 + i, 12 + i, 2, 2, green)
-        return s
-
-    if kind == "tribe_Populars":
-        s = _draw_yellow_tile(26, 26)
-        # Corona rosa/dorada
-        s.fill_rect(4, 10, 18, 10, k)
-        s.fill_rect(4, 7, 4, 4, k)
-        s.fill_rect(11, 5, 4, 6, k)
-        s.fill_rect(18, 7, 4, 4, k)
-        s.fill_rect(5, 11, 16, 8, (232, 86, 146, 255))
-        s.fill_rect(5, 8, 2, 4, (246, 124, 174, 255))
-        s.fill_rect(12, 6, 2, 6, (246, 124, 174, 255))
-        s.fill_rect(19, 8, 2, 4, (246, 124, 174, 255))
-        s.fill_rect(5, 16, 16, 2, (255, 224, 86, 255))
-        s.fill_rect(12, 12, 2, 2, (255, 244, 172, 255))
-        return s
-
-    if kind == "star_full":
-        return _draw_star_icon("full")
-    if kind == "star_half":
-        return _draw_star_icon("half")
-    if kind == "star_empty":
-        return _draw_star_icon("empty")
-    if kind == "heart_full":
-        return _draw_heart_icon("full")
-    if kind == "heart_half":
-        return _draw_heart_icon("half")
-    if kind == "heart_empty":
-        return _draw_heart_icon("empty")
-
-    if kind == "clock_mini":
-        s = PixelSurface(14, 14)
-        s.fill_rect(3, 1, 8, 12, blue)
-        s.fill_rect(1, 3, 12, 8, blue)
-        s.fill_rect(3, 2, 8, 10, (250, 250, 254, 255))
-        s.fill_rect(2, 3, 10, 8, (250, 250, 254, 255))
-        s.fill_rect(6, 3, 2, 5, k)
-        s.fill_rect(7, 6, 4, 2, (226, 108, 42, 255))
-        return s
-
+    builder = UI_ICON_BUILDERS.get(kind)
+    if builder is not None:
+        return builder()
     return _draw_yellow_tile(22, 22)
 
 

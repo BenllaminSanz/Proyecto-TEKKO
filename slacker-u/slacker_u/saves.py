@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -24,6 +25,58 @@ from .constants import (
 
 class SaveSystemMixin:
     """Mixin de SlackerUGame: Guardado y carga JSON en 3 slots clasicos y profile.json."""
+
+    SAVE_SCHEMA_VERSION: int = 5
+
+    def _read_slot_json(self, path: Path) -> dict[str, Any]:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("save payload debe ser un objeto JSON")
+        return data
+
+    def _migrate_save_payload(self, raw_data: dict[str, Any]) -> dict[str, Any]:
+        """Normaliza y migra payloads de guardado desde v1 hasta SAVE_SCHEMA_VERSION."""
+        raw_ver = raw_data.get("version", 1)
+        try:
+            ver = int(raw_ver)
+        except (ValueError, TypeError) as exc:
+            raise ValueError("version_invalida") from exc
+        if ver < 1 or ver > self.SAVE_SCHEMA_VERSION:
+            raise ValueError(f"unsupported_version:{ver}")
+
+        data = dict(raw_data)
+        if ver < 2:
+            raw_stats = dict(data.get("stats", {})) if isinstance(data.get("stats"), dict) else {}
+            if "homework" not in raw_stats and "grades" in raw_stats:
+                raw_stats["homework"] = raw_stats["grades"]
+            data["stats"] = raw_stats
+            ver = 2
+        if ver < 3:
+            raw_flags = dict(data.get("flags", {})) if isinstance(data.get("flags"), dict) else {}
+            if "fridge_inventory" not in data:
+                used_fridge = int(raw_flags.get("stock_uses", {}).get("my_fridge", 0)) if isinstance(raw_flags.get("stock_uses"), dict) else 0
+                rem_pizza = max(0, 3 - used_fridge)
+                data["fridge_inventory"] = {"pizza_fria": rem_pizza} if rem_pizza > 0 else {}
+            ver = 3
+        if ver < 4:
+            raw_flags = dict(data.get("flags", {})) if isinstance(data.get("flags"), dict) else {}
+            derived_talked = list(raw_flags.get("talked_npcs", [])) if isinstance(raw_flags.get("talked_npcs"), list) else []
+            talked_days = raw_flags.get("npc_talked_days", {})
+            if isinstance(talked_days, dict):
+                for dk, dv in talked_days.items():
+                    if dv and ":" in str(dk):
+                        nid = str(dk).split(":", 1)[1]
+                        if nid and nid not in derived_talked:
+                            derived_talked.append(nid)
+            raw_flags["talked_npcs"] = derived_talked
+            data["flags"] = raw_flags
+            ver = 4
+        if ver < 5:
+            if not isinstance(data.get("chapter_progress"), dict):
+                data["chapter_progress"] = {"current_chapter": 1, "cap1_last_ending": None, "cap1_carryover": None}
+            ver = 5
+        data["version"] = self.SAVE_SCHEMA_VERSION
+        return data
 
     def slot_path(self, slot: int) -> Path:
         idx = max(1, min(SLOT_COUNT, int(slot)))
@@ -67,13 +120,18 @@ class SaveSystemMixin:
             self.profile = dict(default)
             return self.profile
 
+    def _atomic_write_json(self, path: Path, payload: dict[str, Any]) -> None:
+        self.saves_dir.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".json.tmp")
+        with tmp.open("w", encoding="utf-8") as fh:
+            json.dump(payload, fh, indent=2, ensure_ascii=False)
+            fh.flush()
+            os.fsync(fh.fileno())
+        tmp.replace(path)
+
     def save_profile(self) -> bool:
         try:
-            self.saves_dir.mkdir(parents=True, exist_ok=True)
-            ppath = self.profile_path()
-            tmp = ppath.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(self.profile, indent=2, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(ppath)
+            self._atomic_write_json(self.profile_path(), self.profile)
             return True
         except OSError:
             return False
@@ -86,10 +144,18 @@ class SaveSystemMixin:
             return True
         return False
 
+    def _invalidate_save_cache(self) -> None:
+        self._has_any_save_cache = None
+
     def has_any_save(self) -> bool:
-        if any(self.slot_path(i).is_file() for i in range(1, SLOT_COUNT + 1)):
-            return True
-        return self._legacy_save_path is not None and self._legacy_save_path.is_file()
+        cached = getattr(self, "_has_any_save_cache", None)
+        if cached is not None:
+            return bool(cached)
+        res = any(self.slot_path(i).is_file() for i in range(1, SLOT_COUNT + 1)) or (
+            self._legacy_save_path is not None and self._legacy_save_path.is_file()
+        )
+        self._has_any_save_cache = res
+        return res
 
     def _sanitize_endings_list(self, raw: Any) -> list[str]:
         if not isinstance(raw, list):
@@ -156,9 +222,7 @@ class SaveSystemMixin:
                 payload["runs_completed"] = int(self.slot_runs_completed)
                 payload["chapter_progress"] = dict(self.chapter_progress)
 
-            tmp = spath.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(spath)
+            self._atomic_write_json(spath, payload)
             self.slot_endings_unlocked = self._sanitize_endings_list(payload["endings_unlocked"])
             self.slot_medals = list(payload["medals"])
             self.slot_runs_completed = int(payload["runs_completed"])
@@ -263,10 +327,8 @@ class SaveSystemMixin:
             "runs_completed": int(self.slot_runs_completed),
         }
         try:
-            self.saves_dir.mkdir(parents=True, exist_ok=True)
-            tmp = target_path.with_suffix(".json.tmp")
-            tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-            tmp.replace(target_path)
+            self._atomic_write_json(target_path, payload)
+            self._invalidate_save_cache()
             self.active_slot = target_slot
             self.save_path = target_path
             self.profile["last_slot"] = target_slot
@@ -290,188 +352,200 @@ class SaveSystemMixin:
                 self.add_toast("Sin partida guardada", UI_MUTED)
                 return False
         try:
-            data = json.loads(target_path.read_text(encoding="utf-8"))
-            rid = data.get("room_id", self.rooms_cfg["start_room"])
-            if rid not in self.rooms:
-                rid = self.rooms_cfg["start_room"]
-            self.room_id = rid
-            self.px = float(data.get("px", self.rooms_cfg["start_pos"][0]))
-            self.py = float(data.get("py", self.rooms_cfg["start_pos"][1]))
-            loaded_facing = str(data.get("facing", "SE"))
-            self.facing = loaded_facing if loaded_facing in DIRECTIONS_8 else "SE"
-            self._reset_walk_anim()
-            raw_day = int(data.get("day_index", 0))
-            self.day_index = max(0, min(DEADLINE_DAY, raw_day))
-            self.minutes = max(0, int(data.get("minutes", 9 * 60)))
-
-            raw_stats = data.get("stats", {})
-            defaults = self._default_stats()
-            self.stats = {
-                "energy": max(0, min(100, int(raw_stats.get("energy", defaults["energy"])))),
-                "hunger": max(0, min(100, int(raw_stats.get("hunger", defaults["hunger"])))),
-                "mood": max(0, min(100, int(raw_stats.get("mood", defaults["mood"])))),
-                "hygiene": max(0, min(100, int(raw_stats.get("hygiene", defaults["hygiene"])))),
-                "homework": max(0, min(100, int(raw_stats.get("homework", raw_stats.get("grades", defaults["homework"]))))),
-                "money": max(0, int(raw_stats.get("money", defaults["money"]))),
-            }
-            raw_attrs = data.get("attributes", {})
-            attr_defaults = self._default_attributes()
-            self.attributes = {
-                k: max(1, min(10, int(raw_attrs.get(k, attr_defaults[k])))) if isinstance(raw_attrs, dict) else attr_defaults[k]
-                for k in attr_defaults
-            }
-            self._load_player_profile(data.get("player_profile"))
-            for k in self.tribe_rep:
-                if k in data.get("tribe_rep", {}):
-                    self.tribe_rep[k] = max(0, min(100, int(data["tribe_rep"][k])))
-            for k in self.npc_affinity:
-                if k in data.get("npc_affinity", {}):
-                    self.npc_affinity[k] = max(0, min(100, int(data["npc_affinity"][k])))
-
-            loaded_flags = self._default_flags()
-            raw_flags = data.get("flags", {})
-            if isinstance(raw_flags, dict):
-                for fk, fv in raw_flags.items():
-                    if fk == "daily_uses" and isinstance(fv, dict):
-                        loaded_flags["daily_uses"] = {str(uk): int(uv) for uk, uv in fv.items()}
-                    elif fk == "stock_uses" and isinstance(fv, dict):
-                        loaded_flags["stock_uses"] = {str(uk): int(uv) for uk, uv in fv.items()}
-                    elif fk == "npc_talked_days" and isinstance(fv, dict):
-                        loaded_flags["npc_talked_days"] = {str(uk): bool(uv) for uk, uv in fv.items()}
-                    elif fk == "talked_npcs" and isinstance(fv, list):
-                        loaded_flags["talked_npcs"] = list(dict.fromkeys(str(n) for n in fv))
-                    elif fk == "faints_count":
-                        loaded_flags["faints_count"] = max(0, int(fv))
-                    elif fk == "homework_submitted":
-                        loaded_flags["homework_submitted"] = bool(fv)
-                    elif fk == "barista_shifts":
-                        loaded_flags["barista_shifts"] = max(0, int(fv))
-                    elif fk == "owned_upgrades" and isinstance(fv, list):
-                        loaded_flags["owned_upgrades"] = [str(u) for u in fv]
-                    elif fk == "picked_clutter" and isinstance(fv, list):
-                        loaded_flags["picked_clutter"] = [str(c) for c in fv]
-                    elif fk == "trashed_clutter_count":
-                        loaded_flags["trashed_clutter_count"] = max(0, int(fv))
-                    elif fk in ("dorm_clean", "event_tuesday_dog", "event_cafe_clash"):
-                        loaded_flags[fk] = bool(fv)
-                    else:
-                        loaded_flags[str(fk)] = fv
-            # Retrocompatibilidad: derivar talked_npcs desde npc_talked_days si faltan
-            derived_talked = list(loaded_flags.get("talked_npcs", []))
-            for dk, dv in loaded_flags.get("npc_talked_days", {}).items():
-                if dv and ":" in str(dk):
-                    nid = str(dk).split(":", 1)[1]
-                    if nid and nid not in derived_talked:
-                        derived_talked.append(nid)
-            loaded_flags["talked_npcs"] = derived_talked
-            self.flags = loaded_flags
-            self._room_cache.pop("dorm", None)
-            raw_cp = data.get("chapter_progress")
-            if isinstance(raw_cp, dict):
-                self.chapter_progress = {
-                    "current_chapter": int(raw_cp.get("current_chapter", 1)),
-                    "cap1_last_ending": raw_cp.get("cap1_last_ending"),
-                    "cap1_carryover": raw_cp.get("cap1_carryover"),
-                }
+            raw_data = self._read_slot_json(target_path)
+            data = self._migrate_save_payload(raw_data)
+            return self._apply_save_state(data, target_slot)
+        except ValueError as exc:
+            if str(exc).startswith("unsupported_version:"):
+                self.add_toast("Partida de version mas nueva", UI_RED)
             else:
-                self.chapter_progress = {"current_chapter": 1, "cap1_last_ending": None, "cap1_carryover": None}
-            self._sync_npc_schedules()
-
-            self.backpack_items = []
-            self._next_bp_uid = 1
-            self.fridge_inventory = {}
-            self.inventory = {}
-            self.bp_holding = None
-            self.pause_confirm = None
-            self.sleep_bed_obj = None
-            self.sleep_cursor = 0
-            self.stat_popups.clear()
-            self.room_flash_ttl = 0.0
-            self.modal_status_text = ""
-            self.modal_status_ttl = 0.0
-
-            raw_fridge = data.get("fridge_inventory")
-            if isinstance(raw_fridge, dict):
-                for ik, iv in raw_fridge.items():
-                    sid = str(ik)
-                    if sid in self.items_by_id:
-                        qty = max(0, min(FRIDGE_MAX_PER_ITEM, int(iv)))
-                        if qty > 0:
-                            self.add_fridge_item(sid, qty)
-            else:
-                used_fridge = int(loaded_flags.get("stock_uses", {}).get("my_fridge", 0))
-                rem_pizza = max(0, 3 - used_fridge)
-                if rem_pizza > 0:
-                    self.fridge_inventory["pizza_fria"] = rem_pizza
-
-            raw_bp = data.get("backpack_items")
-            if isinstance(raw_bp, list):
-                max_uid = 0
-                for raw_entry in raw_bp:
-                    if not isinstance(raw_entry, dict):
-                        continue
-                    sid = str(raw_entry.get("item_id", ""))
-                    if sid not in self.items_by_id:
-                        continue
-                    item_meta = self.items_by_id[sid]
-                    max_owned = int(item_meta.get("max_owned", 0))
-                    if max_owned > 0 and self.count_item(sid) >= max_owned:
-                        continue
-                    if self.is_snack_item(sid) and self.backpack_snack_count() >= MAX_PLAYER_SNACKS:
-                        continue
-                    bw, bh = self.item_grid_size(sid)
-                    rotated = bool(raw_entry.get("rotated", False))
-                    w = int(raw_entry.get("w", bh if rotated else bw))
-                    h = int(raw_entry.get("h", bw if rotated else bh))
-                    if {w, h} != {bw, bh}:
-                        w, h = bw, bh
-                        rotated = False
-                    x = int(raw_entry.get("x", 0))
-                    y = int(raw_entry.get("y", 0))
-                    if not self._can_place_in_backpack(x, y, w, h):
-                        slot_pos = self._find_backpack_slot(bw, bh)
-                        if slot_pos is None:
-                            continue
-                        x, y, w, h, rotated = slot_pos
-                    uid = max(1, int(raw_entry.get("uid", max_uid + 1)))
-                    while any(e["uid"] == uid for e in self.backpack_items):
-                        uid += 1
-                    max_uid = max(max_uid, uid)
-                    self.backpack_items.append(
-                        {"uid": uid, "item_id": sid, "x": x, "y": y, "w": w, "h": h, "rotated": rotated}
-                    )
-                    self._sync_inventory_from_backpack()
-                self._next_bp_uid = max_uid + 1
-            else:
-                raw_inv = data.get("inventory", {})
-                if isinstance(raw_inv, dict):
-                    for ik, iv in raw_inv.items():
-                        sid = str(ik)
-                        if sid in self.items_by_id:
-                            qty = max(0, min(self.max_item_stack, int(iv)))
-                            for _ in range(qty):
-                                if not self.add_item(sid, 1) and self.is_snack_item(sid):
-                                    self.add_fridge_item(sid, 1)
-                self._sync_inventory_from_backpack()
-
-            self.active_slot = target_slot
-            self.save_path = self.slot_path(target_slot)
-            self.slot_endings_unlocked = self._sanitize_endings_list(data.get("endings_unlocked", []))
-            raw_medals = data.get("medals", [])
-            loaded_medals: list[str] = []
-            if isinstance(raw_medals, list):
-                for m in raw_medals:
-                    if isinstance(m, str) and m not in loaded_medals:
-                        loaded_medals.append(m)
-            self.slot_medals = loaded_medals
-            self.slot_runs_completed = max(0, int(data.get("runs_completed", 0)))
-            self.profile["last_slot"] = target_slot
-            self.save_profile()
-            self.add_toast(f"Ranura {target_slot} cargada!", UI_CYAN)
-            return True
-        except (OSError, ValueError, TypeError):
+                self.add_toast("Error al cargar", UI_RED)
+            return False
+        except (OSError, TypeError):
             self.add_toast("Error al cargar", UI_RED)
             return False
+
+    def _apply_save_state(self, data: dict[str, Any], target_slot: int) -> bool:
+        rid = data.get("room_id", self.rooms_cfg["start_room"])
+        if rid not in self.rooms:
+            rid = self.rooms_cfg["start_room"]
+        self.room_id = rid
+        self.px = float(data.get("px", self.rooms_cfg["start_pos"][0]))
+        self.py = float(data.get("py", self.rooms_cfg["start_pos"][1]))
+        loaded_facing = str(data.get("facing", "SE"))
+        self.facing = loaded_facing if loaded_facing in DIRECTIONS_8 else "SE"
+        self._reset_walk_anim()
+        raw_day = int(data.get("day_index", 0))
+        self.day_index = max(0, min(DEADLINE_DAY, raw_day))
+        self.minutes = max(0, int(data.get("minutes", 9 * 60)))
+
+        raw_stats = data.get("stats", {})
+        if not isinstance(raw_stats, dict):
+            raw_stats = {}
+        defaults = self._default_stats()
+        self.stats = {
+            "energy": max(0, min(100, int(raw_stats.get("energy", defaults["energy"])))),
+            "hunger": max(0, min(100, int(raw_stats.get("hunger", defaults["hunger"])))),
+            "mood": max(0, min(100, int(raw_stats.get("mood", defaults["mood"])))),
+            "hygiene": max(0, min(100, int(raw_stats.get("hygiene", defaults["hygiene"])))),
+            "homework": max(0, min(100, int(raw_stats.get("homework", raw_stats.get("grades", defaults["homework"]))))),
+            "money": max(0, int(raw_stats.get("money", defaults["money"]))),
+        }
+        raw_attrs = data.get("attributes", {})
+        attr_defaults = self._default_attributes()
+        self.attributes = {
+            k: max(1, min(10, int(raw_attrs.get(k, attr_defaults[k])))) if isinstance(raw_attrs, dict) else attr_defaults[k]
+            for k in attr_defaults
+        }
+        self._load_player_profile(data.get("player_profile"))
+        raw_tribes = data.get("tribe_rep", {})
+        if isinstance(raw_tribes, dict):
+            for k in self.tribe_rep:
+                if k in raw_tribes:
+                    self.tribe_rep[k] = max(0, min(100, int(raw_tribes[k])))
+        raw_aff = data.get("npc_affinity", {})
+        if isinstance(raw_aff, dict):
+            for k in self.npc_affinity:
+                if k in raw_aff:
+                    self.npc_affinity[k] = max(0, min(100, int(raw_aff[k])))
+
+        loaded_flags = self._default_flags()
+        raw_flags = data.get("flags", {})
+        if isinstance(raw_flags, dict):
+            for fk, fv in raw_flags.items():
+                if fk == "daily_uses" and isinstance(fv, dict):
+                    loaded_flags["daily_uses"] = {str(uk): int(uv) for uk, uv in fv.items()}
+                elif fk == "stock_uses" and isinstance(fv, dict):
+                    loaded_flags["stock_uses"] = {str(uk): int(uv) for uk, uv in fv.items()}
+                elif fk == "npc_talked_days" and isinstance(fv, dict):
+                    loaded_flags["npc_talked_days"] = {str(uk): bool(uv) for uk, uv in fv.items()}
+                elif fk == "talked_npcs" and isinstance(fv, list):
+                    loaded_flags["talked_npcs"] = list(dict.fromkeys(str(n) for n in fv))
+                elif fk == "faints_count":
+                    loaded_flags["faints_count"] = max(0, int(fv))
+                elif fk == "homework_submitted":
+                    loaded_flags["homework_submitted"] = bool(fv)
+                elif fk == "barista_shifts":
+                    loaded_flags["barista_shifts"] = max(0, int(fv))
+                elif fk == "owned_upgrades" and isinstance(fv, list):
+                    loaded_flags["owned_upgrades"] = [str(u) for u in fv]
+                elif fk == "picked_clutter" and isinstance(fv, list):
+                    loaded_flags["picked_clutter"] = [str(c) for c in fv]
+                elif fk == "trashed_clutter_count":
+                    loaded_flags["trashed_clutter_count"] = max(0, int(fv))
+                elif fk in ("dorm_clean", "event_tuesday_dog", "event_cafe_clash"):
+                    loaded_flags[fk] = bool(fv)
+                else:
+                    loaded_flags[str(fk)] = fv
+        derived_talked = list(loaded_flags.get("talked_npcs", []))
+        for dk, dv in loaded_flags.get("npc_talked_days", {}).items():
+            if dv and ":" in str(dk):
+                nid = str(dk).split(":", 1)[1]
+                if nid and nid not in derived_talked:
+                    derived_talked.append(nid)
+        loaded_flags["talked_npcs"] = derived_talked
+        self.flags = loaded_flags
+        old_dorm = self._room_cache.pop("dorm", None)
+        if old_dorm is not None:
+            self._destroy_tex(old_dorm[0])
+        raw_cp = data.get("chapter_progress")
+        if isinstance(raw_cp, dict):
+            self.chapter_progress = {
+                "current_chapter": int(raw_cp.get("current_chapter", 1)),
+                "cap1_last_ending": raw_cp.get("cap1_last_ending"),
+                "cap1_carryover": raw_cp.get("cap1_carryover"),
+            }
+        else:
+            self.chapter_progress = {"current_chapter": 1, "cap1_last_ending": None, "cap1_carryover": None}
+        self._sync_npc_schedules()
+
+        self.backpack_items = []
+        self._next_bp_uid = 1
+        self.fridge_inventory = {}
+        self.inventory = {}
+        self.bp_holding = None
+        self.pause_confirm = None
+        self.sleep_bed_obj = None
+        self.sleep_cursor = 0
+        self.stat_popups.clear()
+        self.room_flash_ttl = 0.0
+        self.modal_status_text = ""
+        self.modal_status_ttl = 0.0
+
+        raw_fridge = data.get("fridge_inventory")
+        if isinstance(raw_fridge, dict):
+            for ik, iv in raw_fridge.items():
+                sid = str(ik)
+                if sid in self.items_by_id:
+                    qty = max(0, min(FRIDGE_MAX_PER_ITEM, int(iv)))
+                    if qty > 0:
+                        self.add_fridge_item(sid, qty)
+
+        raw_bp = data.get("backpack_items")
+        if isinstance(raw_bp, list):
+            max_uid = 0
+            for raw_entry in raw_bp:
+                if not isinstance(raw_entry, dict):
+                    continue
+                sid = str(raw_entry.get("item_id", ""))
+                if sid not in self.items_by_id:
+                    continue
+                item_meta = self.items_by_id[sid]
+                max_owned = int(item_meta.get("max_owned", 0))
+                if max_owned > 0 and self.count_item(sid) >= max_owned:
+                    continue
+                if self.is_snack_item(sid) and self.backpack_snack_count() >= MAX_PLAYER_SNACKS:
+                    continue
+                bw, bh = self.item_grid_size(sid)
+                rotated = bool(raw_entry.get("rotated", False))
+                w = int(raw_entry.get("w", bh if rotated else bw))
+                h = int(raw_entry.get("h", bw if rotated else bh))
+                if {w, h} != {bw, bh}:
+                    w, h = bw, bh
+                    rotated = False
+                x = int(raw_entry.get("x", 0))
+                y = int(raw_entry.get("y", 0))
+                if not self._can_place_in_backpack(x, y, w, h):
+                    slot_pos = self._find_backpack_slot(bw, bh)
+                    if slot_pos is None:
+                        continue
+                    x, y, w, h, rotated = slot_pos
+                uid = max(1, int(raw_entry.get("uid", max_uid + 1)))
+                while any(e["uid"] == uid for e in self.backpack_items):
+                    uid += 1
+                max_uid = max(max_uid, uid)
+                self.backpack_items.append(
+                    {"uid": uid, "item_id": sid, "x": x, "y": y, "w": w, "h": h, "rotated": rotated}
+                )
+                self._sync_inventory_from_backpack()
+            self._next_bp_uid = max_uid + 1
+        else:
+            raw_inv = data.get("inventory", {})
+            if isinstance(raw_inv, dict):
+                for ik, iv in raw_inv.items():
+                    sid = str(ik)
+                    if sid in self.items_by_id:
+                        qty = max(0, min(self.max_item_stack, int(iv)))
+                        for _ in range(qty):
+                            if not self.add_item(sid, 1) and self.is_snack_item(sid):
+                                self.add_fridge_item(sid, 1)
+            self._sync_inventory_from_backpack()
+
+        self.active_slot = target_slot
+        self.save_path = self.slot_path(target_slot)
+        self.slot_endings_unlocked = self._sanitize_endings_list(data.get("endings_unlocked", []))
+        raw_medals = data.get("medals", [])
+        loaded_medals: list[str] = []
+        if isinstance(raw_medals, list):
+            for m in raw_medals:
+                if isinstance(m, str) and m not in loaded_medals:
+                    loaded_medals.append(m)
+        self.slot_medals = loaded_medals
+        self.slot_runs_completed = max(0, int(data.get("runs_completed", 0)))
+        self.profile["last_slot"] = target_slot
+        self.save_profile()
+        self.add_toast(f"Ranura {target_slot} cargada!", UI_CYAN)
+        return True
 
     def delete_slot(self, slot: int) -> bool:
         target_slot = int(slot)
@@ -482,6 +556,7 @@ class SaveSystemMixin:
             return False
         try:
             spath.unlink()
+            self._invalidate_save_cache()
             if target_slot == self.active_slot:
                 self.slot_endings_unlocked = []
                 self.slot_medals = []
@@ -540,7 +615,6 @@ class SaveSystemMixin:
         self.phone_msg_cursor = 0
         self.phone_rel_tribe_idx = 0
         self.phone_rel_npc_cursor = 0
-        self.phone_job_cursor = 0
         self.phone_opt_cursor = 0
         self.phone_opt_confirm = None
         self.bp_cx = 0

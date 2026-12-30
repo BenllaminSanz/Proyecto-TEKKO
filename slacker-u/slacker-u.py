@@ -13,7 +13,8 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from slacker_u.backends import PILCanvasBackend, TekkoSDL2Backend, WindowsTkBackend
-from slacker_u.engine import ENDINGS_META, UI_GREEN, InputState, SlackerUGame, run_game_loop
+from slacker_u.constants import ENDINGS_META, UI_GREEN, InputState
+from slacker_u.engine import SlackerUGame, run_game_loop
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

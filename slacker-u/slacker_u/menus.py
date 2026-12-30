@@ -176,9 +176,21 @@ class MenusPhoneMixin:
             on_close()
 
     def _get_ui_icon(self, kind: str) -> Any:
-        return self._ui_icon_cache.get(kind)
+        cached = self._ui_icon_cache.get(kind)
+        if cached is not None:
+            return cached
+        from .pixel_art import UI_ICON_KINDS, build_ui_icon
+
+        if kind not in UI_ICON_KINDS:
+            return None
+        usurf = build_ui_icon(kind)
+        tex = self.backend.upload_surface(usurf)
+        self._ui_icon_cache[kind] = tex
+        self._ui_icon_sizes[kind] = (usurf.w, usurf.h)
+        return tex
 
     def _get_ui_icon_size(self, kind: str) -> tuple[int, int]:
+        self._get_ui_icon(kind)
         return self._ui_icon_sizes.get(kind, (22, 22))
 
     def get_critical_needs(self) -> list[tuple[str, str, int, tuple[int, int, int]]]:
@@ -309,6 +321,32 @@ class MenusPhoneMixin:
         return max(0, min(10, round(aff / 10)))
 
     def _build_phone_messages(self) -> list[dict[str, Any]]:
+        shifts_used = int(self.flags.get("daily_uses", {}).get(f"{self.day_index}:barista_shift", 0))
+        has_ensayo = self.count_item("ensayo_reciclado") > 0
+        has_pase = self.count_item("pase_vip") > 0
+        cache_key = (
+            self.day_index,
+            self.minutes,
+            self.stats["homework"],
+            self.stats["energy"],
+            self.stats["hunger"],
+            self.stats["mood"],
+            shifts_used,
+            has_ensayo,
+            has_pase,
+            int(self.npc_affinity.get("leo", 0)),
+            int(self.npc_affinity.get("valeria", 0)),
+            int(self.npc_affinity.get("maya", 0)),
+            int(self.npc_affinity.get("bruno", 0)),
+            int(self.tribe_rep.get("Slackers", 0)),
+            int(self.tribe_rep.get("Nerds", 0)),
+            int(self.tribe_rep.get("Populares", 0)),
+            int(self.tribe_rep.get("Cafeteros", 0)),
+        )
+        cached = getattr(self, "_phone_msgs_cache", None)
+        if cached is not None and cached[0] == cache_key:
+            return cached[1]
+
         msgs: list[dict[str, Any]] = []
         hw = self.stats["homework"]
         rem = self.minutes_until_deadline()
@@ -472,6 +510,7 @@ class MenusPhoneMixin:
                     "¡Lee la rúbrica del tablón en el Patio Central para arrancar!"
                 ),
             })
+        self._phone_msgs_cache = (cache_key, msgs)
         return msgs
 
     def _unread_message_count(self) -> int:
@@ -589,16 +628,6 @@ class MenusPhoneMixin:
                 self.map_area_idx = (self.map_area_idx + 1) % len(areas)
             elif "A" in inp.pressed:
                 self.travel_to_map_area(self.map_zone_idx, self.map_area_idx)
-            elif "START" in inp.pressed:
-                self.mode = "play"
-            return
-
-        if tab_id == "jobs":
-            job_count = 3
-            if "DPAD_UP" in inp.pressed:
-                self.phone_job_cursor = (self.phone_job_cursor - 1) % job_count
-            elif "DPAD_DOWN" in inp.pressed:
-                self.phone_job_cursor = (self.phone_job_cursor + 1) % job_count
             elif "START" in inp.pressed:
                 self.mode = "play"
             return
@@ -878,12 +907,13 @@ class MenusPhoneMixin:
                     self.cc_walk_timer -= WALK_STEP_INTERVAL
                     self.cc_walk_frame = _WALK_CYCLE_4[self.cc_walk_step % len(_WALK_CYCLE_4)]
                     self.cc_walk_step = (self.cc_walk_step + 1) % len(_WALK_CYCLE_4)
-                self.cc_preview_tex = self.backend.upload_surface(
+                self._replace_tex(
+                    "cc_preview_tex",
                     build_player_full_preview(
                         self.player_appearance,
                         DIRECTIONS_8[self.cc_facing_idx],
                         self.cc_walk_frame,
-                    )
+                    ),
                 )
 
         if self.cc_kb_open:
@@ -930,14 +960,16 @@ class MenusPhoneMixin:
         elif "L1" in inp.pressed:
             self.cc_facing_idx = (self.cc_facing_idx - 1) % len(DIRECTIONS_8)
             wf = self.cc_walk_frame if self.cc_walk_preview else 0
-            self.cc_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.cc_facing_idx], wf)
+            self._replace_tex(
+                "cc_preview_tex",
+                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.cc_facing_idx], wf),
             )
         elif "R1" in inp.pressed:
             self.cc_facing_idx = (self.cc_facing_idx + 1) % len(DIRECTIONS_8)
             wf = self.cc_walk_frame if self.cc_walk_preview else 0
-            self.cc_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.cc_facing_idx], wf)
+            self._replace_tex(
+                "cc_preview_tex",
+                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.cc_facing_idx], wf),
             )
         elif "Y" in inp.pressed:
             self._randomize_player_appearance()
@@ -946,12 +978,13 @@ class MenusPhoneMixin:
             self.cc_walk_timer = 0.0
             self.cc_walk_step = 0
             self.cc_walk_frame = 1 if self.cc_walk_preview else 0
-            self.cc_preview_tex = self.backend.upload_surface(
+            self._replace_tex(
+                "cc_preview_tex",
                 build_player_full_preview(
                     self.player_appearance,
                     DIRECTIONS_8[self.cc_facing_idx],
                     self.cc_walk_frame,
-                )
+                ),
             )
         elif "DPAD_LEFT" in inp.pressed or "DPAD_RIGHT" in inp.pressed:
             step = 1 if "DPAD_RIGHT" in inp.pressed else -1
@@ -1030,8 +1063,9 @@ class MenusPhoneMixin:
         self.wardrobe_detail_cursor = 0
         self.wardrobe_facing_idx = 3  # SE
         self.mode = "wardrobe"
-        self.wardrobe_preview_tex = self.backend.upload_surface(
-            build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0)
+        self._replace_tex(
+            "wardrobe_preview_tex",
+            build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0),
         )
 
     def _cycle_wardrobe_detail(self, row: int, step: int) -> None:
@@ -1053,14 +1087,16 @@ class MenusPhoneMixin:
             return
         if "L1" in inp.pressed:
             self.wardrobe_facing_idx = (self.wardrobe_facing_idx - 1) % len(DIRECTIONS_8)
-            self.wardrobe_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0)
+            self._replace_tex(
+                "wardrobe_preview_tex",
+                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0),
             )
             return
         if "R1" in inp.pressed:
             self.wardrobe_facing_idx = (self.wardrobe_facing_idx + 1) % len(DIRECTIONS_8)
-            self.wardrobe_preview_tex = self.backend.upload_surface(
-                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0)
+            self._replace_tex(
+                "wardrobe_preview_tex",
+                build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0),
             )
             return
 
@@ -1108,13 +1144,15 @@ class MenusPhoneMixin:
                 self._apply_player_appearance(DIRECTIONS_8[self.wardrobe_facing_idx])
             elif "DPAD_LEFT" in inp.pressed:
                 self.wardrobe_facing_idx = (self.wardrobe_facing_idx - 1) % len(DIRECTIONS_8)
-                self.wardrobe_preview_tex = self.backend.upload_surface(
-                    build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0)
+                self._replace_tex(
+                    "wardrobe_preview_tex",
+                    build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0),
                 )
             elif "DPAD_RIGHT" in inp.pressed:
                 self.wardrobe_facing_idx = (self.wardrobe_facing_idx + 1) % len(DIRECTIONS_8)
-                self.wardrobe_preview_tex = self.backend.upload_surface(
-                    build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0)
+                self._replace_tex(
+                    "wardrobe_preview_tex",
+                    build_player_full_preview(self.player_appearance, DIRECTIONS_8[self.wardrobe_facing_idx], 0),
                 )
             elif "Y" in inp.pressed:
                 self.player_hair_style_idx = (self.player_hair_style_idx + 1) % len(PLAYER_HAIR_STYLES)

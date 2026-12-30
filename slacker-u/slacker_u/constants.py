@@ -47,7 +47,7 @@ PHONE_TAB_TITLES: tuple[str, ...] = (
     "SISTEMA",
 )
 
-# Mapa General de 5 zonas y 14 áreas (Cap. 1 activas: 6; resto visible en gris)
+# Mapa General de 5 zonas y 14 áreas (Cap. 1 activas: 7; resto visible en gris)
 WORLD_MAP_ZONES: tuple[dict[str, Any], ...] = (
     {
         "id": "residencia",
@@ -465,6 +465,7 @@ BUBBLE_BORDER = (34, 40, 52)
 
 class RenderBackend(Protocol):
     def upload_surface(self, surf: PixelSurface) -> Any: ...
+    def destroy_texture(self, handle: Any) -> None: ...
     def clear(self, rgb: tuple[int, int, int]) -> None: ...
     def blit_texture(self, handle: Any, x: int, y: int) -> None: ...
     def fill_rect(self, x: int, y: int, w: int, h: int, rgb: tuple[int, int, int], alpha: int = 255) -> None: ...

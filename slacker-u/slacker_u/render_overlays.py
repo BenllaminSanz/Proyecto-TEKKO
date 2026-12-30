@@ -41,7 +41,7 @@ from .constants import (
     UI_WHITE,
     RenderBackend,
 )
-from .font import text_width, wrap_text
+from .render_widgets import draw_character_preview_trio
 from .ui_font import ui_text_width, ui_wrap_text
 
 
@@ -288,7 +288,7 @@ class RenderOverlaysMixin:
         b.fill_rect(0, 0, SCREEN_W, 58, (44, 32, 34))
         b.fill_rect(0, 58, SCREEN_W, 3, (186, 124, 68))
 
-        b.draw_text("BARISTA", 14, 8, UI_ACCENT, 2)
+        b.draw_ui_text("BARISTA", 14, 7, UI_ACCENT, size="lg")
         time_left = max(0.0, float(st.get("time_left", 0.0)))
         secs = int(math.ceil(time_left))
         t_col = UI_RED if secs <= 10 else UI_CYAN
@@ -297,16 +297,16 @@ class RenderOverlaysMixin:
         t_fill = max(0, min(146, int(146 * time_left / BARISTA_DURATION)))
         if t_fill > 0:
             b.fill_rect(16, 34, t_fill, 10, t_col)
-        b.draw_text(f"{secs:2d}s", 172, 32, t_col, 2)
+        b.draw_ui_text(f"{secs:2d}s", 172, 31, t_col, size="md")
 
         orders_done = int(st.get("orders_done", 0))
         streak = int(st.get("streak", 0))
         earned = int(st.get("base_pay", 0)) + int(st.get("tips_pay", 0))
-        b.draw_text(f"PED:{orders_done}", 244, 20, UI_WHITE, 2)
-        b.draw_text(f"R:{streak}", 362, 20, UI_PINK if streak >= 2 else UI_MUTED, 2)
+        b.draw_ui_text(f"PED:{orders_done}", 244, 19, UI_WHITE, size="md")
+        b.draw_ui_text(f"R:{streak}", 362, 19, UI_PINK if streak >= 2 else UI_MUTED, size="md")
         earn_s = f"$$ {earned}" if earned < 0 else f"${earned}"
         earn_lbl = f"GANA:{earn_s}"
-        b.draw_text(earn_lbl, SCREEN_W - 14 - text_width(earn_lbl, 2), 20, UI_GREEN, 2)
+        b.draw_ui_text(earn_lbl, SCREEN_W - 14 - ui_text_width(earn_lbl, "md"), 19, UI_GREEN, size="md")
 
         # Panel del cliente y pedido
         px, py, pw, ph = 16, 68, SCREEN_W - 32, 224
@@ -314,11 +314,11 @@ class RenderOverlaysMixin:
         b.rect_outline(px, py, pw, ph, (132, 92, 62))
         cust = st.get("customer", {})
         c_name = str(cust.get("name", "Cliente")).upper()
-        c_quote = f'"{cust.get("quote", "Un cafe por favor!")}"'
-        b.draw_text(c_name, px + 18, py + 10, UI_ACCENT, 2, px + pw - 18)
-        qy = py + 32
-        for line in wrap_text(c_quote, pw - 36, scale=2)[:2]:
-            b.draw_text(line, px + 18, qy, UI_WHITE, 2, px + pw - 18)
+        c_quote = f'"{cust.get("quote", "Un café por favor!")}"'
+        b.draw_ui_text(c_name, px + 18, py + 9, UI_ACCENT, size="md", max_x=px + pw - 18)
+        qy = py + 30
+        for line in ui_wrap_text(c_quote, pw - 36, size="md")[:2]:
+            b.draw_ui_text(line, px + 18, qy, UI_WHITE, size="md", max_x=px + pw - 18)
             qy += 18
         b.fill_rect(px + 16, py + 70, pw - 32, 2, (92, 68, 56))
 
@@ -343,23 +343,23 @@ class RenderOverlaysMixin:
             b.rect_outline(sx, sy, slot_w, slot_h, border_c)
             if active:
                 b.rect_outline(sx + 2, sy + 2, slot_w - 4, slot_h - 4, UI_ACCENT)
-                b.draw_text(">>>", sx + (slot_w - text_width(">>>", 2)) // 2, sy - 18, UI_ACCENT, 2)
+                b.draw_ui_text(">>>", sx + (slot_w - ui_text_width(">>>", "md")) // 2, sy - 19, UI_ACCENT, size="md")
             elif done:
-                b.draw_text("OK", sx + (slot_w - text_width("OK", 2)) // 2, sy - 18, UI_GREEN, 2)
+                b.draw_ui_text("OK", sx + (slot_w - ui_text_width("OK", "md")) // 2, sy - 19, UI_GREEN, size="md")
 
-            icon = self._barista_icon_cache.get(kind)
+            icon = self._get_barista_icon(kind)
             if icon is not None:
                 b.blit_texture(icon, sx + (slot_w - 32) // 2, sy + 14)
             lbl = BARISTA_LABELS.get(kind, kind.upper())
-            b.draw_text(lbl, sx + (slot_w - text_width(lbl, 2)) // 2, sy + 60, lbl_c, 2)
+            b.draw_ui_text(lbl, sx + (slot_w - ui_text_width(lbl, "md")) // 2, sy + 59, lbl_c, size="md")
             sx += slot_w + gap
 
         # Mensaje de feedback animado debajo del pedido
         if float(st.get("feedback_ttl", 0.0)) > 0 and st.get("feedback_text"):
             ftxt = str(st["feedback_text"])
             fcol = tuple(st.get("feedback_color", UI_GREEN))
-            fw = text_width(ftxt, 2)
-            b.draw_text(ftxt, (SCREEN_W - fw) // 2, py + ph - 24, fcol, 2)
+            fw = ui_text_width(ftxt, "md")
+            b.draw_ui_text(ftxt, (SCREEN_W - fw) // 2, py + ph - 25, fcol, size="md")
 
         # Panel inferior de 4 controles grandes (flecha + direccion principal + etiqueta PC vs TEKKO)
         profile = getattr(self.backend, "input_profile", "tekko")
@@ -383,31 +383,31 @@ class RenderOverlaysMixin:
             b.rect_outline(cx, cy, cw, ch, UI_ACCENT if lit else accent)
             if lit:
                 b.rect_outline(cx + 2, cy + 2, cw - 4, ch - 4, UI_WHITE)
-            icon = self._barista_icon_cache.get(kind)
+            icon = self._get_barista_icon(kind)
             if icon is not None:
                 b.blit_texture(icon, cx + (cw - 32) // 2, cy + 10)
-            b.draw_text(name_lbl, cx + (cw - text_width(name_lbl, 2)) // 2, cy + 48, accent if not lit else UI_WHITE, 2)
+            b.draw_ui_text(name_lbl, cx + (cw - ui_text_width(name_lbl, "md")) // 2, cy + 47, accent if not lit else UI_WHITE, size="md")
             self._draw_dir_arrow(b, cx + cw // 2 - 24, cy + 79, arrow_dir, UI_WHITE if lit else accent)
-            b.draw_text(main_dir_lbl, cx + cw // 2 - 6, cy + 72, UI_WHITE if lit else accent, 2)
-            b.draw_text(key_lbl, cx + (cw - text_width(key_lbl, 2)) // 2, cy + 106, UI_WHITE if lit else UI_MUTED, 2)
+            b.draw_ui_text(main_dir_lbl, cx + cw // 2 - 6, cy + 71, UI_WHITE if lit else accent, size="md")
+            b.draw_ui_text(key_lbl, cx + (cw - ui_text_width(key_lbl, "sm")) // 2, cy + 106, UI_WHITE if lit else UI_MUTED, size="sm")
             cx += cw + cgap
 
         foot = "[START] Terminar turno"
-        b.draw_text(foot, (SCREEN_W - text_width(foot, 2)) // 2, 450, UI_MUTED, 2)
+        b.draw_ui_text(foot, (SCREEN_W - ui_text_width(foot, "md")) // 2, 449, UI_MUTED, size="md")
 
         # Confirmacion al pulsar START durante el turno
         if st.get("stage") == "confirm_exit":
             mx, my, mw, mh = 110, 152, 420, 162
             b.fill_rect(mx, my, mw, mh, UI_PANEL_BG, 248)
             b.rect_outline(mx, my, mw, mh, UI_ACCENT)
-            t_txt = "TERMINAR TURNO?"
-            b.draw_text(t_txt, mx + (mw - text_width(t_txt, 2)) // 2, my + 22, UI_ACCENT, 2)
+            t_txt = "¿TERMINAR TURNO?"
+            b.draw_ui_text(t_txt, mx + (mw - ui_text_width(t_txt, "lg")) // 2, my + 20, UI_ACCENT, size="lg")
             s_txt = f"Pedidos listos: {orders_done}  (Gana: ${earned})"
-            b.draw_text(s_txt, mx + (mw - text_width(s_txt, 2)) // 2, my + 60, UI_WHITE, 2)
-            c1 = "[A/START] Si, cobrar"
-            b.draw_text(c1, mx + (mw - text_width(c1, 2)) // 2, my + 100, UI_GREEN, 2)
+            b.draw_ui_text(s_txt, mx + (mw - ui_text_width(s_txt, "md")) // 2, my + 58, UI_WHITE, size="md")
+            c1 = "[A/START] Sí, cobrar"
+            b.draw_ui_text(c1, mx + (mw - ui_text_width(c1, "md")) // 2, my + 98, UI_GREEN, size="md")
             c2 = "[B] Seguir sirviendo"
-            b.draw_text(c2, mx + (mw - text_width(c2, 2)) // 2, my + 126, UI_CYAN, 2)
+            b.draw_ui_text(c2, mx + (mw - ui_text_width(c2, "md")) // 2, my + 124, UI_CYAN, size="md")
 
         # Modal de resumen al terminar
         if st.get("stage") == "summary":
@@ -416,8 +416,8 @@ class RenderOverlaysMixin:
             b.rect_outline(mx, my, mw, mh, UI_ACCENT)
             b.rect_outline(mx + 2, my + 2, mw - 4, mh - 4, UI_TOP_BORDER)
 
-            title = "TURNO TERMINADO!"
-            b.draw_text(title, mx + (mw - text_width(title, 2)) // 2, my + 16, UI_ACCENT, 2)
+            title = "¡TURNO TERMINADO!"
+            b.draw_ui_text(title, mx + (mw - ui_text_width(title, "lg")) // 2, my + 14, UI_ACCENT, size="lg")
             b.fill_rect(mx + 20, my + 40, mw - 40, 2, UI_TOP_BORDER)
 
             best_streak = int(st.get("best_streak", 0))
@@ -432,28 +432,28 @@ class RenderOverlaysMixin:
             )
             ry = my + 56
             for lbl, val, col in rows:
-                b.draw_text(lbl, mx + 32, ry, UI_MUTED, 2)
-                b.draw_text(val, mx + mw - 32 - text_width(val, 2), ry, col, 2)
+                b.draw_ui_text(lbl, mx + 32, ry, UI_MUTED, size="md")
+                b.draw_ui_text(val, mx + mw - 32 - ui_text_width(val, "md"), ry, col, size="md")
                 ry += 28
 
             b.fill_rect(mx + 24, my + 178, mw - 48, 52, UI_PANEL_ALT)
             b.rect_outline(mx + 24, my + 178, mw - 48, 52, UI_GREEN)
-            b.draw_text("TOTAL:", mx + 40, my + 194, UI_WHITE, 3)
+            b.draw_ui_text("TOTAL:", mx + 40, my + 194, UI_WHITE, size="lg")
             tot_s = f"${total_pay}"
-            b.draw_text(tot_s, mx + mw - 40 - text_width(tot_s, 3), my + 194, UI_GREEN, 3)
+            b.draw_ui_text(tot_s, mx + mw - 40 - ui_text_width(tot_s, "lg"), my + 194, UI_GREEN, size="lg")
 
             cost_s = "Coste: -18 ENE  -10 HAM  +60m"
-            b.draw_text(cost_s, mx + (mw - text_width(cost_s, 2)) // 2, my + 248, UI_ORANGE, 2)
+            b.draw_ui_text(cost_s, mx + (mw - ui_text_width(cost_s, "md")) // 2, my + 248, UI_ORANGE, size="md")
             if orders_done >= 2:
                 b_s = "Bonus Bruno: +6 Amistad +5 Hippies!"
                 b_col = UI_PINK
             else:
                 b_s = "Tip: 2+ pedidos = bonus con Bruno"
                 b_col = UI_MUTED
-            b.draw_text(b_s, mx + (mw - text_width(b_s, 2)) // 2, my + 278, b_col, 2)
+            b.draw_ui_text(b_s, mx + (mw - ui_text_width(b_s, "md")) // 2, my + 278, b_col, size="md")
 
             cta = "[A / START] Cobrar y salir"
-            b.draw_text(cta, mx + (mw - text_width(cta, 2)) // 2, my + mh - 34, UI_ACCENT, 2)
+            b.draw_ui_text(cta, mx + (mw - ui_text_width(cta, "md")) // 2, my + mh - 35, UI_ACCENT, size="md")
 
     def _render_controls_overlay(self) -> None:
         b = self.backend
@@ -657,28 +657,15 @@ class RenderOverlaysMixin:
         p_name = self.player_name.upper()
         b.draw_ui_text(p_name, lx + (lw - ui_text_width(p_name, "md")) // 2, ly + 13, UI_WHITE, size="md", shadow=HUD_ORANGE_DARK)
 
-        # Sprite 2x sobre pedestal a la izquierda
-        sp_x, sp_y = lx + 14, ly + 44
-        b.fill_rect(sp_x + 2, sp_y + 138, 76, 10, (42, 58, 86))
-        b.rect_outline(sp_x + 2, sp_y + 138, 76, 10, UI_CYAN)
-        if self.cc_preview_tex is not None:
-            pw_s, ph_s = self._tex_size(self.cc_preview_tex)
-            b.blit_texture(self.cc_preview_tex, sp_x + (80 - pw_s) // 2, sp_y + max(0, (144 - ph_s) // 2))
-
-        # Busto original 96x112 a 1:1 enmarcado a la derecha
-        bu_x, bu_y = lx + 112, ly + 44
-        b.fill_rect(bu_x - 2, bu_y - 2, 100, 116, (30, 40, 58))
-        b.rect_outline(bu_x - 2, bu_y - 2, 100, 116, UI_CYAN)
-        if self._player_bust_tex is not None:
-            b.blit_texture(self._player_bust_tex, bu_x, bu_y)
-
-        # Mini 2x (24x28) bajo el busto
-        b.fill_rect(bu_x - 2, bu_y + 120, 100, 34, (24, 32, 48))
-        b.rect_outline(bu_x - 2, bu_y + 120, 100, 34, (68, 86, 114))
-        if self._player_mini_2x_tex is not None:
-            b.blit_texture(self._player_mini_2x_tex, bu_x + 8, bu_y + 123)
-        b.draw_ui_text("MINI", bu_x + 42, bu_y + 124, UI_MUTED, size="sm")
-        b.draw_ui_text("MAPA", bu_x + 42, bu_y + 138, UI_CYAN, size="sm")
+        draw_character_preview_trio(
+            b,
+            self._tex_size,
+            lx,
+            ly + 44,
+            self.cc_preview_tex,
+            self._player_bust_tex,
+            self._player_mini_2x_tex,
+        )
 
         # Vista y animación
         walk_lbl = "CAMINANDO" if self.cc_walk_preview else "QUIETO"
@@ -824,25 +811,15 @@ class RenderOverlaysMixin:
         b.fill_rect(lx, ly, lw, lh, (18, 24, 38))
         b.rect_outline(lx, ly, lw, lh, UI_TOP_BORDER)
 
-        sp_x, sp_y = lx + 14, ly + 14
-        b.fill_rect(sp_x + 2, sp_y + 138, 76, 10, (42, 58, 86))
-        b.rect_outline(sp_x + 2, sp_y + 138, 76, 10, UI_CYAN)
-        if self.wardrobe_preview_tex is not None:
-            pw_s, ph_s = self._tex_size(self.wardrobe_preview_tex)
-            b.blit_texture(self.wardrobe_preview_tex, sp_x + (80 - pw_s) // 2, sp_y + max(0, (144 - ph_s) // 2))
-
-        bu_x, bu_y = lx + 112, ly + 14
-        b.fill_rect(bu_x - 2, bu_y - 2, 100, 116, (30, 40, 58))
-        b.rect_outline(bu_x - 2, bu_y - 2, 100, 116, UI_CYAN)
-        if self._player_bust_tex is not None:
-            b.blit_texture(self._player_bust_tex, bu_x, bu_y)
-
-        b.fill_rect(bu_x - 2, bu_y + 120, 100, 34, (24, 32, 48))
-        b.rect_outline(bu_x - 2, bu_y + 120, 100, 34, (68, 86, 114))
-        if self._player_mini_2x_tex is not None:
-            b.blit_texture(self._player_mini_2x_tex, bu_x + 8, bu_y + 123)
-        b.draw_ui_text("MINI", bu_x + 42, bu_y + 124, UI_MUTED, size="sm")
-        b.draw_ui_text("MAPA", bu_x + 42, bu_y + 138, UI_CYAN, size="sm")
+        draw_character_preview_trio(
+            b,
+            self._tex_size,
+            lx,
+            ly + 14,
+            self.wardrobe_preview_tex,
+            self._player_bust_tex,
+            self._player_mini_2x_tex,
+        )
 
         f_lbl = f"Vista: {DIRECTIONS_8[self.wardrobe_facing_idx]}"
         b.draw_ui_text(f_lbl, lx + (lw - ui_text_width(f_lbl, "sm")) // 2, ly + 186, UI_CYAN, size="sm")
@@ -1174,7 +1151,7 @@ class RenderOverlaysMixin:
         b.draw_ui_text(sub2, (SCREEN_W - ui_text_width(sub2, "sm")) // 2, 145, UI_CYAN, size="sm", shadow=UI_BLACK)
 
         opts = self._title_options()
-        self.title_cursor = max(0, min(len(opts) - 1, self.title_cursor))
+        title_cursor = max(0, min(len(opts) - 1, self.title_cursor))
         bw = 336
         bh = 24 + len(opts) * 44
         bx = (SCREEN_W - bw) // 2
@@ -1184,7 +1161,7 @@ class RenderOverlaysMixin:
         b.rect_outline(bx + 2, by + 2, bw - 4, bh - 4, UI_TOP_BORDER)
         cy = by + 14
         for i, label in enumerate(opts):
-            sel = i == self.title_cursor
+            sel = i == title_cursor
             b.fill_rect(bx + 16, cy, bw - 32, 38, UI_PANEL_ALT if sel else (22, 29, 44))
             if sel:
                 b.rect_outline(bx + 16, cy, bw - 32, 38, UI_ACCENT)

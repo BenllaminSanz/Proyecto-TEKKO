@@ -389,8 +389,33 @@ _FALLBACK_MAP: dict[str, str] = {
 }
 
 
+_CONSOLE_FONT_BOOST: bool = False
+_CONSOLE_SIZE_MAP: dict[str, str] = {
+    "sm": "md",
+    "md": "lg",
+    "lg": "lg",
+}
+
+
+def set_console_font_boost(enabled: bool) -> None:
+    """Activa un escalon mas grande (sm->md, md->lg) solo para la pantalla 3.5\" de consola."""
+    global _CONSOLE_FONT_BOOST
+    _CONSOLE_FONT_BOOST = bool(enabled)
+
+
+def is_console_font_boost() -> bool:
+    return _CONSOLE_FONT_BOOST
+
+
+def _resolve_size(size: str) -> str:
+    if _CONSOLE_FONT_BOOST:
+        return _CONSOLE_SIZE_MAP.get(size, "lg")
+    return size
+
+
 def ui_sanitize_char(ch: str, size: str = "md") -> str:
-    table = UI_GLYPHS.get(size, UI_GLYPHS["md"])
+    rsize = _resolve_size(size)
+    table = UI_GLYPHS.get(rsize, UI_GLYPHS["md"])
     if ch in table:
         return ch
     if ch in _FALLBACK_MAP and _FALLBACK_MAP[ch] in table:
@@ -402,18 +427,21 @@ def ui_sanitize_char(ch: str, size: str = "md") -> str:
 
 
 def get_glyph(ch: str, size: str = "md") -> GlyphData:
-    table = UI_GLYPHS.get(size, UI_GLYPHS["md"])
+    rsize = _resolve_size(size)
+    table = UI_GLYPHS.get(rsize, UI_GLYPHS["md"])
     return table.get(ui_sanitize_char(ch, size), table["?"])
 
 
 def ui_line_height(size: str = "md") -> int:
-    return LINE_HEIGHTS.get(size, LINE_HEIGHTS["md"])
+    rsize = _resolve_size(size)
+    return LINE_HEIGHTS.get(rsize, LINE_HEIGHTS["md"])
 
 
 def ui_text_width(text: str, size: str = "md") -> int:
     if not text:
         return 0
-    table = UI_GLYPHS.get(size, UI_GLYPHS["md"])
+    rsize = _resolve_size(size)
+    table = UI_GLYPHS.get(rsize, UI_GLYPHS["md"])
     total = 0
     for ch in text:
         total += table.get(ui_sanitize_char(ch, size), table["?"])[0]

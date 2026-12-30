@@ -490,9 +490,12 @@ class TestSlackerU(unittest.TestCase):
 
     def test_inventory_buy_use_and_save_compat(self) -> None:
         self.game.reset_new_game()
+        self.game._get_barista_icon("coffee")
+        self.game._get_item_icon("__fallback__")
         self.assertEqual(len(self.game._barista_icon_cache), 4)
         self.assertIn("__fallback__", self.game._item_icon_cache)
         for item_id in self.game.items_by_id:
+            self.assertIsNotNone(self.game._get_item_icon(item_id))
             self.assertIn(item_id, self.game._item_icon_cache)
 
         # Comprar refresco ($4) va directo al Mini-refri
@@ -1689,6 +1692,7 @@ class TestSlackerU(unittest.TestCase):
 
         pack = _load_pack()
         valid_rgb = {(c[0], c[1], c[2]) for c in pack["palette"]}
+        self.game._ensure_char_loaded("bruno")
         self.assertEqual(self.game._char_anchors["bruno"], (20, 68))
 
         bruno_app = self.game.npcs["bruno"]["appearance"]
@@ -1755,6 +1759,7 @@ class TestSlackerU(unittest.TestCase):
 
         pack = _load_pack()
         valid_rgb = {(c[0], c[1], c[2]) for c in pack["palette"]}
+        self.game._ensure_char_loaded("maya")
         self.assertEqual(self.game._char_anchors["maya"], (20, 68))
 
         maya_app = self.game.npcs["maya"]["appearance"]
@@ -1817,6 +1822,7 @@ class TestSlackerU(unittest.TestCase):
 
         pack = _load_pack()
         valid_rgb = {(c[0], c[1], c[2]) for c in pack["palette"]}
+        self.game._ensure_char_loaded("salgado")
         self.assertEqual(self.game._char_anchors["salgado"], (20, 68))
 
         sal_app = self.game.npcs["salgado"]["appearance"]
@@ -1854,6 +1860,7 @@ class TestSlackerU(unittest.TestCase):
 
         pack = _load_pack()
         valid_rgb = {(c[0], c[1], c[2]) for c in pack["palette"]}
+        self.game._ensure_char_loaded("leo")
         self.assertEqual(self.game._char_anchors["leo"], (20, 68))
 
         leo_app = self.game.npcs["leo"]["appearance"]
@@ -1915,6 +1922,7 @@ class TestSlackerU(unittest.TestCase):
 
         pack = _load_pack()
         valid_rgb = {(c[0], c[1], c[2]) for c in pack["palette"]}
+        self.game._ensure_char_loaded("valeria")
         self.assertEqual(self.game._char_anchors["valeria"], (20, 68))
 
         val_app = self.game.npcs["valeria"]["appearance"]
@@ -2087,6 +2095,7 @@ class TestSlackerU(unittest.TestCase):
         # Colisión AABB real del perrito
         self.assertFalse(self.game.can_walk_to(self.game.dog_x, self.game.dog_y))
         # Animación 4 frames SE/SW + volteo hacia el jugador
+        self.game._ensure_dog_frames()
         self.assertEqual(len(self.game._dog_frames.get("SE", [])), 4)
         self.assertEqual(len(self.game._dog_frames.get("SW", [])), 4)
         self.game.px, self.game.py = self.game.dog_x - 0.65, self.game.dog_y
@@ -2640,7 +2649,8 @@ class TestSlackerU(unittest.TestCase):
         self.assertEqual((bg.w, bg.h), (330, 274))
         self.assertEqual(bg.get_px(165, 132)[3], 255)
 
-        # 5 edificios en variantes normal y locked (alfa binario y distintos entre si)
+        # 5 edificios en variantes normal y locked (carga bajo demanda al abrir mapa)
+        self.game._ensure_world_map_assets()
         self.assertEqual(len(WORLD_MAP_BUILDING_IDS), 5)
         for zid in WORLD_MAP_BUILDING_IDS:
             s_norm = build_world_map_building(zid, locked=False)
@@ -2659,6 +2669,155 @@ class TestSlackerU(unittest.TestCase):
             self.game.map_zone_idx = zi
             self.game.map_area_idx = 0
             self.game.render()
+
+    def test_validate_game_data_passes_and_detects_broken_refs(self) -> None:
+        from slacker_u.data_validation import validate_game_data
+
+        self.assertEqual(
+            validate_game_data(self.game.rooms_cfg, self.game.npcs_cfg, self.game.items_cfg),
+            [],
+        )
+        bad_rooms = json.loads(json.dumps(self.game.rooms_cfg))
+        bad_rooms["rooms"]["dorm"]["doors"][0]["target_room"] = "sala_fantasma"
+        errs = validate_game_data(bad_rooms, self.game.npcs_cfg, self.game.items_cfg)
+        self.assertTrue(any("sala_fantasma" in e for e in errs))
+
+    def test_save_migration_v1_and_rejects_future_version(self) -> None:
+        # Payload v1 legacy con 'grades' en vez de 'homework' y sin fridge_inventory
+        slot_path = self.game.slot_path(2)
+        slot_path.parent.mkdir(parents=True, exist_ok=True)
+        legacy_v1 = {
+            "version": 1,
+            "room_id": "dorm",
+            "px": 3.0,
+            "py": 3.0,
+            "stats": {"energy": 70, "hunger": 60, "mood": 65, "hygiene": 80, "grades": 45, "money": 30},
+            "flags": {"stock_uses": {"my_fridge": 1}, "npc_talked_days": {"0:maya": True}},
+        }
+        slot_path.write_text(json.dumps(legacy_v1), encoding="utf-8")
+        self.assertTrue(self.game.load_game(2))
+        self.assertEqual(self.game.stats["homework"], 45)
+        self.assertEqual(self.game.fridge_inventory.get("pizza_fria"), 2)
+        self.assertIn("maya", self.game.flags["talked_npcs"])
+
+        # Payload de version futura (> SAVE_SCHEMA_VERSION) debe rechazarse
+        future_payload = {"version": 99, "room_id": "dorm"}
+        slot_path.write_text(json.dumps(future_payload), encoding="utf-8")
+        self.assertFalse(self.game.load_game(2))
+
+    def test_room_cache_lru_evicts_and_destroys_old_textures(self) -> None:
+        destroyed: list[object] = []
+        orig_destroy = self.game.backend.destroy_texture
+        self.game.backend.destroy_texture = lambda h: destroyed.append(h)  # type: ignore[method-assign]
+        try:
+            self.game._room_cache_max = 2
+            room_ids = list(self.game.rooms.keys())[:4]
+            for rid in room_ids:
+                self.game._get_room_visual(rid)
+            self.assertLessEqual(len(self.game._room_cache), 2)
+            self.assertGreaterEqual(len(destroyed), 2)
+        finally:
+            self.game.backend.destroy_texture = orig_destroy  # type: ignore[method-assign]
+
+    def test_tekko_sdl2_short_press_menu_autorepeat_and_static_render(self) -> None:
+        from slacker_u.backends import BTN_A, BTN_DOWN, SDL_JOYBUTTONDOWN
+
+        # 1) TekkoSDL2Backend.poll_input captura pulsaciones cortas via SDL_JOYBUTTONDOWN
+        #    aunque SDL_JoystickGetButton ya reporte 0 al consultar el estado instantaneo.
+        events = [(SDL_JOYBUTTONDOWN, BTN_A), (SDL_JOYBUTTONDOWN, BTN_DOWN)]
+
+        class _FakeSDL:
+            def SDL_PollEvent(self, ev_ptr) -> int:
+                if not events:
+                    return 0
+                etype, btn = events.pop(0)
+                ev = ev_ptr._obj
+                ev.type = etype
+                ev.jbutton.button = btn
+                return 1
+
+            def SDL_JoystickUpdate(self) -> None:
+                return None
+
+            def SDL_JoystickGetButton(self, joy, idx) -> int:
+                return 0
+
+            def SDL_JoystickGetAxis(self, joy, idx) -> int:
+                return 0
+
+        fake_backend = TekkoSDL2Backend.__new__(TekkoSDL2Backend)
+        fake_backend.sdl = _FakeSDL()
+        fake_backend.joystick = 1
+        fake_backend._prev_buttons = {}
+        inp = fake_backend.poll_input()
+        self.assertIn("A", inp.pressed)
+        self.assertIn("DPAD_DOWN", inp.pressed)
+        self.assertTrue(inp.down)
+        # Siguiente frame sin eventos -> limpio
+        inp2 = fake_backend.poll_input()
+        self.assertEqual(inp2.pressed, set())
+        self.assertFalse(inp2.down)
+
+        # 2) Auto-repeat suave en menus (titulo y telefono)
+        self.game.mode = "title"
+        self.game.title_cursor = 0
+        # Primer flanco: avanza 1
+        self.game.update(InputState(down=True, pressed={"DPAD_DOWN"}), 0.03)
+        self.assertEqual(self.game.title_cursor, 1)
+        # Mantener < 0.35s: no repite todavia
+        for _ in range(3):
+            self.game.update(InputState(down=True), 0.1)
+        self.assertEqual(self.game.title_cursor, 1)
+        # Pasar 0.35s: dispara primer repeat
+        self.game.update(InputState(down=True), 0.08)
+        self.assertEqual(self.game.title_cursor, 2)
+        # Pasar 0.11s mas: dispara segundo repeat (wrap a 0 en 3 opciones sin save)
+        self.game.update(InputState(down=True), 0.1)
+        self.game.update(InputState(down=True), 0.03)
+        self.assertEqual(self.game.title_cursor, 0)
+        # Soltar resetea el timer
+        self.game.update(InputState(), 0.03)
+        self.assertIsNone(self.game._repeat_dir)
+
+        # 3) Cache de has_any_save() se invalida al guardar y borrar
+        self.assertFalse(self.game.has_any_save())
+        self.game.reset_new_game()
+        self.assertTrue(self.game.save_game(1))
+        self.assertTrue(self.game.has_any_save())
+        self.assertTrue(self.game.delete_slot(1))
+        self.assertFalse(self.game.has_any_save())
+
+        # 4) Clave de render estatico activa en title/phone y desactivada en play o con toasts
+        self.game.toasts.clear()
+        self.game.stat_popups.clear()
+        self.game.room_flash_ttl = 0.0
+        self.game.modal_status_ttl = 0.0
+        self.game.mode = "title"
+        k_title_1 = self.game._static_render_key()
+        self.assertIsNotNone(k_title_1)
+        self.game.title_cursor = 1
+        self.assertNotEqual(k_title_1, self.game._static_render_key())
+        self.game.mode = "phone"
+        self.assertIsNotNone(self.game._static_render_key())
+        self.game.mode = "play"
+        self.assertIsNone(self.game._static_render_key())
+
+        # 5) Escala de fuente exclusiva de consola y pantalla de carga animada
+        from slacker_u.ui_font import is_console_font_boost, set_console_font_boost, ui_line_height
+
+        self.assertFalse(is_console_font_boost())
+        self.assertEqual(ui_line_height("sm"), 13)
+        self.assertEqual(ui_line_height("md"), 16)
+        try:
+            set_console_font_boost(True)
+            self.assertTrue(is_console_font_boost())
+            self.assertEqual(ui_line_height("sm"), 16)
+            self.assertEqual(ui_line_height("md"), 19)
+            self.assertEqual(ui_line_height("lg"), 19)
+            self.game._render_loading_screen("Cargando campus", 0.5, 1)
+        finally:
+            set_console_font_boost(False)
+        self.assertFalse(is_console_font_boost())
 
 
 if __name__ == "__main__":

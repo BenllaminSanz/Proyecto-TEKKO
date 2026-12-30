@@ -46,7 +46,7 @@ from .constants import (
     UI_WHITE,
     WORLD_MAP_ZONES,
 )
-from .ui_font import ui_line_height, ui_text_width, ui_wrap_text
+from .ui_font import is_console_font_boost, ui_line_height, ui_text_width, ui_wrap_text
 
 
 class RenderPhoneMixin:
@@ -55,11 +55,13 @@ class RenderPhoneMixin:
     def _render_phone_overlay(self) -> None:
         b = self.backend
         is_pc = getattr(self.backend, "input_profile", "tekko") == "pc"
-        # Sombra sutil sobre el mundo isometrico
-        b.fill_rect(0, 42, SCREEN_W, SCREEN_H - 42, (12, 16, 26), 145)
-
         # Marco PDA / Telefono centrado estilo Crazy Campus (592x426)
         fx, fy, fw, fh = 24, 46, 592, 426
+        # Sombra sutil solo en las 4 franjas visibles alrededor del marco opaco (evita 90% de alpha-blending en CPU)
+        b.fill_rect(0, 42, SCREEN_W, fy - 42, (12, 16, 26), 145)
+        b.fill_rect(0, fy + fh, SCREEN_W, SCREEN_H - (fy + fh), (12, 16, 26), 145)
+        b.fill_rect(0, fy, fx, fh, (12, 16, 26), 145)
+        b.fill_rect(fx + fw, fy, SCREEN_W - (fx + fw), fh, (12, 16, 26), 145)
         b.fill_rect(fx, fy, fw, fh, PDA_BEZEL_OUT)
         b.fill_rect(fx + 2, fy + 2, fw - 4, fh - 4, PDA_BEZEL_LIGHT)
         b.fill_rect(fx + 5, fy + 5, fw - 10, fh - 10, PDA_BEZEL_MID)
@@ -151,8 +153,6 @@ class RenderPhoneMixin:
             self._render_phone_relations(sx, cy, sw, ch)
         elif tab_id == "map":
             self._render_phone_map(sx, cy, sw, ch, is_pc)
-        elif tab_id == "jobs":
-            self._render_phone_jobs(sx, cy, sw, ch)
         elif tab_id == "options":
             self._render_phone_options(sx, cy, sw, ch)
 
@@ -194,10 +194,6 @@ class RenderPhoneMixin:
             return f"Tribu {self.phone_rel_tribe_idx + 1}/{len(self.tribes_meta)}"
         if tab_id == "map":
             return "5 zonas • Cap. 1 activo"
-        if tab_id == "jobs":
-            shifts_used = int(self.flags.get("daily_uses", {}).get(f"{self.day_index}:barista_shift", 0))
-            left = max(0, BARISTA_MAX_SHIFTS_PER_DAY - shifts_used)
-            return f"Barista: {left}/2 hoy"
         return f"Ranura {self.active_slot} • Finales: {len(self.slot_endings_unlocked)}/5"
 
     def _phone_footer_hint(self, is_pc: bool) -> str:
@@ -214,14 +210,12 @@ class RenderPhoneMixin:
             return "Izq/Der: grupo  •  Arr/Abj: personaje" if is_pc else "Cruceta Izq/Der: grupo  •  Arr/Abj: NPC"
         if tab_id == "map":
             return "Izq/Der: zona • Arr/Abj: área • Z: viajar" if is_pc else "Izq/Der: zona • Arr/Abj: área • A: viajar"
-        if tab_id == "jobs":
-            return "Arr/Abj: ver trabajo  •  Q/E: pestaña" if is_pc else "Cruceta Arr/Abj: trabajo  •  L1/R1: pestaña"
         return "Z: elegir opción  •  Arr/Abj: mover" if is_pc else "A: elegir opción  •  Cruceta Arr/Abj: mover"
 
     def _render_phone_messages(self, sx: int, cy: int, sw: int, ch: int) -> None:
         b = self.backend
         msgs = self._build_phone_messages()
-        self.phone_msg_cursor = max(0, min(len(msgs) - 1, self.phone_msg_cursor))
+        msg_cursor = max(0, min(len(msgs) - 1, self.phone_msg_cursor))
 
         # Columna izquierda: bandeja de entrada
         lx, ly, lw, lh = sx + 10, cy + 10, 192, ch - 20
@@ -229,20 +223,20 @@ class RenderPhoneMixin:
         b.rect_outline(lx, ly, lw, lh, PDA_CARD_BORDER)
         b.draw_ui_text("BANDEJA", lx + 10, ly + 6, PDA_INK_SOFT, size="sm")
         if len(msgs) > 5:
-            pos_lbl = f"{self.phone_msg_cursor + 1}/{len(msgs)}"
+            pos_lbl = f"{msg_cursor + 1}/{len(msgs)}"
             b.draw_ui_text(pos_lbl, lx + lw - 10 - ui_text_width(pos_lbl, "sm"), ly + 6, PDA_BLUE_DARK, size="sm")
 
         win_size = 5
         if len(msgs) <= win_size:
             win_start = 0
         else:
-            win_start = max(0, min(len(msgs) - win_size, self.phone_msg_cursor - win_size + 1))
-            if self.phone_msg_cursor < win_start:
-                win_start = self.phone_msg_cursor
+            win_start = max(0, min(len(msgs) - win_size, msg_cursor - win_size + 1))
+            if msg_cursor < win_start:
+                win_start = msg_cursor
         ry = ly + 24
         for idx in range(win_start, min(len(msgs), win_start + win_size)):
             m = msgs[idx]
-            sel = idx == self.phone_msg_cursor
+            sel = idx == msg_cursor
             row_bg = PDA_ORANGE_CARD_SEL if sel else PDA_CARD_BG
             row_brd = PDA_BLUE if sel else PDA_CARD_BORDER
             b.fill_rect(lx + 6, ry, lw - 12, 46, row_bg)
@@ -259,7 +253,7 @@ class RenderPhoneMixin:
 
         # Columna derecha: tarjeta del mensaje estilo Crazy Campus
         rx, rw = lx + lw + 10, sw - lw - 30
-        sel_m = msgs[self.phone_msg_cursor]
+        sel_m = msgs[msg_cursor]
         b.fill_rect(rx, ly, rw, lh, PDA_CARD_BG)
         b.rect_outline(rx, ly, rw, lh, PDA_CARD_BORDER)
 
@@ -275,15 +269,19 @@ class RenderPhoneMixin:
             sub_tag = str(sel_m["subject"]).upper()
             b.draw_ui_text(sub_tag, rx + rw - 18 - ui_text_width(sub_tag, "sm"), ly + 21, (255, 238, 168), size="sm")
 
-        # Globo blanco con texto del mensaje nitido
+        # Globo blanco con texto del mensaje nitido (sin desbordar el recuadro)
         bx_t, by_t, bw_t, bh_t = rx + 10, ly + 52, rw - 20, lh - 64
         b.fill_rect(bx_t, by_t, bw_t, bh_t, (255, 255, 255))
         b.rect_outline(bx_t, by_t, bw_t, bh_t, (192, 198, 212))
-        ty = by_t + 12
-        lh_md = ui_line_height("md") + 2
-        for line in ui_wrap_text(str(sel_m["body"]), bw_t - 24, size="md")[:11]:
+        body_size = "sm" if is_console_font_boost() else "md"
+        ty = by_t + 10
+        lh_md = ui_line_height(body_size) + 2
+        max_ty = by_t + bh_t - ui_line_height(body_size) - 4
+        for line in ui_wrap_text(str(sel_m["body"]), bw_t - 22, size=body_size):
+            if ty > max_ty:
+                break
             if line:
-                b.draw_ui_text(line, bx_t + 12, ty, PDA_INK, size="md", max_x=bx_t + bw_t - 10)
+                b.draw_ui_text(line, bx_t + 11, ty, PDA_INK, size=body_size, max_x=bx_t + bw_t - 10)
             ty += lh_md
 
     def _render_phone_stats(self, sx: int, cy: int, sw: int, ch: int) -> None:
@@ -399,6 +397,7 @@ class RenderPhoneMixin:
             b.draw_ui_text("Estado óptimo: listo para el campus.", rx + 10, ry + 5, (28, 108, 48), size="sm", max_x=rx + rw - 8)
 
     def _render_phone_map(self, sx: int, cy: int, sw: int, ch: int, is_pc: bool) -> None:
+        self._ensure_world_map_assets()
         b = self.backend
         # Panel izquierdo: mapa ilustrado del campus estilo CU (330x274) cacheado
         mx, my, mw, mh = sx + 10, cy + 10, 330, ch - 20
@@ -697,8 +696,8 @@ class RenderPhoneMixin:
         tribes = list(self.tribes_meta.keys())
         if not tribes:
             return
-        self.phone_rel_tribe_idx = self.phone_rel_tribe_idx % len(tribes)
-        tribe_name = tribes[self.phone_rel_tribe_idx]
+        tribe_idx = self.phone_rel_tribe_idx % len(tribes)
+        tribe_name = tribes[tribe_idx]
         t_meta = self.tribes_meta[tribe_name]
         t_col = tuple(t_meta["color"])
         t_rep = max(0, min(100, int(self.tribe_rep.get(tribe_name, 0))))
@@ -758,6 +757,7 @@ class RenderPhoneMixin:
                 b.rect_outline(hx + 1, ny + 1, hw - 2, card_h - 2, HUD_ORANGE_TOP)
 
             # Retrato pixel art (64x64 por defecto, adaptable a crop)
+            self._ensure_char_loaded(nid)
             port = self._portrait_cache.get(nid)
             pw, ph = self._portrait_sizes.get(nid, (64, 64))
             if port is not None:
@@ -799,103 +799,16 @@ class RenderPhoneMixin:
         note = "Amigos externos: próximamente"
         b.draw_ui_text(note, hx + hw - 12 - ui_text_width(note, "sm"), dots_y + 11, PDA_INK_SOFT, size="sm")
 
-    def _render_phone_jobs(self, sx: int, cy: int, sw: int, ch: int) -> None:
-        b = self.backend
-        shifts_used = int(self.flags.get("daily_uses", {}).get(f"{self.day_index}:barista_shift", 0))
-        shifts_left = max(0, BARISTA_MAX_SHIFTS_PER_DAY - shifts_used)
-
-        jobs = [
-            {
-                "name": "BARISTA EXPRÉS",
-                "place": "Cafetería • Habla con Bruno o la barra",
-                "pay": f"$3-$4 + prop. (máx ${BARISTA_MAX_PAY_PER_SHIFT})",
-                "time": "60 min",
-                "status": f"{shifts_left}/2 hoy" if shifts_left > 0 else "Agotado hoy",
-                "active": True,
-                "tip": "Sirve pedidos rápidos con las teclas/cruceta. Coste: -18 Energía, -10 Hambre. ¡Ideal para juntar dinero de apuntes o el Ensayo Reciclado ($48)!",
-            },
-            {
-                "name": "TUTORÍA NERD",
-                "place": "Biblioteca (Próximos capítulos)",
-                "pay": "$ ???",
-                "time": "???",
-                "status": "Bloqueado",
-                "active": False,
-                "tip": "Vacante disponible en capítulos futuros del campus.",
-            },
-            {
-                "name": "REPARTO CAMPUS",
-                "place": "Patio Central (Próximos capítulos)",
-                "pay": "$ ???",
-                "time": "???",
-                "status": "Bloqueado",
-                "active": False,
-                "tip": "Vacante disponible en capítulos futuros del campus.",
-            },
-        ]
-        self.phone_job_cursor = max(0, min(len(jobs) - 1, self.phone_job_cursor))
-
-        clock_ic = self._get_ui_icon("clock_mini")
-        ry = cy + 16
-        rx, rw = sx + 16, sw - 32
-        for idx, job in enumerate(jobs):
-            sel = idx == self.phone_job_cursor
-            if job["active"]:
-                c_bg = PDA_ORANGE_CARD_SEL if sel else PDA_ORANGE_CARD
-                c_brd = PDA_BLUE_DARK if sel else PDA_BLUE
-                name_col = PDA_INK
-            else:
-                c_bg = (214, 218, 226) if sel else (228, 232, 238)
-                c_brd = PDA_BLUE if sel else PDA_CARD_BORDER
-                name_col = PDA_INK_SOFT
-
-            # Tarjeta izquierda: nombre + ubicacion
-            b.fill_rect(rx, ry, 274, 52, c_bg)
-            b.rect_outline(rx, ry, 274, 52, c_brd)
-            if sel:
-                b.rect_outline(rx + 1, ry + 1, 272, 50, PDA_BLUE_DARK)
-            b.draw_ui_text(("> " if sel else "") + job["name"], rx + 12, ry + 8, name_col, size="lg", max_x=rx + 266)
-            b.draw_ui_text(job["place"], rx + 12, ry + 30, PDA_INK if job["active"] else PDA_INK_SOFT, size="sm", max_x=rx + 266)
-
-            # Tarjeta centro: paga estilo Crazy Campus
-            px_b = rx + 282
-            b.fill_rect(px_b, ry, 166, 52, c_bg)
-            b.rect_outline(px_b, ry, 166, 52, c_brd)
-            b.draw_ui_text(job["pay"], px_b + (166 - ui_text_width(job["pay"], "sm")) // 2, ry + 10, PDA_INK if job["active"] else PDA_INK_SOFT, size="sm", max_x=px_b + 162)
-            st_col = (22, 114, 42) if (job["active"] and shifts_left > 0) else ((154, 42, 32) if job["active"] else PDA_INK_SOFT)
-            b.draw_ui_text(job["status"], px_b + (166 - ui_text_width(job["status"], "sm")) // 2, ry + 30, st_col, size="sm")
-
-            # Columna derecha: duracion + icono reloj
-            tx_b = px_b + 174
-            b.fill_rect(tx_b, ry, 84, 52, PDA_CARD_BG)
-            b.rect_outline(tx_b, ry, 84, 52, c_brd)
-            if clock_ic is not None:
-                b.blit_texture(clock_ic, tx_b + 35, ry + 10)
-            b.draw_ui_text(job["time"], tx_b + (84 - ui_text_width(job["time"], "sm")) // 2, ry + 30, PDA_INK if job["active"] else PDA_INK_SOFT, size="sm")
-
-            ry += 62
-
-        # Panel inferior con detalle del trabajo seleccionado
-        sel_job = jobs[self.phone_job_cursor]
-        dx_b, dy_b, dw_b, dh_b = rx, cy + 208, rw, 72
-        b.fill_rect(dx_b, dy_b, dw_b, dh_b, PDA_CARD_BG)
-        b.rect_outline(dx_b, dy_b, dw_b, dh_b, PDA_BLUE if sel_job["active"] else PDA_CARD_BORDER)
-        b.draw_ui_text(f"DETALLE: {sel_job['name']}", dx_b + 14, dy_b + 8, PDA_BLUE_DARK, size="md")
-        ty = dy_b + 29
-        for line in ui_wrap_text(sel_job["tip"], dw_b - 28, size="sm")[:2]:
-            b.draw_ui_text(line, dx_b + 14, ty, PDA_INK, size="sm", max_x=dx_b + dw_b - 14)
-            ty += 15
-
     def _render_phone_options(self, sx: int, cy: int, sw: int, ch: int) -> None:
         b = self.backend
         opts = self._pause_options()
-        self.phone_opt_cursor = max(0, min(len(opts) - 1, self.phone_opt_cursor))
+        opt_cursor = max(0, min(len(opts) - 1, self.phone_opt_cursor))
 
         card_w = 340
         ox = sx + (sw - card_w) // 2
         oy = cy + 20
         for idx, label in enumerate(opts):
-            sel = idx == self.phone_opt_cursor
+            sel = idx == opt_cursor
             if sel:
                 b.fill_rect(ox, oy, card_w, 30, HUD_ORANGE_MID)
                 b.rect_outline(ox, oy, card_w, 30, HUD_ORANGE_DARK)
